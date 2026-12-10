@@ -1,0 +1,29 @@
+{
+ "student": {
+  "name": "A second-year student of the College of Computing and Information (test account)",
+  "role": "student",
+  "roles": [
+   "public"
+  ],
+  "college": "CCI"
+ },
+ "faculty": {
+  "name": "A faculty member of the College of Computing and Information",
+  "role": "staff",
+  "roles": [
+   "public",
+   "staff"
+  ],
+  "college": "CCI"
+ },
+ "registrar": {
+  "name": "The deputy dean of admission and registration",
+  "role": "registrar",
+  "roles": [
+   "public",
+   "staff",
+   "registrar"
+  ],
+  "college": null
+ }
+}
