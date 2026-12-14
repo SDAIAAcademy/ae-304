@@ -50,22 +50,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Graded judgements and a baseline score | [`D1_1_judge_graded_relevance.ipynb`](labs/D1_1_judge_graded_relevance.ipynb) |
-| 1.2 | Day 1 · Session 2 | BM25 with and without Arabic normalisation | [`D1_2_run_bm25_without.ipynb`](labs/D1_2_run_bm25_without.ipynb) |
-| 1.3 | Day 1 · Session 3 | Two embedding models: quality, size and latency | [`D1_3_embed_300_page.ipynb`](labs/D1_3_embed_300_page.ipynb) |
-| 1.4 | Day 1 · Session 4 | Fusion, a reranker and its latency | [`D1_4_fuse_lexical_dense.ipynb`](labs/D1_4_fuse_lexical_dense.ipynb) |
-| 2.1 | Day 2 · Session 1 | Two parsers scored on 30 pages | [`D2_1_score_two_parsers.ipynb`](labs/D2_1_score_two_parsers.ipynb) |
-| 2.2 | Day 2 · Session 2 | Two chunkings of the study plans | [`D2_2_chunk_study_plans.ipynb`](labs/D2_2_chunk_study_plans.ipynb) |
-| 2.3 | Day 2 · Session 3 | Effective dates, versions and duplicates | [`D2_3_add_effective_dates.ipynb`](labs/D2_3_add_effective_dates.ipynb) |
-| 2.4 | Day 2 · Session 4 | Role labels and leak tests | [`D2_4_tag_chunks_role.ipynb`](labs/D2_4_tag_chunks_role.ipynb) |
-| 3.1 | Day 3 · Session 1 | Three search tools and a traced agent | [`D3_1_expose_file_listing.ipynb`](labs/D3_1_expose_file_listing.ipynb) |
-| 3.2 | Day 3 · Session 2 | Single-shot against iterative search | [`D3_2_compare_single_shot.ipynb`](labs/D3_2_compare_single_shot.ipynb) |
-| 3.3 | Day 3 · Session 3 | Offloading large results to files | [`D3_3_offload_large_search.ipynb`](labs/D3_3_offload_large_search.ipynb) |
-| 3.4 | Day 3 · Session 4 | A graph of courses, prerequisites and rules | [`D3_4_build_small_graph.ipynb`](labs/D3_4_build_small_graph.ipynb) |
-| 4.1 | Day 4 · Session 1 | Free text-to-SQL on 20 statistical questions | [`D4_1_run_free_text.ipynb`](labs/D4_1_run_free_text.ipynb) |
-| 4.2 | Day 4 · Session 2 | Governed metrics and validated SQL | [`D4_2_answer_same_questions.ipynb`](labs/D4_2_answer_same_questions.ipynb) |
-| 4.3 | Day 4 · Session 3 | Cost per question, tail latency and re-index time | [`D4_3_measure_cost_per.ipynb`](labs/D4_3_measure_cost_per.ipynb) |
-| 4.4 | Day 4 · Session 4 | Twenty failures, attributed by component | [`D4_4_attribute_20_failures.ipynb`](labs/D4_4_attribute_20_failures.ipynb) |
+| 1.1 | Day 1 · Session 1 | Graded judgements and a baseline score | [`D1_1_judge_graded_relevance.ipynb`](labs/D1_1_judge_graded_relevance.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_1_judge_graded_relevance.ipynb) |
+| 1.2 | Day 1 · Session 2 | BM25 with and without Arabic normalisation | [`D1_2_run_bm25_without.ipynb`](labs/D1_2_run_bm25_without.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_2_run_bm25_without.ipynb) |
+| 1.3 | Day 1 · Session 3 | Two embedding models: quality, size and latency | [`D1_3_embed_300_page.ipynb`](labs/D1_3_embed_300_page.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_3_embed_300_page.ipynb) |
+| 1.4 | Day 1 · Session 4 | Fusion, a reranker and its latency | [`D1_4_fuse_lexical_dense.ipynb`](labs/D1_4_fuse_lexical_dense.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_4_fuse_lexical_dense.ipynb) |
+| 2.1 | Day 2 · Session 1 | Two parsers scored on 30 pages | [`D2_1_score_two_parsers.ipynb`](labs/D2_1_score_two_parsers.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_1_score_two_parsers.ipynb) |
+| 2.2 | Day 2 · Session 2 | Two chunkings of the study plans | [`D2_2_chunk_study_plans.ipynb`](labs/D2_2_chunk_study_plans.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_2_chunk_study_plans.ipynb) |
+| 2.3 | Day 2 · Session 3 | Effective dates, versions and duplicates | [`D2_3_add_effective_dates.ipynb`](labs/D2_3_add_effective_dates.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_3_add_effective_dates.ipynb) |
+| 2.4 | Day 2 · Session 4 | Role labels and leak tests | [`D2_4_tag_chunks_role.ipynb`](labs/D2_4_tag_chunks_role.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_4_tag_chunks_role.ipynb) |
+| 3.1 | Day 3 · Session 1 | Three search tools and a traced agent | [`D3_1_expose_file_listing.ipynb`](labs/D3_1_expose_file_listing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_1_expose_file_listing.ipynb) |
+| 3.2 | Day 3 · Session 2 | Single-shot against iterative search | [`D3_2_compare_single_shot.ipynb`](labs/D3_2_compare_single_shot.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_2_compare_single_shot.ipynb) |
+| 3.3 | Day 3 · Session 3 | Offloading large results to files | [`D3_3_offload_large_search.ipynb`](labs/D3_3_offload_large_search.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_offload_large_search.ipynb) |
+| 3.4 | Day 3 · Session 4 | A graph of courses, prerequisites and rules | [`D3_4_build_small_graph.ipynb`](labs/D3_4_build_small_graph.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb) |
+| 4.1 | Day 4 · Session 1 | Free text-to-SQL on 20 statistical questions | [`D4_1_run_free_text.ipynb`](labs/D4_1_run_free_text.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_1_run_free_text.ipynb) |
+| 4.2 | Day 4 · Session 2 | Governed metrics and validated SQL | [`D4_2_answer_same_questions.ipynb`](labs/D4_2_answer_same_questions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_2_answer_same_questions.ipynb) |
+| 4.3 | Day 4 · Session 3 | Cost per question, tail latency and re-index time | [`D4_3_measure_cost_per.ipynb`](labs/D4_3_measure_cost_per.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_3_measure_cost_per.ipynb) |
+| 4.4 | Day 4 · Session 4 | Twenty failures, attributed by component | [`D4_4_attribute_20_failures.ipynb`](labs/D4_4_attribute_20_failures.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_4_attribute_20_failures.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
