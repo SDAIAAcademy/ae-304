@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.3.0 (2026-12-14)
+
+- Replaced: day 3, session 3 "Paging and offloading" (offloading large tool results is context engineering for agents, taught in AE-302) by "Assembling the context": which passages the model reads, how many and in which order, strongest first, weak and duplicate passages left out, a token budget, and position effects in a long context. New slides `context-is-assembled`, `window-is-not-reading`, `answering-page-moved`, `standin-reader`, `strongest-first`, `weak-passages-cost`, `assemble-code`, `four-designs`, `floor-by-slice`, `check-context-order`; removed `large-results`, `truncation-fails`, `offload-to-file`, `offload-results`, `paging-instead`, `check-offload`.
+- Replaced: Lab 3.3 `D3_3_offload_large_search` by `D3_3_assemble_context` ("Where the evidence sits in the context"). Without a key it uses `nibras_tools.standin_reader`, a script written after Liu et al., Lost in the Middle (TACL 2024), and says that its numbers describe the script; with a key the same cells ask the hosted model to cite a passage. Removed `list_courses`, `standin_count` and the reference `D3_3_offloaded.json`; `data/agent/large_questions.jsonl` stays because the supplied query vectors include it.
+- Changed: LO5 now covers the context handed to the model and its evidence names a context design measured on correct citations and tokens; the course description says so.
+- Added: `context-recall-first` (day 4, session 4): context recall, faithfulness and answer relevance on the attribution ladder; fix the retriever while context recall is low.
+- Added (day 1): a character n-gram row in `two-models-compared`, computed by the new `labs/_tools/char_ngram_baseline.py`; start simple and add embeddings where a slice shows a gap, and choosing an embedding model by licence, input length and where it may run (hosting in the Kingdom), in its notes; identifiers, negation and numbers in `errors-differ`; Arabizi in `dialect-failures` and the notes of `rewrite-from-corpus`. Day 1 prose shortened to 2,599 words on slides.
+- Reworded: the day 2 review question (now on keeping a query rewrite), the day 4 review question (now on assembling a context), the notes of `tool-loop` and the summary card of the day 3 `wrap-up`.
+- Practice: 20 exam-style questions, one or more per session (`re-lo1-recall-rr` to `re-lo3-fix-at-component`), two of them "choose TWO"; `re-lo5-offload` replaced by `re-lo5-context-budget`.
+- Sources: Liu et al. (Lost in the Middle) and Es et al. (RAGAS).
+
 ## 2027.2.0 (2026-11-24)
 
 - Added: query rewriting into the corpus's own words, on `vocabulary-gap` and `rewrite-from-corpus` (day 1, session 2), with an optional rewrite cell in Lab 1.2 step 5 and the practice question `re-lo2-rewrite-vocabulary`.
