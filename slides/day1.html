@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome the room and introduce yourself. Ask one calibrating question: who has shipped a search feature, and how did they know it was good? Most answers will be "people stopped complaining". Today replaces that with numbers. The room has built keyword, vector and hybrid search once, in AE-203 Building Applications on Language Models: do not teach that again. This course starts where it stopped: a graded test set, Arabic analysis, a reranker and latency, each measured. Rhythm: four sessions, each a short talk, a checkpoint and a 25-minute lab.</p></aside>
+  <aside class="notes"><p>Welcome the room and introduce yourself. Ask one calibrating question: who has shipped a search feature, and how did they know it was good? Most answers will be "people stopped complaining". Today replaces that with numbers. In AE-203 Building Applications on Language Models the room used a provided retriever, with keyword, vector and hybrid search introduced only as far as a grounded answer needed. This course builds each of them and measures each: a graded test set, Arabic analysis, embeddings, fusion, a reranker and latency. Rhythm: four sessions, each a short talk, a checkpoint and a 25-minute lab.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -12,15 +12,15 @@
   <h2>Nibras answers Al-Nuha University's students from 2,977 pages</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Regulations</b> in Arabic and English, amended by circulars over five years</li>
-      <li><b>Course pages and study plans</b> with tables, some of them scanned</li>
-      <li><b>Service guides</b> and news, written for students</li>
-      <li><b>A warehouse</b> of enrolments for statistical questions</li>
+      <li><b>Regulations</b> in Arabic and English, amended by circulars</li>
+      <li><b>Course pages and study plans</b>, some scanned</li>
+      <li><b>Service guides</b> and news</li>
+      <li><b>An enrolment warehouse</b> for statistics</li>
       <li>Some pages are <b>Restricted</b>: staff only</li>
     </ul>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Your role</h4><p class="small mb0">You are the retrieval engineer. The model is not your job; what it reads is.</p></div>
-      <div class="card c-coral flat"><h4>The decision owner</h4><p class="small mb0">The vice-rector for digital transformation wants numbers before the pilot widens.</p></div>
+      <div class="card c-teal flat"><h4>Your role</h4><p class="small mb0">Retrieval engineer: not the model, but what it reads.</p></div>
+      <div class="card c-coral flat"><h4>The decision owner</h4><p class="small mb0">The vice-rector for digital transformation wants numbers first.</p></div>
     </div>
   </div>
   <aside class="notes"><p>The university and everyone in it are fictional; the corpus is synthetic and generated with a fixed seed (labs/prepare_data.py), so every room sees the same numbers. Stress the split of responsibility: when Nibras answers wrongly, this course teaches you to say which component lost the answer.</p></aside>
@@ -32,13 +32,13 @@
   <div class="flow">
     <div class="step c-teal"><b>Question</b>"How many absences before I am denied the final exam?"</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Retrieval</b>the top 5 pages the model will read</div>
+    <div class="step c-cyan"><b>Retrieval</b>the top 5 pages</div>
     <div class="arrow">→</div>
-    <div class="step c-purple"><b>Generation</b>the answer written from those pages</div>
+    <div class="step c-purple"><b>Generation</b>the answer from them</div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="card c-coral flat"><h4>Judging only answers</h4><p class="small mb0">A model can answer from memory with the page missing, or paraphrase a superseded rule fluently.</p></div>
-    <div class="card c-teal flat"><h4>Judging retrieval</h4><p class="small mb0">Was the page that answers it in the top 10, and how high? Cheap, repeatable, no model needed.</p></div>
+    <div class="card c-coral flat"><h4>Judging only answers</h4><p class="small mb0">A fluent answer can come from memory, or from a superseded rule.</p></div>
+    <div class="card c-teal flat"><h4>Judging retrieval</h4><p class="small mb0">Is the answering page in the top 10, and how high? Cheap and repeatable.</p></div>
   </div>
   <aside class="notes"><p>Ask the room which layer they would fix first if the answers were wrong. The honest answer is "I don't know yet", and that is the point of a retrieval test set. Day 4 closes the loop by attributing failures to parsing, retrieval, ranking or generation.</p></aside>
 </section>
@@ -70,7 +70,7 @@
     </div>
     <div class="stack">
       <div class="stat"><div class="big">396</div><div class="lbl">judged pairs for 60 queries in test set v1</div></div>
-      <div class="callout warn small"><b>The bias.</b> A new system that finds pages no pooled system found is scored as wrong on them. Add its top results to the pool before you compare.</div>
+      <div class="callout warn small"><b>The bias.</b> A new system's unpooled pages score as wrong. Pool its top results before you compare.</div>
     </div>
   </div>
   <aside class="notes"><p>Pooling is how TREC-style evaluations stay affordable. In the lab each pair judges 20 queries from supplied pools, then compares with the reference grades. The stretch asks for five new queries as test set v1.1: version the test set like code.</p></aside>
@@ -80,9 +80,9 @@
   <div class="kicker">Three numbers, three questions</div>
   <h2>Recall, reciprocal rank and nDCG measure different failures</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Recall at 10</h4><p class="small mb0">Of the relevant pages, how many are in the top 10? The model cannot read what is not there.</p></div>
+    <div class="card c-teal"><h4>Recall at 10</h4><p class="small mb0">Share of relevant pages in the top 10. The model cannot read what is missing.</p></div>
     <div class="card c-cyan"><h4>Reciprocal rank</h4><p class="small mb0">1 over the rank of the first relevant page. Does the answer come first?</p></div>
-    <div class="card c-purple"><h4>nDCG at 10</h4><p class="small mb0">Rewards grade 3 above grade 1 and high ranks above low ones, scaled 0 to 1.</p></div>
+    <div class="card c-purple"><h4>nDCG at 10</h4><p class="small mb0">Rewards higher grades at higher ranks, scaled 0 to 1.</p></div>
   </div>
   <pre class="code s mt" data-file="Lab 1.1 · the gain of one ranking"><code class="language-python">dcg = sum((2**grade[p] - 1) / log2(rank + 1) for rank, p in enumerate(top10, 1))
 ndcg = dcg / ideal_dcg   # the same sum over the best possible order</code></pre>
@@ -116,12 +116,12 @@ ndcg = dcg / ideal_dcg   # the same sum over the best possible order</code></pre
   <div class="kicker">What the outcome asks for</div>
   <h2>Report every metric by language and by query type</h2>
   <ul class="bullets">
-    <li><b>Version the test set</b>: v1 is frozen; new queries make v1.1, so old numbers stay comparable</li>
-    <li><b>One file per run</b>: the ranking, the test-set version, the date, the settings</li>
+    <li><b>Version the test set</b>: v1 is frozen; new queries make v1.1</li>
+    <li><b>One file per run</b>: ranking, test-set version, date, settings</li>
     <li><b>Slices before averages</b>: an overall gain can be a loss on Arabic</li>
-    <li><b>Small test sets are noisy</b>: a difference of 0.01 on 60 queries is not a finding</li>
+    <li><b>Small sets are noisy</b>: 0.01 on 60 queries is not a finding</li>
   </ul>
-  <div class="callout note mt"><b>For a Saudi university.</b> An assistant for Arabic speakers that is only measured in English has not been measured. Half of test set v1 is Arabic, and a third of that is Gulf dialect.</div>
+  <div class="callout note mt"><b>For a Saudi university.</b> An Arabic assistant measured only in English has not been measured. Half of test set v1 is Arabic; a third of that is Gulf dialect.</div>
   <aside class="notes"><p>The lab saves artifacts/D1_1/baseline_report.json: this is the format the capstone README reports. Multilingual benchmarks such as MIRACL report results per language for the same reason. Sources: MIRACL (see course sources).</p></aside>
 </section>
 
@@ -129,14 +129,14 @@ ndcg = dcg / ideal_dcg   # the same sum over the best possible order</code></pre
   <div class="kicker">Checkpoint</div>
   <h2>Which change to the evaluation would you make first?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Nibras's search scores nDCG@10 0.47 overall. A colleague proposes a new embedding model that scores 0.49 on the same 60 queries, judged only on pages the old system found. What do you do first?</p>
+    <p class="lead">Nibras's search scores nDCG@10 0.47. A new embedding model scores 0.49 on the same 60 queries, judged only on pages the old system found. What do you do first?</p>
     <div class="opts">
       <div class="opt" data-why="Trusts an overall gain of 0.02 on 60 queries as a finding, without slices or a fair pool">Adopt it: 0.49 is higher than 0.47</div>
       <div class="opt" data-ok>Add the new model's top results to the pool, judge them, then compare by language</div>
       <div class="opt" data-why="Thinks answer quality can replace a retrieval measurement">Judge the model's answers instead of its rankings</div>
       <div class="opt" data-why="Treats more queries as the cure for a biased pool">Double the test set to 120 queries and rerun</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Unjudged pages count as not relevant, so a system that finds new pages is scored low on them. Pool first, then read the gain by language and type.</div>
+    <div class="callout tip why"><b>Why.</b> Unjudged pages count as not relevant. Pool first, then read the gain by language and type.</div>
   </div>
   <aside class="notes"><p>Answer: B. D is a good idea later, but more queries judged on a biased pool are still biased. If many pick A, return to the slices table: 0.02 overall can be a loss on Arabic.</p></aside>
 </section>
@@ -208,8 +208,8 @@ SELECT id, bm25(idx) FROM idx
     <div class="step c-purple"><b>3 · Index</b>the analysed words, not the raw text</div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="card c-coral flat"><h4>The classic bug</h4><p class="small mb0">Normalising the pages but not the query, or the reverse: every match fails silently.</p></div>
-    <div class="card c-teal flat"><h4>Light, not deep</h4><p class="small mb0">A root-based stemmer merges words with different meanings. Light stemming removes affixes only.</p></div>
+    <div class="card c-coral flat"><h4>The classic bug</h4><p class="small mb0">Normalising only one side: every match fails silently.</p></div>
+    <div class="card c-teal flat"><h4>Light, not deep</h4><p class="small mb0">Root stemming merges different meanings; light stemming removes affixes only.</p></div>
   </div>
   <aside class="notes"><p>Tools for production: CAMeL Tools and PyArabic both ship normalisers and morphological analysers. In the lab you write a dozen lines yourself so you know what each rule does; the stretch gives the title its own column and weight.</p></aside>
 </section>
@@ -235,7 +235,7 @@ SELECT id, bm25(idx) FROM idx
     <div class="msg user"><span class="who">Student</span><span class="ar">ابي اوقف دراستي ترم كم مره يسمحون</span></div>
     <div class="msg ai bad"><span class="who">Top result</span>Article 36, lateness to an exam</div>
   </div>
-  <div class="callout tip mt-s"><b>Takeaway.</b> <span class="ar">اوقف دراستي</span> means "postpone my study", but the regulation says <span class="ar">تأجيل الدراسة</span>. No spelling rule bridges that; other words can: the corpus's own, or a model of meaning.</div>
+  <div class="callout tip mt-s"><b>Takeaway.</b> <span class="ar">اوقف دراستي</span> means "postpone my study"; the regulation says <span class="ar">تأجيل الدراسة</span>. Other words bridge that: the corpus's own, or a model of meaning. Arabizi, Arabic typed in Latin letters, shares no script with the pages at all.</div>
   <aside class="notes"><p>A real top result from Lab 1.2 step 5 (query Q57). Translate for non-Arabic speakers: "I want to stop my studies for a term, how many times is it allowed". The next two slides bridge the gap with the corpus's words; Session 3 tries meaning.</p></aside>
 </section>
 
@@ -254,8 +254,8 @@ SELECT id, bm25(idx) FROM idx
       </table>
     </div>
     <div class="stack">
-      <div class="card c-coral flat"><h4>What BM25 returns</h4><p class="small mb0">Circular 2024-090 first. Article 43, on the incomplete grade, is not in the top 10.</p></div>
-      <div class="card c-teal flat"><h4>How to read it</h4><p class="small mb0">The words that carry the question have a count of 0: the student and the regulation use different words.</p></div>
+      <div class="card c-coral flat"><h4>What BM25 returns</h4><p class="small mb0">Circular 2024-090 first; Article 43, on the incomplete grade, not in the top 10.</p></div>
+      <div class="card c-teal flat"><h4>How to read it</h4><p class="small mb0">The words that carry the question have a count of 0.</p></div>
     </div>
   </div>
   <aside class="notes"><p>Ask the room which words carry the meaning: <span class="ar">كملتها</span> ("finished it"). The regulation calls it <span class="ar">تقدير غير مكتمل</span>. The counts are document frequencies in the normalised index of Lab 1.2: the same analyser, the same 2,617 Public pages. This query is not in test set v1. Figures: labs/_tools/rewrite_and_migration.py.</p></aside>
@@ -272,21 +272,21 @@ SELECT id, bm25(idx) FROM idx
       <tr class="hl"><td class="ar">تقدير غير مكتمل</td><td class="num">16 · 10 · 1</td><td>first</td></tr>
     </table>
     <ul class="bullets small">
-      <li><b>Take the target from the corpus</b>: a title or a heading, run through the same analyser</li>
-      <li><b>Check it</b>: every added word occurs in the index, or the rewrite does nothing</li>
+      <li><b>Take the target from the corpus</b>: a title or heading, analysed the same way</li>
+      <li><b>Check it</b>: every added word must be in the index</li>
       <li><b>Add, do not replace</b>: keep the student's words</li>
       <li><b>Measure it</b> on the dialect slice and on the rest</li>
     </ul>
   </div>
-  <div class="callout warn mt-s"><b>What goes wrong.</b> A rewrite that sounds right but uses words the corpus never uses fails silently: the ranking does not move.</div>
-  <aside class="notes"><p>Same query as the previous slide; each row adds words to it and searches the normalised index again. Where rewrites come from: search logs, a person who reads the failures, or a model that proposes them. Whoever proposes them, the index's vocabulary decides which to keep. Lab 1.2 has an optional cell that does this for the test set's dialect failures; keep its result for the debrief. Figures: labs/_tools/rewrite_and_migration.py.</p></aside>
+  <div class="callout warn mt-s"><b>What goes wrong.</b> A rewrite in words the corpus never uses fails silently: the ranking does not move.</div>
+  <aside class="notes"><p>Same query as the previous slide; each row adds words to it and searches the normalised index again. Where rewrites come from: search logs, a person who reads the failures, or a model that proposes them. Whoever proposes them, the index's vocabulary decides which to keep. Lab 1.2 has an optional cell that does this for the test set's dialect failures; keep its result for the debrief. Arabizi (Arabic in Latin letters, "abi a2ajel") needs transliteration or a rewrite into Arabic script before any of this: no page shares its script. Figures: labs/_tools/rewrite_and_migration.py.</p></aside>
 </section>
 
 <section class="slide" id="check-normalisation" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
   <h2>Why did Arabic recall not move?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. English is unchanged too. What is the most likely cause?</p>
+    <p class="lead">The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. What is the most likely cause?</p>
     <div class="opts">
       <div class="opt" data-why="Blames the ranking function for what is a mismatch between query and index text">BM25 cannot rank Arabic text</div>
       <div class="opt" data-why="Assumes dialect explains all of Arabic, when dialect is only 10 of the 30 Arabic queries">The Arabic queries are all in dialect</div>
@@ -312,10 +312,10 @@ SELECT id, bm25(idx) FROM idx
     <ul class="bullets">
       <li>A model turns each page into <b>384 numbers</b>; the query too</li>
       <li>Search is a <b>dot product</b> of the query with every page</li>
-      <li><b>Multilingual</b> models put an Arabic question near an English answer</li>
-      <li>No word has to match: "drop a course" can find "withdrawal"</li>
+      <li><b>Multilingual</b> models put Arabic questions near English answers</li>
+      <li>No word must match: "drop a course" finds "withdrawal"</li>
     </ul>
-    <div class="card c-teal"><h4>The two models of Lab 1.3</h4><p class="small mb0"><b>multilingual-e5-small</b> and <b>paraphrase-multilingual-MiniLM-L12-v2</b>: open weights, 384 dimensions, small enough for a laptop processor or a free Colab runtime.</p></div>
+    <div class="card c-teal"><h4>The two models of Lab 1.3</h4><p class="small mb0"><b>multilingual-e5-small</b> and <b>paraphrase-multilingual-MiniLM-L12-v2</b>: open weights, 384 dimensions, laptop-sized.</p></div>
   </div>
   <aside class="notes"><p>Keep the maths light: cosine similarity on normalised vectors is the dot product. The labs read supplied vectors on a laptop (data/vectors/), made with these two models; in Colab the models load and embed the 300-page sample live. Nothing downloads a model on a participant's laptop unless they set AE304_MODELS=load.</p></aside>
 </section>
@@ -345,23 +345,24 @@ model.encode("passage: " + page_text)</code></pre>
     <tr><td>multilingual-e5-small</td><td class="num">0.375</td><td class="num">0.639</td><td class="num">0.401</td><td class="num">0.07</td></tr>
     <tr><td>multilingual MiniLM</td><td class="num">0.419</td><td class="num">0.582</td><td class="num">0.579</td><td class="num">0.325</td></tr>
     <tr class="hl"><td>BM25 normalised (Lab 1.2)</td><td class="num">0.543</td><td class="num">0.532</td><td class="num">0.433</td><td class="num">0.25</td></tr>
+    <tr><td>character 2- to 4-grams, no model</td><td class="num">0.558</td><td class="num">0.513</td><td class="num">0.395</td><td class="num">0.26</td></tr>
   </table>
   <div class="cols cols-2 mt-s">
-    <div class="card c-coral flat"><h4>Unflattering and true</h4><p class="small mb0">On Arabic in standard spelling, normalised BM25 beats both models.</p></div>
+    <div class="card c-coral flat"><h4>Unflattering and true</h4><p class="small mb0">On Arabic, normalised BM25 and character n-grams, with no model, beat both models.</p></div>
     <div class="card c-teal flat"><h4>Where dense helps</h4><p class="small mb0">e5 on English; MiniLM on dialect, the row BM25 could not fix.</p></div>
   </div>
-  <aside class="notes"><p>Keep this finding honest: a leaderboard rank does not predict your corpus. MiniLM's recall is higher but its ranks are lower (nDCG similar to e5 overall: 0.501 against 0.507). Ask which model they would ship for Nibras and what would change their mind. There is no single right answer; there is a right way to argue it, from the slices.</p></aside>
+  <aside class="notes"><p>Keep this finding honest: a leaderboard rank does not predict your corpus. Start with the simplest search that passes the test set, and add embeddings where a slice shows a gap. The character n-gram row is TF-IDF over 2- to 4-letter pieces of the normalised text, no model at all (figures: labs/_tools/char_ngram_baseline.py); it matches spelling variants within one script and nothing across languages or scripts. Choose an embedding model on your own queries and varieties, and check four more things: the languages it was trained on, the licence of its weights, its input length, and where it may run, since page text that carries personal data may have to stay on hosting inside the Kingdom. MiniLM's recall is higher but its ranks are lower (nDCG similar to e5 overall: 0.501 against 0.507). Ask which model they would ship for Nibras and what would change their mind. There is no single right answer; there is a right way to argue it, from the slices.</p></aside>
 </section>
 
 <section class="slide" data-label="Cost" id="embedding-cost" data-lo="LO2">
   <div class="kicker">What embedding costs</div>
-  <h2>Embedding the corpus takes minutes; each query adds tens of milliseconds</h2>
+  <h2>Embed the corpus once, offline, in minutes; each query adds tens of milliseconds online</h2>
   <div class="cols cols-3">
     <div class="stat"><div class="big">7.3 min</div><div class="lbl">to embed all 2,977 pages with e5, laptop processor</div></div>
     <div class="stat"><div class="big">82 ms</div><div class="lbl">e5 query embedding, 95th percentile</div></div>
     <div class="stat"><div class="big">252 ms</div><div class="lbl">MiniLM query embedding, 95th percentile</div></div>
   </div>
-  <p class="small mt">Measured once when the supplied vectors were made: 300 pages in 44.1 s (e5) and 27.4 s (MiniLM), on a shared laptop. Your Colab numbers will differ; the ratio between indexing and querying will not.</p>
+  <p class="small mt">Measured on a shared laptop: 300 pages in 44.1 s (e5), 27.4 s (MiniLM). Your numbers will differ; the ratio will not.</p>
   <aside class="notes"><p>Sources: the timings are in data/reference/timings.json, written by labs/_tools/make_vectors.py. MiniLM was faster to index here but slower per query on this machine; timings on a shared laptop are noisy, which is why the lab reports the 95th percentile and not one run.</p></aside>
 </section>
 
@@ -381,7 +382,7 @@ model.encode("passage: " + page_text)</code></pre>
       <div class="stat"><div class="big">−0.15 to 0.09</div><div class="lbl">the same query with MiniLM pages</div></div>
     </div>
   </div>
-  <div class="callout warn mt-s"><b>What goes wrong.</b> Both models give 384 numbers, so a mixed index raises no error. The old pages simply never compete.</div>
+  <div class="callout warn mt-s"><b>What goes wrong.</b> Both models give 384 numbers, so a mixed index raises no error; old pages never compete.</div>
   <aside class="notes"><p>The queries are already embedded with e5; a random share of the pages (seed 304) has been re-embedded, the rest keep their MiniLM vectors. Every page in every top 10 is a moved page: a vector from another model is not a worse match, it is no match, so the score rises only with the share moved. Ask: what would users report during this migration? "Some answers vanished", with nothing in the logs. Figures: labs/_tools/rewrite_and_migration.py on the supplied vectors.</p></aside>
 </section>
 
@@ -389,15 +390,15 @@ model.encode("passage: " + page_text)</code></pre>
   <div class="kicker">The procedure</div>
   <h2>A new model means a new index: re-embed everything, then switch queries and pages together</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Build beside</b>embed the whole corpus with the new model into a second index</div>
+    <div class="step c-teal"><b>1 · Build beside</b>re-embed every page into a second index</div>
     <div class="arrow">→</div>
     <div class="step c-cyan"><b>2 · Measure</b>the test set by language on the new index</div>
     <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Switch together</b>query model and index in one step; keep the old one to roll back</div>
+    <div class="step c-purple"><b>3 · Switch together</b>query model and index at once; keep the old to roll back</div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="card c-teal flat"><h4>Record the model</h4><p class="small mb0">Store the model's name with the index and refuse a query vector from any other.</p></div>
-    <div class="card c-coral flat"><h4>Plan the time</h4><p class="small mb0">The full re-embedding is the cost of the change: 7.3 minutes here, much longer at a million pages.</p></div>
+    <div class="card c-teal flat"><h4>Record the model</h4><p class="small mb0">Store its name with the index; refuse query vectors from any other.</p></div>
+    <div class="card c-coral flat"><h4>Plan the time</h4><p class="small mb0">Re-embedding everything is the cost: 7.3 minutes here, far longer at a million pages.</p></div>
   </div>
   <aside class="notes"><p>The same holds for any change that moves the vectors: another model version, other prefixes, another maximum length. Incremental updates (Day 4 Session 3) are right only inside one model. Lab 1.3 has an optional cell that queries one model's index with the other's query vectors; keep its result for the debrief.</p></aside>
 </section>
@@ -434,7 +435,7 @@ model.encode("passage: " + page_text)</code></pre>
       <div class="opt" data-why="Assumes a bigger model fixes a difference that could come from the corpus or the queries">A larger embedding model will beat BM25 on both languages</div>
       <div class="opt" data-why="Averages away the slices the decision depends on">The two are equal, since their averages are close</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The two rankings fail on different queries. When errors differ, fusing the rankings often beats either one, which is the next session.</div>
+    <div class="callout tip why"><b>Why.</b> The two rankings fail on different queries; fusing them often beats either one (next session).</div>
   </div>
   <aside class="notes"><p>Answer: A. B is tempting after the table, but MiniLM did better than e5 on Arabic and on dialect: "dense" is not one thing.</p></aside>
 </section>
@@ -451,10 +452,10 @@ model.encode("passage: " + page_text)</code></pre>
   <h2>Lexical and dense search fail on different queries</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>BM25 finds</h4><p class="small mb0">Course codes, circular numbers, article numbers, exact names: "CSC 301", "2025-118".</p></div>
-    <div class="card c-cyan"><h4>Dense finds</h4><p class="small mb0">Paraphrases, everyday words, the other language: "drop a course", a question in English about an Arabic page.</p></div>
+    <div class="card c-cyan"><h4>Dense finds</h4><p class="small mb0">Paraphrases, everyday words, the other language: "drop a course".</p></div>
   </div>
-  <div class="callout note mt"><b>The idea.</b> Run both, then merge the two rankings into one. The question is how to merge two lists whose scores are on different scales.</div>
-  <aside class="notes"><p>Ask the room for a query each method would fail on. A code like "CLS 334" has no meaning for an embedding model; "how do I stop my studies for a term" has no word in common with the article.</p></aside>
+  <div class="callout note mt"><b>Run both and merge.</b> An identifier has no meaning to embed, and "14 days" sits close to "41 days": exact words need exact matching. The question is how to merge two rankings.</div>
+  <aside class="notes"><p>Ask the room for a query each method would fail on. A code like "CLS 334" has no meaning for an embedding model; "how do I stop my studies for a term" has no word in common with the article. Dense search is also weak on negation ("courses without a lab" lands near "courses with a lab") and on numbers, whose embeddings barely differ. An agent that looks up an account or student number needs an exact lookup, not a meaning search.</p></aside>
 </section>
 
 <section class="slide" data-label="Scales" id="score-scales" data-lo="LO2">
@@ -500,15 +501,15 @@ model.encode("passage: " + page_text)</code></pre>
   <div class="kicker">The second stage</div>
   <h2>A cross-encoder reads the query and each candidate together</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · First stage</b>BM25 and dense, fused: top 30 in milliseconds</div>
+    <div class="step c-teal"><b>1 · First stage</b>fused top 30, in milliseconds</div>
     <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Rerank</b>a model scores each (query, page) pair: 30 model calls</div>
+    <div class="step c-cyan"><b>2 · Rerank</b>one model call per (query, page) pair</div>
     <div class="arrow">→</div>
     <div class="step c-purple"><b>3 · Top 5</b>what the generator reads</div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="card c-teal flat"><h4>Why it is better</h4><p class="small mb0">It sees both texts at once, so it can judge whether the page answers this question.</p></div>
-    <div class="card c-coral flat"><h4>Why it is slow</h4><p class="small mb0">One forward pass per candidate, every query. Nothing can be computed ahead.</p></div>
+    <div class="card c-teal flat"><h4>Why it is better</h4><p class="small mb0">It reads both texts at once and judges whether the page answers the question.</p></div>
+    <div class="card c-coral flat"><h4>Why it is slow</h4><p class="small mb0">One pass per candidate per query; nothing is computed ahead.</p></div>
   </div>
   <aside class="notes"><p>The lab uses mmarco-mMiniLMv2-L12-H384-v1, a multilingual cross-encoder with open weights. Its scores for the fused candidates are supplied (data/reference/rerank_scores.json), computed once on a laptop, so no participant downloads it; they cover 92% of the fused top 30.</p></aside>
 </section>
@@ -536,8 +537,8 @@ model.encode("passage: " + page_text)</code></pre>
     <div class="row"><span>depth 20 · 7.3 s</span><div class="bar c-cyan" style="--w:63.3%"></div><span class="val">0.633</span></div>
     <div class="row"><span>depth 30 · 11.0 s</span><div class="bar c-cyan" style="--w:63.3%"></div><span class="val">0.633</span></div>
   </div>
-  <p class="caption">nDCG@10 overall by rerank depth, with the p95 latency of reranking on the laptop. Without a reranker: 0.570.</p>
-  <div class="callout tip mt-s"><b>Takeaway.</b> Set the latency budget first, then pick the deepest rerank that fits it.</div>
+  <p class="caption">nDCG@10 by rerank depth, with p95 rerank latency on the laptop. No reranker: 0.570.</p>
+  <div class="callout tip mt-s"><b>Takeaway.</b> Set the latency budget, then the deepest rerank that fits.</div>
   <aside class="notes"><p>Day 4 Session 3 returns to this with a 400 ms retrieval budget for Nibras: on this hardware no rerank depth fits, so the decision becomes "rerank on a GPU or not at all", and the table says what "not at all" costs (0.570 against 0.633).</p></aside>
 </section>
 
@@ -545,14 +546,14 @@ model.encode("passage: " + page_text)</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Should Nibras ship the reranker?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">Retrieval for Nibras must answer within 400 ms at the 95th percentile. Reranking the top 30 raises nDCG@10 from 0.570 to 0.633 and takes 11 s at p95 on the current servers, which have no GPU. What do you recommend?</p>
+    <p class="lead">Retrieval must answer within 400 ms at p95. Reranking the top 30 raises nDCG@10 from 0.570 to 0.633 and takes 11 s at p95 on the current servers, which have no GPU. What do you recommend?</p>
     <div class="opts">
       <div class="opt" data-why="Lets the quality gain override a stated latency budget">Ship it: quality matters more than speed</div>
       <div class="opt" data-why="Assumes depth is the only lever, when even depth 5 takes 1.9 s on this hardware">Ship it with a rerank depth of 5</div>
       <div class="opt" data-ok>Ship hybrid RRF now and measure the reranker on a GPU before deciding</div>
       <div class="opt" data-why="Drops fusion's measured gain over BM25 alone along with the reranker">Ship BM25 alone, since reranking is too slow</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> No rerank depth fits 400 ms on this hardware, and RRF already beats each input. The reranker's gain is real, so it deserves a measurement on the hardware that could serve it.</div>
+    <div class="callout tip why"><b>Why.</b> No rerank depth fits 400 ms on this hardware, and RRF already beats each input. Measure the reranker on hardware that could serve it.</div>
   </div>
   <aside class="notes"><p>Answer: C. B is the trap for people who read only the stretch chart: the depth table also says depth 5 costs 1.9 s here. D throws away fusion's gain.</p></aside>
 </section>
@@ -567,7 +568,7 @@ model.encode("passage: " + page_text)</code></pre>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Measure retrieval alone</h4><p class="small mb0">A versioned test set with graded judgements, reported by language and query type.</p></div>
-    <div class="card c-coral"><h4>Arabic needs analysis</h4><p class="small mb0">Normalise both sides. It lifted Arabic recall from 0.34 to 0.44; dialect needs other words, not other spellings.</p></div>
+    <div class="card c-coral"><h4>Arabic needs analysis</h4><p class="small mb0">Normalise both sides: Arabic recall 0.34 to 0.44. Dialect needs other words.</p></div>
     <div class="card c-purple"><h4>Gain and latency in one row</h4><p class="small mb0">Fusion is nearly free; reranking gains most and may not fit the budget.</p></div>
   </div>
   <aside class="notes"><p>Ask each table for the one number from today they would put on Nibras's dashboard. Good answers: nDCG@10 on Arabic queries, dialect recall, p95 latency of the first stage.</p></aside>
@@ -576,6 +577,6 @@ model.encode("passage: " + page_text)</code></pre>
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 2: Prepare the corpus</h2>
-  <p class="lead">Tomorrow the problems move upstream: scanned pages that parse to nothing, tables cut in half, rules amended by circulars, and pages a student must never see. Unfinished labs can be finished at home; each one starts from a supplied state.</p>
+  <p class="lead">Tomorrow the problems move upstream: scanned pages that parse to nothing, tables cut in half, amended rules, and pages a student must never see. Each lab starts from a supplied state, so unfinished ones can be finished at home.</p>
   <aside class="notes"><p>Nothing to install. Ask participants to keep their artifacts/D1_4/results.json: the capstone README reports a table of the same shape. Day 2 labs do not depend on Day 1 results.</p></aside>
 </section>
