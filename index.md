@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-304/slides/day1.md
   - Judge graded relevance against a written guideline
   - Compute recall at 10, reciprocal rank and nDCG at 10
   - Report retrieval quality by language and query type
-  - [Lab 1.1: Graded judgements and a baseline score (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D1_1_judge_graded_relevance.ipynb)
+  - [Lab 1.1: Graded judgements and a baseline score (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_1_judge_graded_relevance.ipynb)
 - **Session 2: Lexical search and Arabic text**
   - Explain how BM25 weighs rare and repeated words
   - Normalise Arabic text and apply light stemming on both sides
   - Measure the gain on Arabic and dialect queries
-  - [Lab 1.2: BM25 with and without Arabic normalisation (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D1_2_run_bm25_without.ipynb)
+  - [Lab 1.2: BM25 with and without Arabic normalisation (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_2_run_bm25_without.ipynb)
 - **Session 3: Dense retrieval and embedding choice**
   - Embed pages and queries with an open multilingual model
   - Follow a model card's input conventions and show why they matter
   - Compare exact and approximate indexes on quality, size and latency
-  - [Lab 1.3: Two embedding models: quality, size and latency (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D1_3_embed_300_page.ipynb)
+  - [Lab 1.3: Two embedding models: quality, size and latency (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_3_embed_300_page.ipynb)
 - **Session 4: Hybrid search and reranking**
   - Fuse two rankings with reciprocal rank fusion
   - Rerank candidates with a cross-encoder
   - Decide on a reranker from its gain and its 95th-percentile latency
-  - [Lab 1.4: Fusion, a reranker and its latency (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D1_4_fuse_lexical_dense.ipynb)
+  - [Lab 1.4: Fusion, a reranker and its latency (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_4_fuse_lexical_dense.ipynb)
 
 ### Day 2: Prepare the corpus
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-304/slides/day2.md
   - Score parsed text against reference text with a word error rate
   - Score tables cell by cell
   - Route pages to a parser by page type
-  - [Lab 2.1: Two parsers scored on 30 pages (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D2_1_score_two_parsers.ipynb)
+  - [Lab 2.1: Two parsers scored on 30 pages (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_1_score_two_parsers.ipynb)
 - **Session 2: Chunking by structure**
   - Chunk documents by headings and keep the heading path
   - Compare chunkings by retrieval on table questions
   - Recommend a chunking from the evidence
-  - [Lab 2.2: Two chunkings of the study plans (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D2_2_chunk_study_plans.ipynb)
+  - [Lab 2.2: Two chunkings of the study plans (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_2_chunk_study_plans.ipynb)
 - **Session 3: Dates, versions and duplicates**
   - Read effective dates and amended articles from circulars
   - Keep a validity interval for every version
   - Remove near-duplicates and write staleness tests
-  - [Lab 2.3: Effective dates, versions and duplicates (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D2_3_add_effective_dates.ipynb)
+  - [Lab 2.3: Effective dates, versions and duplicates (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_3_add_effective_dates.ipynb)
 - **Session 4: Permissions in the index**
   - Tag every chunk with its document's classification and roles
   - Filter before ranking rather than after
   - Run leak and utility tests from a student account
-  - [Lab 2.4: Role labels and leak tests (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D2_4_tag_chunks_role.ipynb)
+  - [Lab 2.4: Role labels and leak tests (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_4_tag_chunks_role.ipynb)
 
 ### Day 3: Agentic search and knowledge
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-304/slides/day3.md
   - Write search tools whose descriptions say when to use them
   - Trace an agent's tool choices
   - Judge a choice by its cost and its answer
-  - [Lab 3.1: Three search tools and a traced agent (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D3_1_expose_file_listing.ipynb)
+  - [Lab 3.1: Three search tools and a traced agent (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_1_expose_file_listing.ipynb)
 - **Session 2: Multi-step questions**
   - Write an iterative search loop with stop rules
   - Compare single-shot and iterative search on accuracy, searches and tokens
   - Set a search budget from the evidence
-  - [Lab 3.2: Single-shot against iterative search (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D3_2_compare_single_shot.ipynb)
+  - [Lab 3.2: Single-shot against iterative search (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_2_compare_single_shot.ipynb)
 - **Session 3: Paging and offloading**
   - Measure what a large result costs in tokens
   - Offload results to a file behind a stub
   - Compare accuracy and tokens with and without offloading
-  - [Lab 3.3: Offloading large results to files (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D3_3_offload_large_search.ipynb)
+  - [Lab 3.3: Offloading large results to files (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_offload_large_search.ipynb)
 - **Session 4: Knowledge graphs for linked facts**
   - Build a graph of courses, prerequisites and rules from extracted facts
   - Expose graph queries as tools
   - Compare relationship answers with and without the graph
-  - [Lab 3.4: A graph of courses, prerequisites and rules (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D3_4_build_small_graph.ipynb)
+  - [Lab 3.4: A graph of courses, prerequisites and rules (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb)
 
 ### Day 4: Structured data and diagnosis
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ae-304/slides/day4.md
   - Give a model a schema and ask it for SQL
   - Measure execution accuracy against reference answers
   - Classify text-to-SQL failures and what the model could read
-  - [Lab 4.1: Free text-to-SQL on 20 statistical questions (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D4_1_run_free_text.ipynb)
+  - [Lab 4.1: Free text-to-SQL on 20 statistical questions (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_1_run_free_text.ipynb)
 - **Session 2: Semantic layers and validated SQL**
   - Define metrics as version-controlled views and a catalog
   - Compile and validate metric requests before running them
   - Write the decision memo from the comparison
-  - [Lab 4.2: Governed metrics and validated SQL (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D4_2_answer_same_questions.ipynb)
+  - [Lab 4.2: Governed metrics and validated SQL (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_2_answer_same_questions.ipynb)
 - **Session 3: Cost, latency and freshness**
   - Compute tokens and cost per question for a pipeline
   - Measure latency by stage and report its tail
   - Re-index a changed document incrementally and mark its stale vector
-  - [Lab 4.3: Cost per question, tail latency and re-index time (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D4_3_measure_cost_per.ipynb)
+  - [Lab 4.3: Cost per question, tail latency and re-index time (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_3_measure_cost_per.ipynb)
 - **Session 4: Diagnosing failures by component**
   - Attribute a failure to parsing, retrieval, ranking or generation
   - Fix the weakest component and measure again
   - Explain why failures move down the ladder
-  - [Lab 4.4: Twenty failures, attributed by component (25 min)](https://sdaiaacademy.github.io/ae-304/labs/D4_4_attribute_20_failures.ipynb)
+  - [Lab 4.4: Twenty failures, attributed by component (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_4_attribute_20_failures.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -215,4 +215,4 @@ A measured retrieval layer for the university's assistant, or for a synthetic or
 
 SDAIA Academy · AI Engineering Track · Retrieval and Knowledge Engineering for Language Model Systems
 
-Course version 2027.2.0 · engine 1.0.0 · built 2026-12-09 · commit 58aaf00
+Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 177d38a

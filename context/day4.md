@@ -141,7 +141,7 @@ Lab 4.1 · 25 min
 
 Ask a model for SQL on 20 statistical questions over the student warehouse, measure execution accuracy against the reference answers, classify each failure, and list which tables the queries read.
 
-[D4_1_run_free_text.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D4_1_run_free_text.ipynb)
+[D4_1_run_free_text.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_1_run_free_text.ipynb)
 
 - [ ] The schema the model sees (4 min)
 - [ ] Ask for SQL on 20 questions (6 min)
@@ -269,7 +269,7 @@ Lab 4.2 · 25 min
 
 Answer the same 20 questions through a catalog of governed metrics with compiled and validated SQL, compare execution accuracy and confident wrong answers with Lab 4.1, and write the one-page decision memo.
 
-[D4_2_answer_same_questions.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D4_2_answer_same_questions.ipynb)
+[D4_2_answer_same_questions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_2_answer_same_questions.ipynb)
 
 - [ ] The views and the metric catalog (4 min)
 - [ ] Compile a metric request to SQL (7 min)
@@ -361,7 +361,7 @@ Lab 4.3 · 25 min
 
 Measure tokens and cost per question for three pipelines, the 95th-percentile latency of each retrieval stage, and the time to make a changed circular searchable, in full and incrementally.
 
-[D4_3_measure_cost_per.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D4_3_measure_cost_per.ipynb)
+[D4_3_measure_cost_per.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_3_measure_cost_per.ipynb)
 
 - [ ] Tokens and cost per question, three pipelines (6 min)
 - [ ] Latency by stage, and its tail (7 min)
@@ -454,7 +454,7 @@ Lab 4.4 · 25 min
 
 Attribute 20 reported failures to parsing, retrieval, ranking or generation from their traces, re-parse the parsing failures, search again, and compare the counts before and after.
 
-[D4_4_attribute_20_failures.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D4_4_attribute_20_failures.ipynb)
+[D4_4_attribute_20_failures.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_4_attribute_20_failures.ipynb)
 
 - [ ] The attribution ladder (4 min)
 - [ ] Attribute each failure (8 min)

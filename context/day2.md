@@ -172,7 +172,7 @@ Lab 2.1 · 25 min
 
 Score a text-layer parser and a layout-aware parser on 30 scanned and digital pages with tables against reference text, by page type, and write the routing rule that picks one per page.
 
-[D2_1_score_two_parsers.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D2_1_score_two_parsers.ipynb)
+[D2_1_score_two_parsers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_1_score_two_parsers.ipynb)
 
 - [ ] One page, three ways (3 min)
 - [ ] Word error rate after normalisation (7 min)
@@ -274,7 +274,7 @@ Lab 2.2 · 25 min
 
 Chunk the study plans in fixed windows and by headings with their heading path, and compare how many of 20 table questions each chunking answers in the top 3.
 
-[D2_2_chunk_study_plans.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D2_2_chunk_study_plans.ipynb)
+[D2_2_chunk_study_plans.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_2_chunk_study_plans.ipynb)
 
 - [ ] One plan, as the parser gave it (3 min)
 - [ ] Fixed windows of 120 words (5 min)
@@ -374,7 +374,7 @@ Lab 2.3 · 25 min
 
 Read effective dates from the circulars, give every version a validity interval, drop near-duplicate copies, and pass 15 staleness tests whose answer changed in a newer circular.
 
-[D2_3_add_effective_dates.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D2_3_add_effective_dates.ipynb)
+[D2_3_add_effective_dates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_3_add_effective_dates.ipynb)
 
 - [ ] Fifteen questions, answered from stale text (3 min)
 - [ ] Read effective dates and amended articles (7 min)
@@ -462,7 +462,7 @@ Lab 2.4 · 25 min
 
 Tag every page with role and classification from its document, filter before ranking, and run 12 leak tests from a student account with a utility check that nothing allowed is lost.
 
-[D2_4_tag_chunks_role.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D2_4_tag_chunks_role.ipynb)
+[D2_4_tag_chunks_role.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_4_tag_chunks_role.ipynb)
 
 - [ ] Search as the test student with no filter (4 min)
 - [ ] Tag every page from its document (6 min)

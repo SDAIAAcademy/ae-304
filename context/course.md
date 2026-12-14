@@ -168,7 +168,7 @@ Lab 1.1 · 25 min
 
 Judge graded relevance for 40 bilingual queries in pairs, measure agreement with the reference judgements of test set v1, and score the supplied baseline by language and query type.
 
-[D1_1_judge_graded_relevance.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D1_1_judge_graded_relevance.ipynb)
+[D1_1_judge_graded_relevance.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_1_judge_graded_relevance.ipynb)
 
 - [ ] The guideline and the pools (3 min)
 - [ ] Judge your 20 queries, in pairs (9 min)
@@ -316,7 +316,7 @@ Lab 1.2 · 25 min
 
 Run BM25 in SQLite full-text search on raw text and after your own Arabic normalisation and light stemming, and compare recall on Arabic and dialect queries.
 
-[D1_2_run_bm25_without.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D1_2_run_bm25_without.ipynb)
+[D1_2_run_bm25_without.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_2_run_bm25_without.ipynb)
 
 - [ ] FTS5 on raw text: the baseline again (4 min)
 - [ ] Write the normaliser (7 min)
@@ -446,7 +446,7 @@ Lab 1.3 · 25 min
 
 Embed a 300-page sample with two open multilingual models, load the supplied full indexes and compare quality, index size and latency, exact and with HNSW.
 
-[D1_3_embed_300_page.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D1_3_embed_300_page.ipynb)
+[D1_3_embed_300_page.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_3_embed_300_page.ipynb)
 
 - [ ] Embed the 300-page sample (6 min)
 - [ ] What e5's prefixes are for (4 min)
@@ -567,7 +567,7 @@ Lab 1.4 · 25 min
 
 Fuse lexical and dense rankings, add a reranker on the fused top 30 and report the gain by language against the added latency in the Day 1 results table.
 
-[D1_4_fuse_lexical_dense.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D1_4_fuse_lexical_dense.ipynb)
+[D1_4_fuse_lexical_dense.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_4_fuse_lexical_dense.ipynb)
 
 - [ ] Reciprocal rank fusion (7 min)
 - [ ] Score fusion and the problem of scales (5 min)
@@ -750,7 +750,7 @@ Lab 2.1 · 25 min
 
 Score a text-layer parser and a layout-aware parser on 30 scanned and digital pages with tables against reference text, by page type, and write the routing rule that picks one per page.
 
-[D2_1_score_two_parsers.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D2_1_score_two_parsers.ipynb)
+[D2_1_score_two_parsers.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_1_score_two_parsers.ipynb)
 
 - [ ] One page, three ways (3 min)
 - [ ] Word error rate after normalisation (7 min)
@@ -852,7 +852,7 @@ Lab 2.2 · 25 min
 
 Chunk the study plans in fixed windows and by headings with their heading path, and compare how many of 20 table questions each chunking answers in the top 3.
 
-[D2_2_chunk_study_plans.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D2_2_chunk_study_plans.ipynb)
+[D2_2_chunk_study_plans.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_2_chunk_study_plans.ipynb)
 
 - [ ] One plan, as the parser gave it (3 min)
 - [ ] Fixed windows of 120 words (5 min)
@@ -952,7 +952,7 @@ Lab 2.3 · 25 min
 
 Read effective dates from the circulars, give every version a validity interval, drop near-duplicate copies, and pass 15 staleness tests whose answer changed in a newer circular.
 
-[D2_3_add_effective_dates.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D2_3_add_effective_dates.ipynb)
+[D2_3_add_effective_dates.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_3_add_effective_dates.ipynb)
 
 - [ ] Fifteen questions, answered from stale text (3 min)
 - [ ] Read effective dates and amended articles (7 min)
@@ -1040,7 +1040,7 @@ Lab 2.4 · 25 min
 
 Tag every page with role and classification from its document, filter before ranking, and run 12 leak tests from a student account with a utility check that nothing allowed is lost.
 
-[D2_4_tag_chunks_role.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D2_4_tag_chunks_role.ipynb)
+[D2_4_tag_chunks_role.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_4_tag_chunks_role.ipynb)
 
 - [ ] Search as the test student with no filter (4 min)
 - [ ] Tag every page from its document (6 min)
@@ -1200,7 +1200,7 @@ Lab 3.1 · 25 min
 
 Expose file listing, keyword search and vector search as tools, run 15 questions through a tool-calling loop and read the traces: which tool, how many calls, how many tokens, and whether the answer was right.
 
-[D3_1_expose_file_listing.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D3_1_expose_file_listing.ipynb)
+[D3_1_expose_file_listing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_1_expose_file_listing.ipynb)
 
 - [ ] The file tree, and listing it (5 min)
 - [ ] Keyword and vector search as tools (7 min)
@@ -1294,7 +1294,7 @@ Lab 3.2 · 25 min
 
 Answer ten two-hop questions with one search and with an iterative loop that searches again from what it read, and compare accuracy, searches and tokens.
 
-[D3_2_compare_single_shot.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D3_2_compare_single_shot.ipynb)
+[D3_2_compare_single_shot.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_2_compare_single_shot.ipynb)
 
 - [ ] Single-shot: one search, then answer (5 min)
 - [ ] The iterative loop and its stop rules (9 min)
@@ -1393,7 +1393,7 @@ Lab 3.3 · 25 min
 
 Answer eight counting questions whose search results exceed the context budget, first in context and then with the results offloaded to a file and a tool to search it, and compare accuracy and tokens.
 
-[D3_3_offload_large_search.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D3_3_offload_large_search.ipynb)
+[D3_3_offload_large_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_offload_large_search.ipynb)
 
 - [ ] How large is a large result? (4 min)
 - [ ] Eight questions inside the budget, no offloading (5 min)
@@ -1490,7 +1490,7 @@ Lab 3.4 · 25 min
 
 Build a small graph of courses, prerequisites, programmes and each college's transfer rule, expose three graph queries as tools, and answer ten relationship questions with search only and with the graph.
 
-[D3_4_build_small_graph.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D3_4_build_small_graph.ipynb)
+[D3_4_build_small_graph.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb)
 
 - [ ] Nodes and edges from the extraction (7 min)
 - [ ] Three graph queries as tools (7 min)
@@ -1643,7 +1643,7 @@ Lab 4.1 · 25 min
 
 Ask a model for SQL on 20 statistical questions over the student warehouse, measure execution accuracy against the reference answers, classify each failure, and list which tables the queries read.
 
-[D4_1_run_free_text.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D4_1_run_free_text.ipynb)
+[D4_1_run_free_text.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_1_run_free_text.ipynb)
 
 - [ ] The schema the model sees (4 min)
 - [ ] Ask for SQL on 20 questions (6 min)
@@ -1771,7 +1771,7 @@ Lab 4.2 · 25 min
 
 Answer the same 20 questions through a catalog of governed metrics with compiled and validated SQL, compare execution accuracy and confident wrong answers with Lab 4.1, and write the one-page decision memo.
 
-[D4_2_answer_same_questions.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D4_2_answer_same_questions.ipynb)
+[D4_2_answer_same_questions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_2_answer_same_questions.ipynb)
 
 - [ ] The views and the metric catalog (4 min)
 - [ ] Compile a metric request to SQL (7 min)
@@ -1863,7 +1863,7 @@ Lab 4.3 · 25 min
 
 Measure tokens and cost per question for three pipelines, the 95th-percentile latency of each retrieval stage, and the time to make a changed circular searchable, in full and incrementally.
 
-[D4_3_measure_cost_per.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D4_3_measure_cost_per.ipynb)
+[D4_3_measure_cost_per.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_3_measure_cost_per.ipynb)
 
 - [ ] Tokens and cost per question, three pipelines (6 min)
 - [ ] Latency by stage, and its tail (7 min)
@@ -1956,7 +1956,7 @@ Lab 4.4 · 25 min
 
 Attribute 20 reported failures to parsing, retrieval, ranking or generation from their traces, re-parse the parsing failures, search again, and compare the counts before and after.
 
-[D4_4_attribute_20_failures.ipynb](https://sdaiaacademy.github.io/ae-304/labs/D4_4_attribute_20_failures.ipynb)
+[D4_4_attribute_20_failures.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_4_attribute_20_failures.ipynb)
 
 - [ ] The attribution ladder (4 min)
 - [ ] Attribute each failure (8 min)
