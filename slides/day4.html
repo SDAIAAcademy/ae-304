@@ -6,18 +6,18 @@
 
 <section class="slide" id="review-day3" data-lo="LO5">
   <div class="kicker">Review of Day 3</div>
-  <h2>Which design fits the question?</h2>
+  <h2>Which context should Nibras send?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A student asks: "How many courses of the College of Health Sciences carry 4 credit hours?" The tool that lists the college's course pages returns about 8,000 tokens; the result budget is 1,500. What should the agent do?</p>
+    <p class="lead">For one question the reranker scores the fused top 30. The answering page scores 6.1 and sits at search rank 9. Two copies of one circular score 4.0 and 3.9. Seventeen pages score below −3. The budget is 900 tokens, about six passages.</p>
     <div class="opts">
-      <div class="opt" data-why="Counts in a cut result, which undercounts without any warning">Count in the first 1,500 tokens of the result</div>
-      <div class="opt" data-ok>Get a stub for the offloaded file and search it for the pattern</div>
-      <div class="opt" data-why="Uses meaning search for a count, which returns a top k, not every course">Run vector search for "4 credit hour courses"</div>
-      <div class="opt" data-why="Reaches for the graph, whose edges hold prerequisites, not credit hours">Ask the prerequisite graph for the college's courses</div>
+      <div class="opt" data-why="Keeps the search order, which leaves the answering page at rank 9 and adds weak passages">The top 6 pages in search order</div>
+      <div class="opt" data-ok>The answering page first, one copy of the circular, then the next strongest above the floor</div>
+      <div class="opt" data-why="Thinks a larger context is safer, when it puts the answer among weak passages">All 30 pages, since the model's window holds them</div>
+      <div class="opt" data-why="Keeps both copies, which spends budget on text the reader already has">The six highest scores, including both copies of the circular</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The full result stays in a file; a search for "Credit hours: 4" returns the matching lines and their count, inside the budget.</div>
+    <div class="callout tip why"><b>Why.</b> Strongest first puts the answer where it is read best; one copy is enough; the floor keeps the weak pages out of the budget.</div>
   </div>
-  <aside class="notes"><p>Answer: B. This is question B06 of Lab 3.3, whose answer is 10. D is a good distractor for people who liked the graph: the graph in Lab 3.4 stores links, and the course nodes carry credits, but a count over a college is a file search, not a walk.</p></aside>
+  <aside class="notes"><p>Answer: B. The numbers are invented for the review, in the range of the supplied reranker scores. D is the most common wrong answer: sorting is right, but the duplicate check is part of the assembly.</p></aside>
 </section>
 
 <!-- ======================= SESSION 1 ======================= -->
@@ -395,6 +395,19 @@ WHERE term IN ('2025-1')
   </table>
   <div class="callout note mt-s"><b>Progress, not passes.</b> Six fixed failures now reach the model with the right page; their recorded answers are still wrong because no model was re-run. One now fails at retrieval.</div>
   <aside class="notes"><p>The re-parse uses the Day 2 routing rule: scans and reversed Arabic go to the layout-aware parser. The answers are not regenerated in the lab, which is why the six land in generation; with a live model, re-ask and attribute a third time. The stretch runs the ranking failures through Day 1's hybrid search: four of five reach the top 3.</p></aside>
+</section>
+
+<section class="slide" data-label="Three scores" id="context-recall-first" data-lo="LO3 LO2">
+  <div class="kicker">The same ladder, three scores</div>
+  <h2>Read context recall first: while it is low, fix the retriever, not the model</h2>
+  <table class="t small">
+    <tr><th>Score</th><th>The question it answers</th><th>Ladder steps</th><th>Fix when it is low</th></tr>
+    <tr class="hl"><td>Context recall</td><td>Did the context hold the needed evidence?</td><td>parsing, retrieval, ranking</td><td>the retriever: parse, search, rerank, assemble</td></tr>
+    <tr><td>Faithfulness</td><td>Is every claim of the answer supported by the context?</td><td>generation</td><td>the prompt, the citation rule, the model</td></tr>
+    <tr><td>Answer relevance</td><td>Does the answer address the question asked?</td><td>generation</td><td>the prompt, or the question's rewrite</td></tr>
+  </table>
+  <div class="callout tip mt-s"><b>In Lab 4.4.</b> The answering page reached the model in 3 of 20 failures before the re-parse and 9 after. Faithfulness says nothing about the other failures: the model never read the evidence.</div>
+  <aside class="notes"><p>These three scores are the usual names for the same split (Es et al., RAGAS, in the course sources). Context recall compares the context with a reference: here, whether the answering page was in the top 5. Faithfulness and answer relevance judge the answer, often with a second model as judge, which is itself a measurement to check on a sample. The order is the ladder's: a faithful answer from a context without the evidence is an honest "I could not find it", as on the checkpoint that follows.</p></aside>
 </section>
 
 <section class="slide" data-label="Capstone" id="diagnosis-in-the-capstone" data-lo="LO3 LO2">
