@@ -58,7 +58,7 @@ Free models change often. If the default disappears, pick another free model wit
 | 2 | Permissions in the index | [`D2_4_tag_chunks_role.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_4_tag_chunks_role.ipynb) | none |
 | 3 | Search as tools for an agent | [`D3_1_expose_file_listing.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_1_expose_file_listing.ipynb) | tool calling, or the stand-in |
 | 3 | Multi-step questions | [`D3_2_compare_single_shot.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_2_compare_single_shot.ipynb) | the next search, or the stand-in |
-| 3 | Paging and offloading | [`D3_3_offload_large_search.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_offload_large_search.ipynb) | tool calling, or the stand-in |
+| 3 | Assembling the context | [`D3_3_assemble_context.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_assemble_context.ipynb) | a cited answer, or the stand-in reader |
 | 3 | Knowledge graphs for linked facts | [`D3_4_build_small_graph.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb) | tool calling, or the stand-in |
 | 4 | Questions over a warehouse | [`D4_1_run_free_text.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_1_run_free_text.ipynb) | SQL, or recorded replies |
 | 4 | Semantic layers and validated SQL | [`D4_2_answer_same_questions.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_2_answer_same_questions.ipynb) | a metric request, or recorded replies |
@@ -83,7 +83,7 @@ Synthetic and deterministic (seed 304), dated **1 November 2026** (the labs' "to
 | Parsing | `data/parsing/` | 30 pages, scanned and digital, with reference text and tables and the outputs of two simulated parsers |
 | Versions | `data/versions/` | 93 chunks of articles and circulars and 15 questions whose answer changed |
 | Access | `data/access/` | accounts with roles and 12 leak tests |
-| Agent | `data/agent/` | 15 tool-choice questions, 15 multi-step questions, 8 counting questions with large results |
+| Agent | `data/agent/` | 15 tool-choice questions, 15 multi-step questions; 8 counting questions with large results that no lab uses since version 2027.3 (the supplied query vectors include them) |
 | Graph | `data/graph/` | courses, programmes, colleges and 10 relationship questions |
 | Warehouse | `data/warehouse/` | 6,967 students and 162,600 enrolments (DuckDB over CSV), 20 statistical questions with reference SQL and answers |
 | Semantic layer | `data/semantic/` | governed views (`views.sql`) and a catalog of 12 metrics with a small-cell threshold of 5 |
@@ -104,7 +104,7 @@ Synthetic and deterministic (seed 304), dated **1 November 2026** (the labs' "to
 | 2.4 | staff pages whose own label is missing; a circular (2026-777) carrying an instruction to assistants | 103 Restricted results with no filter; pre-filtering ranks only allowed pages; the circular is flagged |
 | 3.1 | tool descriptions; questions that need listing, codes or meaning | listing for "how many", keyword for codes, vector for paraphrases (stand-in accuracy 0.73) |
 | 3.2 | two-hop questions (course to college to rule, course to prerequisite to credits or semester) | iterative 0.9 against single-shot 0.7, at about twice the tokens (stand-in) |
-| 3.3 | results of 1,600 to 8,500 tokens against a 1,500-token budget | offloading: accuracy 0.5 to 1.0, tokens about 1,724 to 924 (stand-in) |
+| 3.3 | the answering page moved through 20 passages; 20 pages in search order; dialect pages with low reranker scores | position 1 cited 0.85, position 10 0.30; top 20 in search order 0.55 at 3,968 tokens, assembled 0.75 at 588; a floor of 0.0 drops 3 answering pages (stand-in reader, scripted after Liu et al. 2024) |
 | 3.4 | prerequisite chains several links deep | with the graph 1.0, with search only 0.3 (stand-in) |
 | 4.1 | warehouse traps: withdrawn enrolments, Gregorian term ids with Hijri names, MIS merged into IS, credit-weighted GPA, denominators | execution accuracy 0.60 with recorded replies; 12 of 20 queries read the students table |
 | 4.2 | the same questions through governed metrics | 0.95, one refusal, no confident wrong numbers; small cells suppressed |
@@ -120,3 +120,5 @@ Synthetic and deterministic (seed 304), dated **1 November 2026** (the labs' "to
 | `_tools/make_sql.py` | the reference SQL, answers and recorded replies of Day 4 |
 | `_tools/make_vectors.py` | the supplied vectors, reranker scores and timings ([PEP 723](https://peps.python.org/pep-0723/) script; downloads the models, so it is for the course author, not for participants) |
 | `_tools/py2nb.py` | the notebooks and solutions from `_src/` |
+| `_tools/rewrite_and_migration.py` | the figures of the Day 1 slides on query rewriting and a half-finished model change |
+| `_tools/char_ngram_baseline.py` | the character n-gram row of the Day 1 table of embedding models |

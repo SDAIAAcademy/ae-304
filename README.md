@@ -7,7 +7,7 @@ AI Engineering Track · SDAIA Academy · AE-304 · Level 300
 
 Build and measure the retrieval layer of a language model system: search, corpus preparation, access, agents and structured data
 
-Participants build and measure the retrieval layer of a language model system for a fictional university: bilingual regulations, study plans with tables, scanned Arabic circulars and an enrolment statistics warehouse. Starting from a graded test set, they build lexical, dense, hybrid and reranked search with Arabic normalisation, parse and chunk documents by structure, filter by date and role, give an agent search tools and a small knowledge graph, and answer statistical questions through a semantic layer instead of free text-to-SQL.
+Participants build and measure the retrieval layer of a language model system for a fictional university: bilingual regulations, study plans with tables, scanned Arabic circulars and an enrolment statistics warehouse. Starting from a graded test set, they build lexical, dense, hybrid and reranked search with Arabic normalisation, parse and chunk documents by structure, filter by date and role, give an agent search tools and a small knowledge graph, assemble the context the model reads, and answer statistical questions through a semantic layer instead of free text-to-SQL.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -32,7 +32,7 @@ Participants build and measure the retrieval layer of a language model system fo
 |---|---|---|---|
 | Day 1 | Measure and search | Retrieval is measured on its own; Lexical search and Arabic text; Dense retrieval and embedding choice; Hybrid search and reranking | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Prepare the corpus | Parsing is a separate problem; Chunking by structure; Dates, versions and duplicates; Permissions in the index | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Agentic search and knowledge | Search as tools for an agent; Multi-step questions; Paging and offloading; Knowledge graphs for linked facts | [`slides/day3.html`](slides/day3.html) |
+| Day 3 | Agentic search and knowledge | Search as tools for an agent; Multi-step questions; Assembling the context; Knowledge graphs for linked facts | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Structured data and diagnosis | Questions over a warehouse; Semantic layers and validated SQL; Cost, latency and freshness; Diagnosing failures by component | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
@@ -60,7 +60,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 2.4 | Day 2 · Session 4 | Role labels and leak tests | [`D2_4_tag_chunks_role.ipynb`](labs/D2_4_tag_chunks_role.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_4_tag_chunks_role.ipynb) |
 | 3.1 | Day 3 · Session 1 | Three search tools and a traced agent | [`D3_1_expose_file_listing.ipynb`](labs/D3_1_expose_file_listing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_1_expose_file_listing.ipynb) |
 | 3.2 | Day 3 · Session 2 | Single-shot against iterative search | [`D3_2_compare_single_shot.ipynb`](labs/D3_2_compare_single_shot.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_2_compare_single_shot.ipynb) |
-| 3.3 | Day 3 · Session 3 | Offloading large results to files | [`D3_3_offload_large_search.ipynb`](labs/D3_3_offload_large_search.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_offload_large_search.ipynb) |
+| 3.3 | Day 3 · Session 3 | Where the evidence sits in the context | [`D3_3_assemble_context.ipynb`](labs/D3_3_assemble_context.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_assemble_context.ipynb) |
 | 3.4 | Day 3 · Session 4 | A graph of courses, prerequisites and rules | [`D3_4_build_small_graph.ipynb`](labs/D3_4_build_small_graph.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb) |
 | 4.1 | Day 4 · Session 1 | Free text-to-SQL on 20 statistical questions | [`D4_1_run_free_text.ipynb`](labs/D4_1_run_free_text.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_1_run_free_text.ipynb) |
 | 4.2 | Day 4 · Session 2 | Governed metrics and validated SQL | [`D4_2_answer_same_questions.ipynb`](labs/D4_2_answer_same_questions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_2_answer_same_questions.ipynb) |
@@ -120,6 +120,8 @@ Each line is a capability; the examples are interchangeable.
 - [Anthropic: Introducing contextual retrieval](https://www.anthropic.com/news/contextual-retrieval)
 - [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [OWASP GenAI Security Project: LLM01 Prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [Liu et al.: Lost in the Middle: How Language Models Use Long Contexts (TACL 2024)](https://arxiv.org/abs/2307.03172)
+- [Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation (context recall, faithfulness, answer relevance)](https://arxiv.org/abs/2309.15217)
 
 ### Structured data
 

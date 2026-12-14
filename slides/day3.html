@@ -83,7 +83,7 @@ for step in range(max_steps):
         result = json.dumps(result)[:budget_chars] # the context budget
         messages.append(tool_message(call.id, result))
 return "step budget spent"</code></pre>
-  <aside class="notes"><p>Point at the two budgets: steps and characters per result. Both are stop rules that keep a loop from running up a bill. Session 3 shows what the character budget does to a large result.</p></aside>
+  <aside class="notes"><p>Point at the two budgets: steps and characters per result. Both are stop rules that keep a loop from running up a bill. A cut result is silent: the model counts what it sees. Agents that must keep large results offload them to files (context engineering, AE-302); Session 3 deals with the passages a single search hands to the model.</p></aside>
 </section>
 
 <section class="slide" data-label="Traces" id="read-the-traces" data-lo="LO5">
@@ -223,94 +223,160 @@ while True:
 <!-- ======================= SESSION 3 ======================= -->
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" data-label="Large results" id="large-results" data-lo="LO5">
-  <div class="kicker">Paging and offloading</div>
-  <h2>Some results do not fit: every course page of a college is 8,500 tokens</h2>
-  <div class="cols cols-3">
-    <div class="stat"><div class="big">1,594</div><div class="lbl">tokens: the Physics programme's course pages</div></div>
-    <div class="stat"><div class="big">8,479</div><div class="lbl">tokens: the College of Engineering's</div></div>
-    <div class="stat"><div class="big">1,500</div><div class="lbl">tokens: the budget per tool result</div></div>
+<section class="slide" data-label="Assembly" id="context-is-assembled" data-lo="LO5">
+  <div class="kicker">Assembling the context</div>
+  <h2>Search hands over a ranking; the model reads a context you assemble</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Ranking</b>the fused top 30 of Day 1</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Assembly</b>which passages, how many, in which order</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Context</b>what the model reads, and pays for</div>
   </div>
-  <p class="small mt">Lab 3.3's tool <code>list_courses</code> returns every course page of a programme or a college in full. Token counts are estimates (four characters per token).</p>
-  <aside class="notes"><p>The estimate is deliberately simple and labelled as one. Ask what the loop does with a result over budget: it cuts it. Then ask what a count over a cut list returns.</p></aside>
+  <div class="callout note mt"><b>Three decisions, three measurements.</b> Each one changes the answer even when retrieval found the right page.</div>
+  <aside class="notes"><p>Retrieval ends with a ranking; the model never sees a ranking, only text. Most pipelines paste the top k in search order and stop thinking there. This session treats assembly as its own component with its own test. Agents add other context decisions (compaction, offloading large tool results to files): that is context engineering for agents, taught in AE-302. Here the subject is the passages of one retrieval step.</p></aside>
 </section>
 
-<section class="slide" data-label="Cut" id="truncation-fails" data-lo="LO5">
-  <div class="kicker">What truncation does</div>
-  <h2>Cut a long result to the budget and a count comes out wrong, confidently</h2>
-  <table class="t small">
-    <tr><th>Question</th><th class="num">Expected</th><th class="num">In context, cut</th></tr>
-    <tr><td>College of Engineering courses of 4 credit hours</td><td class="num">10</td><td class="num">1</td></tr>
-    <tr><td>College of Computing laboratory courses of 1 credit hour</td><td class="num">5</td><td class="num">1</td></tr>
-    <tr><td>Statistics programme courses with no prerequisite</td><td class="num">0</td><td class="num">0</td></tr>
-  </table>
-  <div class="callout warn mt-s"><b>What goes wrong.</b> Nothing signals the cut. The agent counts what it can see and reports it as the answer.</div>
-  <aside class="notes"><p>Rows from Lab 3.3 step 2 with the stand-in: B05, B07 and B01. The four college questions (B05 to B08) failed; the four programme questions fit the budget and were right. The row labels are shortened; the notebook prints the exact questions.</p></aside>
-</section>
-
-<section class="slide" data-label="Offload" id="offload-to-file" data-lo="LO5">
-  <div class="kicker">The fix</div>
-  <h2>Offload: write the result to a file and return a stub</h2>
+<section class="slide" data-label="The middle" id="window-is-not-reading" data-lo="LO5">
+  <div class="kicker">Position effects</div>
+  <h2>A long context window is what a model accepts, not what it reads well</h2>
   <div class="cols cols-2">
-    <pre class="code s" data-file="Lab 3.3 · step 3"><code class="language-python">def offload(result, limit=1500):
-    if count_tokens(result) &lt;= limit:
-        return result
-    path = OUT / f"list_courses_{n}.txt"
-    path.write_text(result)
-    return json.dumps({"file": path.name,
-        "lines": n_lines, "pages": n_pages,
-        "preview": result[:200],
-        "hint": "search it with grep_file"})</code></pre>
-    <div class="stack">
-      <div class="card c-teal flat"><h4>Nothing is lost</h4><p class="small mb0">The full result is one tool call away.</p></div>
-      <div class="card c-cyan flat"><h4>A tool for the file</h4><p class="small mb0"><code>grep_file(file, pattern)</code> returns the matching lines and their count.</p></div>
-    </div>
+    <div class="card c-coral"><h4>The published finding</h4><p class="small mb0">Answers are best when the relevant passage is at the start or the end of the context, and worst in the middle, also for long-context models.</p></div>
+    <div class="card c-teal"><h4>What it means for Nibras</h4><p class="small mb0">The top 20 pages are about 4,000 tokens. The answering page lands wherever search put it, often not first.</p></div>
   </div>
-  <aside class="notes"><p>The stub says what is in the file and how to search it. The grep tool only opens files in the offload folder; the lab checks that a path outside it is refused (the notebook tries "../../nuha.py" and gets an error).</p></aside>
+  <div class="callout warn mt"><b>What goes wrong.</b> "The window holds 128,000 tokens, so send everything" adds distractors on every call and pays for each one.</div>
+  <aside class="notes"><p>Source: Liu et al., Lost in the Middle: How Language Models Use Long Contexts, TACL 2024 (see course sources). They moved the answering document through 10, 20 and 30 retrieved documents and found a U-shaped curve. Later models may show a flatter curve: measure your own reader before you rely on either shape. The number 4,000 is the mean of Lab 3.3 step 1 (3,968 estimated tokens for the top 20).</p></aside>
 </section>
 
-<section class="slide" data-label="Measured" id="offload-results" data-lo="LO5">
+<section class="slide" data-label="Measured" id="answering-page-moved" data-lo="LO5">
   <div class="kicker">Measured in Lab 3.3, stand-in</div>
-  <h2>Offloading doubles accuracy and roughly halves the tokens</h2>
+  <h2>The same page is cited 0.85 of the time in first place and 0.30 in tenth</h2>
   <div class="bars">
-    <div class="row"><span>accuracy, in context</span><div class="bar c-coral" style="--w:50%"></div><span class="val">0.5</span></div>
-    <div class="row"><span>accuracy, offloaded</span><div class="bar c-teal" style="--w:100%"></div><span class="val">1.0</span></div>
-    <div class="row"><span>tokens, in context</span><div class="bar c-coral" style="--w:100%"></div><span class="val">1,724</span></div>
-    <div class="row"><span>tokens, offloaded</span><div class="bar c-teal" style="--w:54%"></div><span class="val">924</span></div>
+    <div class="row"><span>position 1</span><div class="bar c-teal" style="--w:85%"></div><span class="val">0.85</span></div>
+    <div class="row"><span>position 5</span><div class="bar c-amber" style="--w:45%"></div><span class="val">0.45</span></div>
+    <div class="row"><span>position 10</span><div class="bar c-coral" style="--w:30%"></div><span class="val">0.30</span></div>
+    <div class="row"><span>position 15</span><div class="bar c-coral" style="--w:30%"></div><span class="val">0.30</span></div>
+    <div class="row"><span>position 20</span><div class="bar c-amber" style="--w:55%"></div><span class="val">0.55</span></div>
   </div>
-  <p class="caption">Eight counting questions, mean per question. Offloaded runs take two calls (the list, then the grep) instead of one.</p>
-  <aside class="notes"><p>One more call, fewer tokens and the right answer. The same pattern runs coding agents: long command output goes to a file and the agent greps it.</p></aside>
+  <p class="caption">20 questions of test set v1. Each context: the answering page and the same 19 pages that do not answer.</p>
+  <aside class="notes"><p>Lab 3.3 step 2. Only the position of one page changes between the five rows; the question, the page and its neighbours stay the same. The next slide says exactly what produced these numbers, because it matters for what we may claim.</p></aside>
 </section>
 
-<section class="slide" data-label="Paging" id="paging-instead" data-lo="LO5">
-  <div class="kicker">Lab 3.3 stretch</div>
-  <h2>Paging works, and costs more when the question needs a search</h2>
+<section class="slide" data-label="The instrument" id="standin-reader" data-lo="LO5">
+  <div class="kicker">Know your instrument</div>
+  <h2>The stand-in reader is a script written after the finding, not a model</h2>
+  <table class="t small">
+    <tr><th>Part of the context</th><th>What the stand-in reads</th></tr>
+    <tr><td>First 600 estimated tokens</td><td>every word</td></tr>
+    <tr><td>Last 300 estimated tokens</td><td>every word</td></tr>
+    <tr><td>Everything between</td><td>the title and the first 20 words of each passage</td></tr>
+    <tr class="hl"><td>Its choice</td><td>the earliest passage within 80% of the best word match</td></tr>
+  </table>
+  <div class="callout tip mt-s"><b>What we may claim.</b> The lab shows the method of measuring position. With a key, the same cells measure your model.</div>
+  <aside class="notes"><p>The stand-in is in labs/nibras_tools.py (standin_reader), with its rules in the docstring. Its curve has the published shape because it was written to have it: that is a demonstration, not evidence. Ask a participant with a working key to run step 2 live and put their curve beside this one in the debrief.</p></aside>
+</section>
+
+<section class="slide" data-label="Order" id="strongest-first" data-lo="LO5">
+  <div class="kicker">Order</div>
+  <h2>Search order is not answer order: sort by the reranker, strongest first</h2>
   <div class="cols cols-2">
-    <div class="card c-cyan"><h4>Paging</h4><p class="small mb0">Read the 359 lines in pages of 40: 9 calls and about 7,956 tokens to see them all.</p></div>
-    <div class="card c-teal"><h4>Searching the file</h4><p class="small mb0">One grep for the pattern: one call and the count.</p></div>
+    <ul class="bullets small">
+      <li><b>Fusion</b> orders pages by how much two searches agree</li>
+      <li><b>The cross-encoder</b> of Day 1 reads the question and the page together</li>
+      <li>Its order is closer to "which page answers this"</li>
+    </ul>
+    <table class="t small">
+      <tr><th>Answering page in first place</th><th class="num">Questions</th></tr>
+      <tr><td>Search order (RRF)</td><td class="num">12 of 20</td></tr>
+      <tr class="hl"><td>Reranker order</td><td class="num">16 of 20</td></tr>
+    </table>
   </div>
-  <div class="callout tip mt"><b>Takeaway.</b> Page when the agent must read everything; search the file when the question names what to look for.</div>
-  <aside class="notes"><p>Numbers printed by the stretch cell. Paging is the right tool for "summarise these" questions; grep is for "count" and "find" questions.</p></aside>
+  <aside class="notes"><p>Counts from Lab 3.3 step 1. The two dialect questions whose answering page search ranked 71st and 87th have no reranker score: the reranker only sees the fused top 30. Reordering cannot rescue a page that retrieval did not bring.</p></aside>
 </section>
 
-<section class="slide" id="check-offload" data-lo="LO5">
-  <div class="kicker">Checkpoint</div>
-  <h2>How should the agent handle this result?</h2>
-  <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A tool returns 60 course pages (about 8,500 tokens) for "how many Engineering courses carry 4 credit hours?". The result budget is 1,500 tokens. What design answers correctly with the smallest context?</p>
-    <div class="opts">
-      <div class="opt" data-why="Counts in a cut list, which gave 1 instead of 10 in the lab">Cut the result to 1,500 tokens and count</div>
-      <div class="opt" data-why="Pays for every page on every later call instead of fixing the design">Raise the budget to 10,000 tokens</div>
-      <div class="opt" data-ok>Offload the result to a file, return a stub, and search the file for "Credit hours: 4"</div>
-      <div class="opt" data-why="Lets a summary drop the rows a count needs">Ask the model to summarise the 60 pages first</div>
-    </div>
-    <div class="callout tip why"><b>Why.</b> The file keeps every page; one search returns exactly the matching lines and their count, for a few hundred tokens.</div>
+<section class="slide" data-label="Weak passages" id="weak-passages-cost" data-lo="LO5">
+  <div class="kicker">Number</div>
+  <h2>Every weak passage is a distractor you also pay for</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>A floor</h4><p class="small mb0">Leave out passages whose reranker score is below a threshold.</p></div>
+    <div class="card c-cyan"><h4>No copies</h4><p class="small mb0">Leave out near-duplicates, such as the copied circulars of Day 2.</p></div>
+    <div class="card c-purple"><h4>A budget</h4><p class="small mb0">Stop adding passages before the context passes a token budget.</p></div>
   </div>
-  <aside class="notes"><p>Answer: C. B works on this question and fails on the next college; budgets exist for the cost of every later step, not only this one.</p></aside>
+  <div class="callout note mt"><b>The order of the checks.</b> Floor first, then strongest first, then copies, then the budget: the budget is spent on the best passages.</div>
+  <aside class="notes"><p>A passage that does not answer is not neutral: the reader may answer from it, and it is paid for on every call of a conversation, because the history is resent each time. Near-duplicates are the cheapest cut, since they add no information at all.</p></aside>
+</section>
+
+<section class="slide" data-label="Assemble" id="assemble-code" data-lo="LO5">
+  <div class="kicker">Lab 3.3, step 3</div>
+  <h2>Assembly is fifteen lines: filter, sort, skip copies, stop at the budget</h2>
+  <pre class="code s" data-file="Lab 3.3 · assemble"><code class="language-python">def assemble(ranked, scores, floor=-3.0, budget=900):
+    candidates = sorted((p for p in ranked[:30]
+                         if scores.get(p, float("-inf")) &gt;= floor),
+                        key=lambda p: -scores[p])
+    kept, used = [], 0
+    for p in candidates:
+        text = passage_text(p)
+        if any(near_duplicate(text, passage_text(k)) for k in kept):
+            continue
+        n = count_tokens(text)
+        if used + n &gt; budget:
+            break
+        kept.append(p)
+        used += n
+    return kept</code></pre>
+  <aside class="notes"><p>The scores are the supplied cross-encoder scores of Day 1. A page with no score (outside the fused top 30) is never a candidate. near_duplicate is the word-pair Jaccard of Lab 2.3 at 0.8.</p></aside>
+</section>
+
+<section class="slide" data-label="Four designs" id="four-designs" data-lo="LO5">
+  <div class="kicker">Measured in Lab 3.3, stand-in</div>
+  <h2>Strongest first lifts correct citations from 0.55 to 0.75; assembly keeps that at a seventh of the tokens</h2>
+  <table class="t small">
+    <tr><th>Context design, 20 questions</th><th class="num">Correct citation</th><th class="num">Passages</th><th class="num">Tokens</th></tr>
+    <tr><td>A · top 20, search order</td><td class="num">0.55</td><td class="num">20</td><td class="num">3,968</td></tr>
+    <tr><td>B · top 20, strongest first</td><td class="num">0.75</td><td class="num">20</td><td class="num">3,968</td></tr>
+    <tr><td>C · top 5, search order</td><td class="num">0.55</td><td class="num">5</td><td class="num">900</td></tr>
+    <tr class="hl"><td>D · assembled, budget 900</td><td class="num">0.75</td><td class="num">3.75</td><td class="num">588</td></tr>
+  </table>
+  <p class="caption">Mean per question. "Correct" means the reader cited a page graded 3 for the question.</p>
+  <aside class="notes"><p>Read the rows in pairs. A against B: same passages, only the order changed, +0.20. A against C: fewer passages in the same order changed nothing here. B against D: the same answers for about a seventh of the tokens. With the stand-in, order does most of the work; a live model may differ, which is why the lab keeps all four rows.</p></aside>
+</section>
+
+<section class="slide" data-label="Floor" id="floor-by-slice" data-lo="LO5">
+  <div class="kicker">Read the slices</div>
+  <h2>A floor set too high drops answers for the questions search already serves worst</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Correct citation</th><th class="num">A · top 20</th><th class="num">D · assembled</th></tr>
+      <tr><td>English (11)</td><td class="num">0.64</td><td class="num">0.91</td></tr>
+      <tr><td>Arabic (5)</td><td class="num">0.80</td><td class="num">0.80</td></tr>
+      <tr class="hl"><td>Dialect (4)</td><td class="num">0.00</td><td class="num">0.25</td></tr>
+    </table>
+    <div class="stack">
+      <div class="stat"><div class="big">3 of 20</div><div class="lbl">answering pages dropped by a floor of 0.0: two in dialect, one in Arabic</div></div>
+    </div>
+  </div>
+  <div class="callout tip mt-s"><b>Takeaway.</b> Set the floor and the budget from test set v1 by slice, like any retrieval setting, and write down when to revisit them.</div>
+  <aside class="notes"><p>Lab 3.3 steps 4 and 5. Reranker scores for dialect questions run low even for the right page (about −2.4 here), so a "sensible" floor of 0 removes exactly the answers that were hardest to find. The stretch shows the budget curve: 0.70 at 300 tokens, 0.75 from 600 tokens on, so 600 to 900 is enough for these questions.</p></aside>
+</section>
+
+<section class="slide" id="check-context-order" data-lo="LO5">
+  <div class="kicker">Checkpoint</div>
+  <h2>Which change should come first?</h2>
+  <div class="quiz" data-type="single" data-lo="LO5">
+    <p class="lead">Nibras sends the top 20 passages in search order, about 4,000 tokens. Traces show the answering page is in the context for 18 of 20 failed questions, usually in the middle, and the answer cites another page.</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats more context as more evidence, which adds distractors and cost">Send the top 50 so the answering page is never missed</div>
+      <div class="opt" data-why="Thinks a larger window removes the position effect; it accepts more, it does not read better">Move to a model with a one-million-token window</div>
+      <div class="opt" data-why="Blames generation for a page that the assembly put where it is read worst">Fine-tune the model on the university's regulations</div>
+      <div class="opt" data-ok>Order by reranker score, drop passages below a floor, and cap the budget</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Retrieval found the page; the assembly put it among many weak passages, in the middle. Strongest first and fewer distractors fix that component.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Then ask how they would prove the fix: the same failures, re-read with the new context, and test set v1 by slice so the floor does not drop dialect answers.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-3" data-auto="lab" data-lab="3.3">
-  <aside class="notes"><p>Walk the room. Usual problems: a grep tool that opens any path (the lab's check tries one outside the folder); a stub without the hint, so a live model never calls grep; offloading every result, even small ones. Without a key, the stand-in runs.</p></aside>
+  <aside class="notes"><p>Walk the room. Usual problems: an assemble that applies the budget before sorting, so it keeps the first pages in search order rather than the strongest; a floor compared with the RRF score instead of the reranker score; counting a citation of a grade-2 page as correct (the lab counts grade 3 only). Without a key the stand-in reads and the notebook says so; with a key the lab makes about 180 calls, 260 with the stretch (AE304_QUICK=1: 8 questions, about 72).</p></aside>
 </section>
 
 <!-- ======================= SESSION 4 ======================= -->
@@ -416,7 +482,7 @@ def programmes_including(code: str) -&gt; list[str]:
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Tools need descriptions</h4><p class="small mb0">Say when to call each one; log the choice, the calls and the tokens.</p></div>
     <div class="card c-coral"><h4>Iterate with stop rules</h4><p class="small mb0">An answer, a budget, a repeated query. Compare with one search on accuracy and tokens.</p></div>
-    <div class="card c-purple"><h4>Keep the context small</h4><p class="small mb0">Offload large results to files; put relationships in a small graph.</p></div>
+    <div class="card c-purple"><h4>Assemble the context</h4><p class="small mb0">Strongest first, weak and duplicate passages out, a budget set by slice; links in a small graph.</p></div>
   </div>
   <aside class="notes"><p>Ask for the LO5 evidence in one sentence: traces and a comparison with single-shot search on accuracy, tool calls and tokens. Each lab today produced one row of it.</p></aside>
 </section>
