@@ -389,24 +389,24 @@
       "lo": ["LO5"], "day": "day3", "session": 2, "level": "apply", "pool": "practice", "weight": 1
     },
     {
-      "id": "re-lo5-offload",
+      "id": "re-lo5-context-budget",
       "type": "single",
-      "prompt": "A tool returns all 60 Engineering course pages, about 8,500 tokens, into a 1,500-token budget. What keeps the answer correct and the context small?",
+      "prompt": "A model's context window holds 128,000 tokens. Why does Nibras assemble a context of about 900 tokens for each question?",
       "options": [
-        "Cut the result to the first 1,500 tokens",
-        "Write the result to a file, return a short stub, and give the agent a tool to search the file",
-        "Raise the budget to 10,000 tokens",
-        "Summarise the result with the model before the agent reads it"
+        "The model cannot read more than 900 tokens of Arabic text in one call",
+        "Weak passages distract the model and are paid for on every call",
+        "The reranker can only score 900 tokens of passages at one time",
+        "Students' questions are short, so their contexts should be short too"
       ],
       "correct": [1],
-      "explanation": "Offloading keeps every page one tool call away; in Lab 3.3 accuracy rose from 0.5 to 1.0 and tokens fell from about 1,724 to 924.",
+      "explanation": "The window is what the model accepts, not what it reads well. In Lab 3.3 the assembled context was cited correctly as often as the top 20 strongest first (0.75), and more often than the top 20 in search order (0.55), at about 588 tokens instead of 3,968 (stand-in reader).",
       "misconceptions": [
-        "Counts in a truncated list and gets a wrong number",
+        "Invents a limit on Arabic text that the window does not have",
         "",
-        "Pays for every page on every step instead of fixing the design",
-        "Lets a summary drop the rows the count needs"
+        "Confuses the reranker's input with the model's context",
+        "Ties the context size to the question instead of the evidence"
       ],
-      "lo": ["LO5"], "day": "day3", "session": 3, "level": "apply", "pool": "practice", "weight": 1
+      "lo": ["LO5"], "day": "day3", "session": 3, "level": "understand", "pool": "practice", "weight": 1
     },
     {
       "id": "re-lo5-graph",
@@ -507,6 +507,406 @@
         ""
       ],
       "lo": ["LO6"], "day": "day4", "session": 2, "level": "evaluate", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo1-recall-rr",
+      "type": "single",
+      "prompt": "A test query has 4 pages judged relevant. The search returns 3 of them in its top 10, and the first relevant page is at rank 2. What are recall at 10 and the reciprocal rank for this query?",
+      "options": [
+        "Recall at 10 is 0.30 and the reciprocal rank is 0.50 for this query",
+        "Recall at 10 is 0.75 and the reciprocal rank is 2.00 for this query",
+        "Recall at 10 is 0.75 and the reciprocal rank is 0.50 for this query",
+        "Recall at 10 is 0.30 and the reciprocal rank is 0.33 for this query"
+      ],
+      "correct": [2],
+      "explanation": "Recall at 10 = relevant pages in the top 10 ÷ all relevant pages = 3 ÷ 4 = 0.75. Reciprocal rank = 1 ÷ rank of the first relevant page = 1 ÷ 2 = 0.50. Dividing by the 10 returned pages gives precision at 10 (0.30), not recall.",
+      "misconceptions": [
+        "Divides by the 10 returned pages, which is precision at 10, not recall",
+        "Reports the rank of the first relevant page instead of 1 over that rank",
+        "",
+        "Uses precision at 10 and takes 1 over the number of relevant pages found"
+      ],
+      "lo": ["LO1"], "day": "day1", "session": 1, "slide": "three-metrics", "level": "understand", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo1-slice-and-pool",
+      "type": "single",
+      "prompt": "The retrieval engineer compares the current search A with a new search B on a 60-query test set. Scores are nDCG@10 (normalised discounted cumulative gain at 10).\nOverall: A 0.55; B 0.58.\nEnglish, 30 queries: A 0.56; B 0.66.\nArabic, 30 queries: A 0.54; B 0.50.\nUnjudged pages in the top 10 of B: 4% on English queries; 31% on Arabic queries.\nAbout 70% of the assistant's users write in Arabic. What should the engineer do next?",
+      "options": [
+        "Ship B, since its overall score is 0.03 higher on the same 60 queries",
+        "Judge the unjudged Arabic pages of B, then compare the Arabic slice again before deciding",
+        "Drop B, since it scores lower on Arabic and most of the users write in Arabic",
+        "Weight both slices by the 70% Arabic traffic and ship whichever search scores higher"
+      ],
+      "correct": [1],
+      "explanation": "Unjudged pages count as not relevant, so the Arabic score of B (0.50) is biased low while 31% of its Arabic top 10 is unjudged. Weighting does not remove the bias: A = 0.7 × 0.54 + 0.3 × 0.56 = 0.546 and B = 0.7 × 0.50 + 0.3 × 0.66 = 0.548, a difference too small to decide on. Add the new pages to the pool, judge them, then read the Arabic slice.",
+      "misconceptions": [
+        "Trusts an overall average that hides a slice moving the other way",
+        "",
+        "Treats a score biased by unjudged pages as a final result",
+        "Weights the slices correctly but keeps the biased Arabic score"
+      ],
+      "lo": ["LO1"], "day": "day1", "session": 1, "slide": "report-by-slice", "level": "analyze", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo2-rewrite-index-check",
+      "type": "single",
+      "prompt": "A Gulf dialect query about freezing a term finds no page on postponing study. The engineer checks three candidate rewrites against the analysed index.\nRewrite R1, from a colleague: 2 added words; 0 and 0 pages hold them.\nRewrite R2, from a model: 2 added words; 0 and 410 pages hold them.\nRewrite R3, the regulation's own heading: 2 added words; 18 and 12 pages hold them.\nWith R3 added, the answering article moves from outside the top 10 to rank 1.\nWhat should the engineer do?",
+      "options": [
+        "Add R3 to the student's words and measure it on the dialect slice and on the rest",
+        "Add all three rewrites, since extra words can only add matches to the ranking",
+        "Replace the student's query with R3, since the student's own words matched nothing",
+        "Add R2, since a model proposed it and one of its words is found on 410 pages"
+      ],
+      "correct": [0],
+      "explanation": "A rewrite changes the ranking only through words the index holds. R1 adds nothing (0 and 0 pages). The only matching word of R2 is on 410 pages, so it pulls in many unrelated pages. R3 uses the corpus's own heading and moves the answer to rank 1. Adding keeps the student's words for the other searches, and measuring by slice checks that other queries do not get worse.",
+      "misconceptions": [
+        "",
+        "Thinks added words cannot hurt, when a common word pulls in unrelated pages",
+        "Drops the student's words, which other searches and slices may need",
+        "Takes a frequent word as a match for the meaning of the question"
+      ],
+      "lo": ["LO2"], "day": "day1", "session": 2, "slide": "rewrite-from-corpus", "level": "apply", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo2-encoder-mismatch",
+      "type": "single",
+      "prompt": "On Monday the team switched the assistant's query encoder to a newer embedding model. The page index was built last month with the old model and was not rebuilt. Both models produce 768 numbers per text, and no error appears in the logs. Recall at 10 on the test set fell from 0.81 to 0.09, in English and in Arabic alike. What best explains the drop?",
+      "options": [
+        "The new model is weaker in both languages and should be replaced by a better one",
+        "The approximate index needs new settings tuned for the vectors of the new model",
+        "The test set is out of date and must be judged again with the new results",
+        "Query and page vectors come from different models, so their scores mean nothing"
+      ],
+      "correct": [3],
+      "explanation": "Two models place texts in different vector spaces, even when the vectors have the same length, so nothing fails loudly. A fall from 0.81 to 0.09 in every language is the sign of a mismatch, not of a weaker model. Re-embed the corpus with the new model into a second index, or roll back the query encoder, and switch both together.",
+      "misconceptions": [
+        "Blames model quality for a uniform collapse that a weaker model would not cause",
+        "Confuses index tuning with a mismatch between the query and page models",
+        "Blames pool bias, which cannot explain a fall this large in every slice",
+        ""
+      ],
+      "lo": ["LO2"], "day": "day1", "session": 3, "slide": "one-model-per-index", "level": "analyze", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo2-model-in-kingdom",
+      "type": "single",
+      "prompt": "A Saudi university is choosing an embedding model for its student assistant. Some staff pages and many student questions contain names and student ID numbers. The registrar, who owns the decision, requires that personal data is not sent outside the Kingdom. The engineer measured three options on the university's own 60-query test set, with nDCG@10 (normalised discounted cumulative gain at 10).\nOption H, hosted API outside the Kingdom: Arabic 0.61; English 0.70; SAR 900 per month.\nOption S1, open weights hosted in the Kingdom: Arabic 0.58; English 0.66; SAR 2,400 per month.\nOption S2, open weights hosted in the Kingdom: Arabic 0.44; English 0.69; SAR 1,500 per month.\nAbout 70% of questions are in Arabic, and a public leaderboard ranks S2 first. Which option should the engineer recommend?",
+      "options": [
+        "Option H, since it scores highest in both languages and costs the least per month",
+        "Option S2, since the public leaderboard ranks it first and it costs less than S1",
+        "Option S1, since it meets the hosting rule and leads S2 by about 0.09 on the traffic mix",
+        "Option H, after the provider agrees to delete all stored vectors at the end of each month"
+      ],
+      "correct": [2],
+      "explanation": "H sends personal data outside the Kingdom, which the registrar's rule forbids; deleting it later does not undo the transfer. Between the two options hosted in the Kingdom, weight by the traffic mix: S1 = 0.7 × 0.58 + 0.3 × 0.66 = 0.604; S2 = 0.7 × 0.44 + 0.3 × 0.69 = 0.515. S1 leads by 0.089, mostly on Arabic, which the leaderboard does not measure for this corpus. The extra SAR 900 per month buys that gap.",
+      "misconceptions": [
+        "Ranks on scores and price and ignores the rule on transfer outside the Kingdom",
+        "Trusts a public leaderboard over the university's own test set",
+        "",
+        "Thinks that deleting data later makes a transfer outside the Kingdom acceptable"
+      ],
+      "lo": ["LO2"], "day": "day1", "session": 3, "slide": "two-models-compared", "level": "evaluate", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo2-rerank-budget-fit",
+      "type": "single",
+      "prompt": "The assistant's retrieval must answer within 350 ms at p95 (95th-percentile latency). The first stage, BM25 and dense search fused, takes 60 ms at p95. Reranking was measured on a GPU server.\nNo reranker: nDCG@10 0.570.\nRerank depth 10: nDCG@10 0.612; rerank p95 140 ms.\nRerank depth 20: nDCG@10 0.629; rerank p95 230 ms.\nRerank depth 30: nDCG@10 0.633; rerank p95 330 ms.\nTreat the two p95 values as adding up. Which setting should the team ship?",
+      "options": [
+        "Depth 30, since its nDCG@10 of 0.633 is the highest of the four settings",
+        "Depth 20, the deepest rerank whose total of 290 ms fits the 350 ms budget",
+        "Depth 10, since its rerank time of 140 ms is the shortest of the three depths",
+        "No reranker, since any second stage puts the latency budget at risk"
+      ],
+      "correct": [1],
+      "explanation": "Total p95 = first stage + rerank. Depth 10: 60 + 140 = 200 ms. Depth 20: 60 + 230 = 290 ms. Depth 30: 60 + 330 = 390 ms, over 350. Depth 20 is the deepest that fits and keeps 0.629 of the 0.633 maximum; depth 10 gives up 0.017 for no reason.",
+      "misconceptions": [
+        "Picks the best score without adding the first stage to check the budget",
+        "",
+        "Picks the fastest setting instead of the best one that fits the budget",
+        "Gives up a measured gain of 0.059 for a risk the numbers rule out"
+      ],
+      "lo": ["LO2"], "day": "day1", "session": 4, "slide": "rerank-depth", "level": "apply", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo3-route-scans",
+      "type": "single",
+      "prompt": "The university indexes 40,000 pages of Arabic circulars, and 12,000 of them are scanned images. A 30-page sample gives these word error rates (WER).\nText-layer parser: digital pages 0.02; scanned pages 1.00 (empty text); no cost.\nLayout-aware parser with OCR (optical character recognition): digital pages 0.03; scanned pages 0.05; SAR 0.30 per page.\nWhich plan should the engineer choose?",
+      "options": [
+        "Send all 40,000 pages to the OCR parser, so that the whole corpus uses one parser",
+        "Keep the text-layer parser and leave out the scans, which are only 30% of pages",
+        "Send a scanned page to the OCR parser only after a question fails to find it",
+        "Send the 12,000 scans to the OCR parser and the other pages to the text-layer parser"
+      ],
+      "correct": [3],
+      "explanation": "Routing by page type gives the lowest error rate on each kind of page: 0.02 on digital pages and 0.05 on scans. It costs 12,000 × SAR 0.30 = SAR 3,600, against 40,000 × SAR 0.30 = SAR 12,000 for sending everything to OCR, which is also worse on digital pages (0.03). Leaving out the scans loses 30% of the corpus without any warning.",
+      "misconceptions": [
+        "Pays SAR 8,400 more for a parser that is worse on digital pages",
+        "Accepts silently missing 30% of the corpus",
+        "Expects a failed search to reveal a page that was never indexed",
+        ""
+      ],
+      "lo": ["LO3"], "day": "day2", "session": 1, "slide": "routing-rule", "level": "apply", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo3-tables-cut",
+      "type": "single",
+      "prompt": "Study plans are chunked into fixed windows of 120 words. A plan's table lists 48 courses with their semester and credit hours. Only 5 of 20 table questions, such as the credit hours of the third semester, find the right chunk in the top 3. The failures show each table cut across two or three chunks, with the column headings only in the first. What change most directly addresses this?",
+      "options": [
+        "Chunk by headings so that each table stays whole under its heading path",
+        "Raise the window to 300 words so that more of each table fits in one chunk",
+        "Add a reranker so that the right chunk moves into the top 3 more often",
+        "Overlap the windows by 30 words so that rows near a cut appear in two chunks"
+      ],
+      "correct": [0],
+      "explanation": "The failure is in the chunks: rows are separated from their column headings, so no ranking can find a chunk that says which semester a row belongs to. Chunking by structure keeps each table whole and adds its heading path. A bigger window still cuts some tables, overlap repeats rows without their headings, and a reranker only reorders the broken chunks. Today's hit rate is 5 ÷ 20 = 0.25.",
+      "misconceptions": [
+        "",
+        "Moves the cut instead of removing it",
+        "Reranks chunks that do not hold the answer with its headings",
+        "Repeats rows across chunks but still separates them from the headings"
+      ],
+      "lo": ["LO3"], "day": "day2", "session": 2, "slide": "fixed-windows-cut-tables", "level": "analyze", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo4-effective-filter",
+      "type": "single",
+      "prompt": "Article 12 of the study regulation set a maximum load of 18 credit hours. A circular raised it to 21 hours from 1 September 2025. A later circular sets 19 hours from 1 January 2027. Today is 1 November 2026. A student asks for the maximum load, and all three texts appear in the top 5. Which retrieval rule gives the correct answer for today?",
+      "options": [
+        "Keep the text with the highest search score, since search ranks the best match first",
+        "Keep the text issued most recently, which gives the limit of 19 credit hours",
+        "Keep the texts in force today by effective date, then the latest of them: 21 hours",
+        "Keep the original article, since circulars only explain how the regulation applies"
+      ],
+      "correct": [2],
+      "explanation": "Each text carries an effective date. On 1 November 2026 the 18-hour rule has been replaced since 1 September 2025, and the 19-hour rule starts only on 1 January 2027. Filtering on effective date, then taking the latest text in force, gives 21 hours. The issue date alone picks a rule that is not yet in force.",
+      "misconceptions": [
+        "Lets word similarity decide which version of a rule applies",
+        "Confuses the date a text was issued with the date it takes effect",
+        "",
+        "Ignores that circulars amend the regulation"
+      ],
+      "lo": ["LO4"], "day": "day2", "session": 3, "slide": "validity-intervals", "level": "apply", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo4-prefilter-case",
+      "type": "single",
+      "prompt": "The student assistant searches one index that holds Public pages and Restricted staff pages, labelled under the National Data Management Office (NDMO) classification. Restricted pages include disciplinary decisions with student ID numbers. The data protection officer requires that no Restricted text reaches a student's session. Search must answer within 200 ms at p95 (95th-percentile latency). Today the search takes the top 10 and then removes Restricted results.\nStudent queries with a Restricted page in the top 10: 22%;\nStudent queries left with fewer than 3 results, which the assistant then cannot answer: 9%;\nLeak tests passed: 12 of 12;\nSearch p95 with the top 10: 80 ms; with the top 50: 260 ms.\nThe officer asks whether this design can stay. What should the engineer recommend?",
+      "options": [
+        "Keep the design, since all 12 leak tests pass and no Restricted text reaches students",
+        "Filter by the user's role inside the search before ranking, and keep the 12 leak tests",
+        "Keep the top 10 and tell the model in its instructions never to quote Restricted pages",
+        "Take the top 50 and then remove Restricted results, so that enough allowed pages remain"
+      ],
+      "correct": [1],
+      "explanation": "Removing results after ranking is safe here but leaves 9% of student queries with fewer than 3 results. Taking the top 50 fixes that but costs 260 ms, over the 200 ms budget. Filtering by role inside the search ranks only allowed pages, so every student gets a full top 10 within the budget, and the leak tests keep checking it. An instruction to the model is not an access control.",
+      "misconceptions": [
+        "Checks only for leaks and ignores the 9% of queries left without enough results",
+        "",
+        "Treats an instruction to the model as an access control",
+        "Fixes the missing results but breaks the 200 ms latency budget"
+      ],
+      "lo": ["LO4"], "day": "day2", "session": 4, "slide": "filter-before-ranking", "level": "evaluate", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo5-count-tool",
+      "type": "single",
+      "prompt": "An agent for the student assistant has three search tools: list_files(folder), keyword_search(query) and vector_search(query). Each search returns its top 5 results. A student asks how many circulars were issued in 2025. The agent calls vector_search, gets 5 results and answers 5. Which tool call should the agent have made?",
+      "options": [
+        "keyword_search for 2025, since exact years are best matched word for word",
+        "vector_search with 50 results, since the meaning of its first query was right",
+        "keyword_search for circular, since the word appears in every circular's title",
+        "list_files on the 2025 circulars folder, since a count needs every file"
+      ],
+      "correct": [3],
+      "explanation": "A count needs the complete list. Every search returns a fixed top k, so its answer is the size of k (here 5), not the number of circulars. Listing the folder returns every file name at almost no cost in tokens.",
+      "misconceptions": [
+        "Thinks an exact match on the year returns every circular of that year",
+        "Raises the cut-off instead of choosing a tool that returns everything",
+        "Expects a ranked search on a common word to return a complete list",
+        ""
+      ],
+      "lo": ["LO5"], "day": "day3", "session": 1, "slide": "three-tools", "level": "understand", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo5-iterative-budget",
+      "type": "single",
+      "prompt": "The student assistant answers two-hop questions, such as which college teaches a course's prerequisite. The product owner sets a budget of SAR 0.05 per question and wants the most correct answers within it. The model costs SAR 0.002 per 1,000 input tokens. The team tested three designs on 40 such questions.\nSingle search: 26 of 40 correct; 3,000 input tokens per question.\nIterative search, up to 3 searches: 36 of 40 correct; 7,500 input tokens per question.\nIterative search, up to 5 searches: 37 of 40 correct; 26,000 input tokens per question.\nWhich design should the team ship?",
+      "options": [
+        "Iterative search with up to 3 searches: 0.90 correct at SAR 0.015 per question",
+        "Single search, since at SAR 0.006 per question it is the cheapest design",
+        "Iterative search with up to 5 searches, since it answers the most questions",
+        "Single search with a larger model, since more searches add delay for every student"
+      ],
+      "correct": [0],
+      "explanation": "Cost per question = input tokens ÷ 1,000 × SAR 0.002. Single: 3 × 0.002 = SAR 0.006 at 26 ÷ 40 = 0.65 correct. Up to 3 searches: 7.5 × 0.002 = SAR 0.015 at 0.90. Up to 5 searches: 26 × 0.002 = SAR 0.052, over the SAR 0.05 budget, for one more correct answer. Up to 3 searches gives the most correct answers within the budget.",
+      "misconceptions": [
+        "",
+        "Minimises cost when the goal is the most correct answers within a budget",
+        "Ignores that SAR 0.052 per question is over the budget",
+        "Chooses a design that was never measured on the question set"
+      ],
+      "lo": ["LO5"], "day": "day3", "session": 2, "slide": "single-against-iterative", "level": "apply", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo5-position-evidence",
+      "type": "single",
+      "prompt": "The team moves the answering passage through a context of 20 passages and asks a model 50 questions at each position.\nPosition 1: 44 of 50 correct;\nPosition 10: 23 of 50 correct;\nPosition 20: 34 of 50 correct.\nToday the pipeline sends the top 20 passages in search order. The answering passage is first for only 60% of questions. Which change does this evidence support first?",
+      "options": [
+        "Send 40 passages instead of 20, so that the answering passage is included more often",
+        "Place the strongest passage at position 10, in the centre of the context",
+        "Order passages by reranker score, strongest first, and drop the weakest ones",
+        "Move to a model with a longer context window, since 20 passages fill it"
+      ],
+      "correct": [2],
+      "explanation": "Accuracy is 44 ÷ 50 = 0.88 at the start, 23 ÷ 50 = 0.46 in the middle and 34 ÷ 50 = 0.68 at the end. The answering passage is not first for 40% of questions, so putting the strongest evidence first and cutting weak passages addresses the measured loss. More passages add distractors, and a longer window accepts more text without reading the middle better.",
+      "misconceptions": [
+        "Adds distractors when the answer is already in the context",
+        "Misreads the curve: the middle is where accuracy is lowest",
+        "",
+        "Confuses what a window accepts with what the model reads well"
+      ],
+      "lo": ["LO5"], "day": "day3", "session": 3, "slide": "answering-page-moved", "level": "analyze", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo5-assembly-two",
+      "type": "multi",
+      "prompt": "The assistant sends the top 20 passages for each question, about 4,000 tokens. Traces show two copies of the same circular in 35% of contexts. For 1 question in 4, at least 12 passages have reranker scores far below the answering page. The team wants fewer tokens without losing answers. Which TWO changes fit this evidence? (Choose TWO.)",
+      "options": [
+        "Cut every passage to its first 50 words so that more passages fit in the context",
+        "Drop near-duplicate passages, keeping one copy of each circular in the context",
+        "Raise the number of passages to 30 so that each weak passage matters less",
+        "Drop passages whose reranker score is below a floor set on the test set by language"
+      ],
+      "correct": [1, 3],
+      "explanation": "Duplicates add tokens and no information, so keeping one copy is a pure saving (35% of contexts). A score floor removes weak passages that act as distractors; setting it on the test set by language checks that it does not drop answers in slices with low scores, such as dialect. Cutting passages removes evidence, and adding passages adds tokens and distractors.",
+      "misconceptions": [
+        "Cuts the evidence itself to save tokens",
+        "",
+        "Thinks more passages dilute distractors, when they add tokens and distractors",
+        ""
+      ],
+      "lo": ["LO5"], "day": "day3", "session": 3, "slide": "weak-passages-cost", "level": "apply", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo5-graph-chain",
+      "type": "single",
+      "prompt": "A student asks which first-year course must be passed before a fourth-year course, through a chain of 3 prerequisites. Why does a small knowledge graph answer this better than text search?",
+      "options": [
+        "The graph holds more text than the search index, so it covers more of the rules",
+        "The graph follows each link in turn; search matches words on one page at a time",
+        "The graph stores embeddings of course names, which capture chains better than words",
+        "The graph is updated faster than the search index when a course page changes"
+      ],
+      "correct": [1],
+      "explanation": "The answer is spread over 3 pages, one link on each. A graph walk follows the links in order; one search returns pages that match the question's words and rarely holds all 3 links.",
+      "misconceptions": [
+        "Thinks a graph is a larger store of text",
+        "",
+        "Confuses a graph of links with an embedding of names",
+        "Names a property that does not answer the question asked"
+      ],
+      "lo": ["LO5"], "day": "day3", "session": 4, "slide": "when-a-graph", "level": "understand", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo6-count-students",
+      "type": "single",
+      "prompt": "A model writes SQL for the question: how many students were enrolled in the spring term? The query counts rows in the enrolments table and returns 9,840. The registrar's governed figure is 6,112. The table has one row per student per course, and withdrawn enrolments are kept with a status flag. What best explains the difference?",
+      "options": [
+        "The query counts course enrolments, including withdrawals, not distinct students",
+        "The model chose the wrong spring term, so it counted students from another year",
+        "The registrar's figure is out of date, since the warehouse holds the newest rows",
+        "The warehouse holds duplicate student records that the registrar's report removes"
+      ],
+      "correct": [0],
+      "explanation": "A row is one student in one course, so counting rows counts course enrolments, and withdrawn rows add more. The figure needs a count of distinct students over enrolments that were not withdrawn. 9,840 ÷ 6,112 is about 1.6 rows per student, which fits counting courses, not a wrong term.",
+      "misconceptions": [
+        "",
+        "Guesses a cause the evidence does not show",
+        "Trusts the model's number over the governed figure",
+        "Blames the data without evidence, when the table's grain explains the gap"
+      ],
+      "lo": ["LO6"], "day": "day4", "session": 1, "slide": "what-sql-reads", "level": "analyze", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo6-governed-small-cells",
+      "type": "single",
+      "prompt": "The vice-rector's office wants staff to ask the assistant statistical questions about enrolments. Two designs were tested on 20 questions with reference answers.\nFree text-to-SQL on raw tables: 12 of 20 correct; 6 confident wrong numbers; 2 refusals.\nGoverned metrics with validated requests: 19 of 20 correct; 0 confident wrong numbers; 1 refusal.\nThe governed design needs 3 weeks to define 12 metrics. Some answers break results down by college and nationality, and 4 cells hold fewer than 5 students. The university's personal data rules require that no small group can be identified. Which recommendation is best supported?",
+      "options": [
+        "Ship free text-to-SQL now and add governed metrics later, since it is ready today",
+        "Ship governed metrics and show every cell, since staff may see student records",
+        "Ship free text-to-SQL with a model judge that checks each number before it is shown",
+        "Ship governed metrics with cells under 5 suppressed, and refuse questions no metric covers"
+      ],
+      "correct": [3],
+      "explanation": "Six confident wrong numbers in 20 questions (30%) is the risk that matters for figures used in reports; the governed design has none, at 19 ÷ 20 = 0.95 correct. Cells under 5 students can identify people, so they are suppressed. Three weeks of metric work costs less than wrong figures in front of the vice-rector, and an unchecked judge does not make free SQL reliable.",
+      "misconceptions": [
+        "Ships a design with a 30% rate of confident wrong numbers for speed",
+        "Confuses permission to see records with safe publication of small groups",
+        "Trusts an unvalidated judge to catch wrong numbers",
+        ""
+      ],
+      "lo": ["LO6"], "day": "day4", "session": 2, "slide": "small-cell-suppression", "level": "evaluate", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo4-incremental-fresh",
+      "type": "single",
+      "prompt": "The assistant's index holds 300,000 pages, and embedding runs at 50 pages per second. A new circular changes about 40 pages. The registrar wants a changed rule to be searchable within 1 hour of publication. A full rebuild re-embeds every page; an incremental update re-embeds only the changed pages. Which approach meets the requirement?",
+      "options": [
+        "A nightly full rebuild, which takes about 100 minutes while traffic is low",
+        "An incremental update of the changed pages on publication, about 1 second",
+        "A full rebuild on each publication, which takes about 10 minutes",
+        "A weekly incremental update of all changed pages, which takes seconds"
+      ],
+      "correct": [1],
+      "explanation": "A full rebuild takes 300,000 ÷ 50 = 6,000 s = 100 minutes, so even one started at publication misses the hour, and a nightly one can leave a rule stale for most of a day. An incremental update re-embeds 40 pages in 40 ÷ 50 = 0.8 s, well inside the hour.",
+      "misconceptions": [
+        "Picks a schedule that can leave a rule stale for most of a day",
+        "",
+        "Divides wrongly: 300,000 pages at 50 per second take 100 minutes, not 10",
+        "Updates quickly but at an interval that misses the 1-hour requirement"
+      ],
+      "lo": ["LO4"], "day": "day4", "session": 3, "slide": "one-circular-changes", "level": "apply", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo3-triad-first",
+      "type": "single",
+      "prompt": "The team scores the assistant on 200 questions with reference answers.\nContext recall: 0.58 (the needed evidence was in the context for 116 questions);\nFaithfulness: 0.94 (share of answer claims supported by the context);\nAnswer relevance: 0.91;\nCorrect answers: 104 of 200.\nThe product owner proposes a larger model at 3 times the cost per call. What should the team do first?",
+      "options": [
+        "Improve retrieval first, since 84 contexts lacked the evidence the answer needed",
+        "Move to the larger model, since 96 answers were wrong and the model writes every answer",
+        "Rewrite the prompt for relevance, since 0.91 shows that answers miss the question asked",
+        "Add a judge that blocks unfaithful answers, since 6% of answer claims are unsupported"
+      ],
+      "correct": [0],
+      "explanation": "Read context recall first: 200 − 116 = 84 questions (42%) had no evidence in the context, so no model could answer them from it. Faithfulness of 0.94 shows the model already uses the context it gets, and only 6% of claims are unsupported. A larger model at 3 times the cost cannot cite what it never read; fix parsing, search, ranking or assembly first.",
+      "misconceptions": [
+        "",
+        "Blames generation for failures that start in retrieval",
+        "Reads a high relevance score as the main problem",
+        "Targets the smaller loss, 6% of claims, before the larger, 42% of contexts"
+      ],
+      "lo": ["LO3"], "day": "day4", "session": 4, "slide": "context-recall-first", "level": "analyze", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo3-fix-at-component",
+      "type": "multi",
+      "prompt": "Three failed answers were traced down the pipeline.\nFailure F1: answering page parsed to empty text; not among the 50 candidates.\nFailure F2: answering page is candidate 14 of 50; the model read the top 5.\nFailure F3: answering page ranked first; the answer gives a fee of SAR 250, but the page says SAR 520.\nWhich TWO proposed fixes act on the component that lost the answer? (Choose TWO.)",
+      "options": [
+        "For F1, re-parse the page with a layout-aware parser before any change to search",
+        "For F3, add 10 more passages so that the model sees the fee in more places",
+        "For F2, rerank the 50 candidates so that the answering page reaches the top 5",
+        "For F2, move to a larger model, since the final answer was the part that failed"
+      ],
+      "correct": [0, 2],
+      "explanation": "Walk the ladder and stop at the first component that lost the answer. F1 stopped at parsing: nothing can retrieve an empty page. F2 stopped at ranking: the page was a candidate but not in the top 5. F3 stopped at generation: the right page was first, so more context does not help; the prompt, a citation check or the model is the fix.",
+      "misconceptions": [
+        "",
+        "Treats a generation error as missing context",
+        "",
+        "Blames the model for a ranking failure"
+      ],
+      "lo": ["LO3"], "day": "day4", "session": 4, "slide": "attribution-ladder", "level": "apply", "pool": "practice", "weight": 1
     }
   ]
 }
