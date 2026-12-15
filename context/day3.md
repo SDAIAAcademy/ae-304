@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -27,14 +27,14 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Session 1 · Search as tools for an agent**: Listing, keyword and vector search as tools, described by when to use each, and the agent's choices read in its traces
 - **Session 2 · Multi-step questions**: Search again from what you read, stop on an answer, a budget or a repeated query, and compare with one search
-- **Session 3 · Paging and offloading**: Keep large results out of the context: a file, a stub and a tool to search it
+- **Session 3 · Assembling the context**: Which passages the model reads, how many and in which order: strongest first, weak and duplicate passages out, a token budget
 - **Session 4 · Knowledge graphs for linked facts**: A small graph for facts that are links, queried with tools, measured against search
 
 #### [day3#review-day2] Which suite catches the problem?
 
 *Review of Day 2*
 
-**Question:** After a re-index, a student asks about the attendance rule and Nibras quotes the regulation's original text, which Circular 2025-118 amended. Which test should have caught it before release?
+**Question:** After a re-index, a student asks about the attendance rule and the assistant quotes the regulation's original text, which Circular 2025-118 amended. Which test should have caught it before release?
 
 - A. The leak suite from the student account
 - B. The staleness suite, which fails when the old answer comes first
@@ -81,7 +81,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *The description is the interface*
 
 ```python
-# file: nibras_tools.py
+# file: assistant_tools.py
 def keyword_search(query: str, k: int = 5) -> list[dict]:
     """Keyword search (BM25, Arabic normalised). Best for exact
     words: course codes such as "CSC 301", circular numbers such
@@ -97,7 +97,7 @@ def keyword_search(query: str, k: int = 5) -> list[dict]:
 *The loop, in twelve lines*
 
 ```python
-# file: nuha.py · run_agent, simplified
+# file: university.py · run_agent, simplified
 messages = [system, {"role": "user", "content": question}]
 for step in range(max_steps):
     reply = chat(messages, tools=schemas)
@@ -131,7 +131,7 @@ return "step budget spent"
 
 > **Takeaway.** Log three numbers per question: the tool chosen, the calls and the tokens. Accuracy alone hides an agent that is right and expensive.
 
-#### [day3#check-tool-choice] Which tool should Nibras call first?
+#### [day3#check-tool-choice] Which tool should the assistant call first?
 
 *Checkpoint*
 
@@ -250,105 +250,160 @@ Answer ten two-hop questions with one search and with an iterative loop that sea
 - [ ] Accuracy, searches and tokens (5 min)
 - [ ] ✱ Stretch: Three hops
 
-### Session 3: Paging and offloading
+### Session 3: Assembling the context
 
-#### [day3#s3] Paging and offloading
+#### [day3#s3] Assembling the context
 
 *Session 3*
 
-- Measure what a large result costs in tokens
-- Offload results to a file behind a stub
-- Compare accuracy and tokens with and without offloading
+- Measure how an answer depends on where the answering passage sits in the context
+- Assemble a context strongest first, without weak or duplicate passages, within a token budget
+- Compare context designs on correct citations and tokens, by language
 
-#### [day3#large-results] Some results do not fit: every course page of a college is 8,500 tokens
+#### [day3#context-is-assembled] Search hands over a ranking; the model reads a context you assemble
 
-*Paging and offloading*
+*Assembling the context*
 
-- **1,594** tokens: the Physics programme's course pages
-- **8,479** tokens: the College of Engineering's
-- **1,500** tokens: the budget per tool result
+1. **Ranking** the fused top 30 of Day 1
+2. **Assembly** which passages, how many, in which order
+3. **Context** what the model reads, and pays for
 
-Lab 3.3's tool `list_courses` returns every course page of a programme or a college in full. Token counts are estimates (four characters per token).
+> **Three decisions, three measurements.** Each one changes the answer even when retrieval found the right page.
 
-#### [day3#truncation-fails] Cut a long result to the budget and a count comes out wrong, confidently
+#### [day3#window-is-not-reading] A long context window is what a model accepts, not what it reads well
 
-*What truncation does*
+*Position effects*
 
-| Question | Expected | In context, cut |
-| --- | --- | --- |
-| College of Engineering courses of 4 credit hours | 10 | 1 |
-| College of Computing laboratory courses of 1 credit hour | 5 | 1 |
-| Statistics programme courses with no prerequisite | 0 | 0 |
+- **The published finding.** Answers are best when the relevant passage is at the start or the end of the context, and worst in the middle, also for long-context models.
+- **What it means for the assistant.** The top 20 pages are about 4,000 tokens. The answering page lands wherever search put it, often not first.
 
-> **What goes wrong.** Nothing signals the cut. The agent counts what it can see and reports it as the answer.
+> **What goes wrong.** "The window holds 128,000 tokens, so send everything" adds distractors on every call and pays for each one.
 
-#### [day3#offload-to-file] Offload: write the result to a file and return a stub
-
-*The fix*
-
-```python
-# file: Lab 3.3 · step 3
-def offload(result, limit=1500):
-    if count_tokens(result) <= limit:
-        return result
-    path = OUT / f"list_courses_{n}.txt"
-    path.write_text(result)
-    return json.dumps({"file": path.name,
-        "lines": n_lines, "pages": n_pages,
-        "preview": result[:200],
-        "hint": "search it with grep_file"})
-```
-
-- **Nothing is lost.** The full result is one tool call away.
-- **A tool for the file.** `grep_file(file, pattern)` returns the matching lines and their count.
-
-#### [day3#offload-results] Offloading doubles accuracy and roughly halves the tokens
+#### [day3#answering-page-moved] The same page is cited 0.85 of the time in first place and 0.30 in tenth
 
 *Measured in Lab 3.3, stand-in*
 
 | Item | Value |
 | --- | --- |
-| accuracy, in context | 0.5 |
-| accuracy, offloaded | 1.0 |
-| tokens, in context | 1,724 |
-| tokens, offloaded | 924 |
+| position 1 | 0.85 |
+| position 5 | 0.45 |
+| position 10 | 0.30 |
+| position 15 | 0.30 |
+| position 20 | 0.55 |
 
-Eight counting questions, mean per question. Offloaded runs take two calls (the list, then the grep) instead of one.
+20 questions of test set v1. Each context: the answering page and the same 19 pages that do not answer.
 
-#### [day3#paging-instead] Paging works, and costs more when the question needs a search
+#### [day3#standin-reader] The stand-in reader is a script written after the finding, not a model
 
-*Lab 3.3 stretch*
+*Know your instrument*
 
-- **Paging.** Read the 359 lines in pages of 40: 9 calls and about 7,956 tokens to see them all.
-- **Searching the file.** One grep for the pattern: one call and the count.
+| Part of the context | What the stand-in reads |
+| --- | --- |
+| First 600 estimated tokens | every word |
+| Last 300 estimated tokens | every word |
+| Everything between | the title and the first 20 words of each passage |
+| Its choice | the earliest passage within 80% of the best word match |
 
-> **Takeaway.** Page when the agent must read everything; search the file when the question names what to look for.
+> **What we may claim.** The lab shows the method of measuring position. With a key, the same cells measure your model.
 
-#### [day3#check-offload] How should the agent handle this result?
+#### [day3#strongest-first] Search order is not answer order: sort by the reranker, strongest first
+
+*Order*
+
+- **Fusion** orders pages by how much two searches agree
+- **The cross-encoder** of Day 1 reads the question and the page together
+- Its order is closer to "which page answers this"
+
+| Answering page in first place | Questions |
+| --- | --- |
+| Search order (RRF) | 12 of 20 |
+| Reranker order | 16 of 20 |
+
+#### [day3#weak-passages-cost] Every weak passage is a distractor you also pay for
+
+*Number*
+
+- **A floor.** Leave out passages whose reranker score is below a threshold.
+- **No copies.** Leave out near-duplicates, such as the copied circulars of Day 2.
+- **A budget.** Stop adding passages before the context passes a token budget.
+
+> **The order of the checks.** Floor first, then strongest first, then copies, then the budget: the budget is spent on the best passages.
+
+#### [day3#assemble-code] Assembly is fifteen lines: filter, sort, skip copies, stop at the budget
+
+*Lab 3.3, step 3*
+
+```python
+# file: Lab 3.3 · assemble
+def assemble(ranked, scores, floor=-3.0, budget=900):
+    candidates = sorted((p for p in ranked[:30]
+                         if scores.get(p, float("-inf")) >= floor),
+                        key=lambda p: -scores[p])
+    kept, used = [], 0
+    for p in candidates:
+        text = passage_text(p)
+        if any(near_duplicate(text, passage_text(k)) for k in kept):
+            continue
+        n = count_tokens(text)
+        if used + n > budget:
+            break
+        kept.append(p)
+        used += n
+    return kept
+```
+
+#### [day3#four-designs] Strongest first lifts correct citations from 0.55 to 0.75; assembly keeps that at a seventh of the tokens
+
+*Measured in Lab 3.3, stand-in*
+
+| Context design, 20 questions | Correct citation | Passages | Tokens |
+| --- | --- | --- | --- |
+| A · top 20, search order | 0.55 | 20 | 3,968 |
+| B · top 20, strongest first | 0.75 | 20 | 3,968 |
+| C · top 5, search order | 0.55 | 5 | 900 |
+| D · assembled, budget 900 | 0.75 | 3.75 | 588 |
+
+Mean per question. "Correct" means the reader cited a page graded 3 for the question.
+
+#### [day3#floor-by-slice] A floor set too high drops answers for the questions search already serves worst
+
+*Read the slices*
+
+| Correct citation | A · top 20 | D · assembled |
+| --- | --- | --- |
+| English (11) | 0.64 | 0.91 |
+| Arabic (5) | 0.80 | 0.80 |
+| Dialect (4) | 0.00 | 0.25 |
+
+**3 of 20** answering pages dropped by a floor of 0.0: two in dialect, one in Arabic
+
+> **Takeaway.** Set the floor and the budget from test set v1 by slice, like any retrieval setting, and write down when to revisit them.
+
+#### [day3#check-context-order] Which change should come first?
 
 *Checkpoint*
 
-**Question:** A tool returns 60 course pages (about 8,500 tokens) for "how many Engineering courses carry 4 credit hours?". The result budget is 1,500 tokens. What design answers correctly with the smallest context?
+**Question:** The assistant sends the top 20 passages in search order, about 4,000 tokens. Traces show the answering page is in the context for 18 of 20 failed questions, usually in the middle, and the answer cites another page.
 
-- A. Cut the result to 1,500 tokens and count
-- B. Raise the budget to 10,000 tokens
-- C. Offload the result to a file, return a stub, and search the file for "Credit hours: 4"
-- D. Ask the model to summarise the 60 pages first
+- A. Send the top 50 so the answering page is never missed
+- B. Move to a model with a one-million-token window
+- C. Fine-tune the model on the university's regulations
+- D. Order by reranker score, drop passages below a floor, and cap the budget
 
-#### [day3#lab-3-3] Offloading large results to files
+#### [day3#lab-3-3] Where the evidence sits in the context
 
 Lab 3.3 · 25 min
 
-Answer eight counting questions whose search results exceed the context budget, first in context and then with the results offloaded to a file and a tool to search it, and compare accuracy and tokens.
+Move the answering page through a context of 20 passages and measure how often the reader still cites it, then assemble contexts strongest first with weak and duplicate passages left out, and compare four designs on correct citations and tokens.
 
-[D3_3_offload_large_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_offload_large_search.ipynb)
+[D3_3_assemble_context.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_assemble_context.ipynb)
 
-- [ ] How large is a large result? (4 min)
-- [ ] Eight questions inside the budget, no offloading (5 min)
-- [ ] Offload: a file and a stub (7 min)
-- [ ] A tool to search the file (5 min)
-- [ ] Tokens and accuracy, both ways (4 min)
-- [ ] ✱ Stretch: Paging instead of searching
+- [ ] The context you send (4 min)
+- [ ] Move the answering page (6 min)
+- [ ] Assemble: strongest first, weak and duplicates out, a budget (7 min)
+- [ ] Four contexts, one table (5 min)
+- [ ] A rule for the assistant (3 min)
+- [ ] ✱ Stretch: Tokens against correct citations, budget by budget
 
 ### Session 4: Knowledge graphs for linked facts
 
@@ -425,7 +480,7 @@ def programmes_including(code: str) -> list[str]:
 
 *Checkpoint*
 
-**Question:** Nibras has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?
+**Question:** The assistant has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?
 
 - A. "Must I pass MTH 112 before PHY 401?"
 - B. "What does the regulation say about appealing a grade?"
@@ -453,7 +508,7 @@ Build a small graph of courses, prerequisites, programmes and each college's tra
 
 - **Tools need descriptions.** Say when to call each one; log the choice, the calls and the tokens.
 - **Iterate with stop rules.** An answer, a budget, a repeated query. Compare with one search on accuracy and tokens.
-- **Keep the context small.** Offload large results to files; put relationships in a small graph.
+- **Assemble the context.** Strongest first, weak and duplicate passages out, a budget set by slice; links in a small graph.
 
 #### [day3#next] Day 4: Structured data and diagnosis
 

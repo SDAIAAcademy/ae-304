@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,11 +12,11 @@ source: "https://sdaiaacademy.github.io/ae-304/"
 
 Build and measure the retrieval layer of a language model system: search, corpus preparation, access, agents and structured data
 
-Participants build and measure the retrieval layer of a language model system for a fictional university: bilingual regulations, study plans with tables, scanned Arabic circulars and an enrolment statistics warehouse. Starting from a graded test set, they build lexical, dense, hybrid and reranked search with Arabic normalisation, parse and chunk documents by structure, filter by date and role, give an agent search tools and a small knowledge graph, and answer statistical questions through a semantic layer instead of free text-to-SQL.
+Participants build and measure the retrieval layer of a language model system for a fictional university: bilingual regulations, study plans with tables, scanned Arabic circulars and an enrolment statistics warehouse. Starting from a graded test set, they build lexical, dense, hybrid and reranked search with Arabic normalisation, parse and chunk documents by structure, filter by date and role, give an agent search tools and a small knowledge graph, assemble the context the model reads, and answer statistical questions through a semantic layer instead of free text-to-SQL.
 
 - **Audience:** Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.
 - **Prerequisites:** AE-202 Deep Learning and Generative AI Fundamentals; AE-203 Building Applications on Language Models; Writes SQL joins and aggregations; Computes precision and recall; Has built a small grounded application with citations
-- **Case study:** Al-Nuha University: Al-Nuha University is a fictional public university with six colleges whose regulations assistant, Nibras, answers students and staff from bilingual regulations, study plans with tables, scanned Arabic circulars, staff-only records and an enrolment statistics warehouse. Participants build and measure Nibras's retrieval layer on about 3,000 synthetic pages and a synthetic warehouse, generated with a fixed seed, with planted problems: dialect queries, broken parses, superseded rules, near-duplicate circulars, mislabelled staff pages and warehouse traps.
+- **Case study:** A public university: The case organisation is a fictional public university with six colleges whose regulations assistant answers students and staff from bilingual regulations, study plans with tables, scanned Arabic circulars, staff-only records and an enrolment statistics warehouse. Participants build and measure the assistant's retrieval layer on about 3,000 synthetic pages and a synthetic warehouse, generated with a fixed seed, with planted problems: dialect queries, broken parses, superseded rules, near-duplicate circulars, mislabelled staff pages and warehouse traps.
 
 ## Outcomes
 
@@ -24,7 +24,7 @@ Participants build and measure the retrieval layer of a language model system fo
 - LO2 (Applied): Implement lexical, dense, hybrid and reranked search with Arabic normalisation and compare them on quality and latency, given the corpus and the test set
 - LO3 (Applied): Analyse parsing and chunking choices by scoring two parsers and two chunking schemes, given 30 scanned and digital pages with tables
 - LO4 (Performance): Build retrieval that never returns a document the requester may not see or a superseded rule, given role labels and effective dates on every chunk
-- LO5 (Performance): Design an agentic search component that chooses among search tools and a small knowledge graph within a context budget, given 15 multi-step questions, a graph of linked course rules and a token budget
+- LO5 (Performance): Design an agentic search component and the context it hands to the model, choosing among search tools and a small knowledge graph and assembling the passages, given 15 multi-step questions, a graph of linked course rules and a token budget
 - LO6 (Performance): Evaluate free text-to-SQL against a semantic layer with validated SQL and decide which to ship, given 20 statistical questions with reference answers
 
 ## Day 1: Measure and search
@@ -56,29 +56,29 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Compute recall at 10, reciprocal rank and nDCG at 10
 - Report retrieval quality by language and query type
 
-#### [day1#nibras-at-al-nuha] Nibras answers Al-Nuha University's students from 2,977 pages
+#### [day1#university-assistant] A public university's regulations assistant answers students from 2,977 pages
 
 *The case study for four days*
 
-- **Regulations** in Arabic and English, amended by circulars over five years
-- **Course pages and study plans** with tables, some of them scanned
-- **Service guides** and news, written for students
-- **A warehouse** of enrolments for statistical questions
+- **Regulations** in Arabic and English, amended by circulars
+- **Course pages and study plans**, some scanned
+- **Service guides** and news
+- **An enrolment warehouse** for statistics
 - Some pages are **Restricted**: staff only
 
-- **Your role.** You are the retrieval engineer. The model is not your job; what it reads is.
-- **The decision owner.** The vice-rector for digital transformation wants numbers before the pilot widens.
+- **Your role.** Retrieval engineer: not the model, but what it reads.
+- **The decision owner.** The vice-rector for digital transformation wants numbers first.
 
 #### [day1#retrieval-apart-from-answers] A good answer can hide bad retrieval, and the reverse
 
 *Why measure retrieval on its own*
 
 1. **Question** "How many absences before I am denied the final exam?"
-2. **Retrieval** the top 5 pages the model will read
-3. **Generation** the answer written from those pages
+2. **Retrieval** the top 5 pages
+3. **Generation** the answer from them
 
-- **Judging only answers.** A model can answer from memory with the page missing, or paraphrase a superseded rule fluently.
-- **Judging retrieval.** Was the page that answers it in the top 10, and how high? Cheap, repeatable, no model needed.
+- **Judging only answers.** A fluent answer can come from memory, or from a superseded rule.
+- **Judging retrieval.** Is the answering page in the top 10, and how high? Cheap and repeatable.
 
 #### [day1#graded-relevance] Relevance has degrees: grade it 0 to 3
 
@@ -103,15 +103,15 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 **396** judged pairs for 60 queries in test set v1
 
-> **The bias.** A new system that finds pages no pooled system found is scored as wrong on them. Add its top results to the pool before you compare.
+> **The bias.** A new system's unpooled pages score as wrong. Pool its top results before you compare.
 
 #### [day1#three-metrics] Recall, reciprocal rank and nDCG measure different failures
 
 *Three numbers, three questions*
 
-- **Recall at 10.** Of the relevant pages, how many are in the top 10? The model cannot read what is not there.
+- **Recall at 10.** Share of relevant pages in the top 10. The model cannot read what is missing.
 - **Reciprocal rank.** 1 over the rank of the first relevant page. Does the answer come first?
-- **nDCG at 10.** Rewards grade 3 above grade 1 and high ranks above low ones, scaled 0 to 1.
+- **nDCG at 10.** Rewards higher grades at higher ranks, scaled 0 to 1.
 
 ```python
 # file: Lab 1.1 · the gain of one ranking
@@ -144,18 +144,18 @@ nDCG@10 by query type on the right. Test set v1: 60 queries, 30 English and 30 A
 
 *What the outcome asks for*
 
-- **Version the test set**: v1 is frozen; new queries make v1.1, so old numbers stay comparable
-- **One file per run**: the ranking, the test-set version, the date, the settings
+- **Version the test set**: v1 is frozen; new queries make v1.1
+- **One file per run**: ranking, test-set version, date, settings
 - **Slices before averages**: an overall gain can be a loss on Arabic
-- **Small test sets are noisy**: a difference of 0.01 on 60 queries is not a finding
+- **Small sets are noisy**: 0.01 on 60 queries is not a finding
 
-> **For a Saudi university.** An assistant for Arabic speakers that is only measured in English has not been measured. Half of test set v1 is Arabic, and a third of that is Gulf dialect.
+> **For a Saudi university.** An Arabic assistant measured only in English has not been measured. Half of test set v1 is Arabic; a third of that is Gulf dialect.
 
 #### [day1#check-graded-judgements] Which change to the evaluation would you make first?
 
 *Checkpoint*
 
-**Question:** Nibras's search scores nDCG@10 0.47 overall. A colleague proposes a new embedding model that scores 0.49 on the same 60 queries, judged only on pages the old system found. What do you do first?
+**Question:** The assistant's search scores nDCG@10 0.47. A new embedding model scores 0.49 on the same 60 queries, judged only on pages the old system found. What do you do first?
 
 - A. Adopt it: 0.49 is higher than 0.47
 - B. Add the new model's top results to the pool, judge them, then compare by language
@@ -239,8 +239,8 @@ SELECT id, bm25(idx) FROM idx
 2. **2 · Light stem** strip ال, و, ب and common suffixes
 3. **3 · Index** the analysed words, not the raw text
 
-- **The classic bug.** Normalising the pages but not the query, or the reverse: every match fails silently.
-- **Light, not deep.** A root-based stemmer merges words with different meanings. Light stemming removes affixes only.
+- **The classic bug.** Normalising only one side: every match fails silently.
+- **Light, not deep.** Root stemming merges different meanings; light stemming removes affixes only.
 
 #### [day1#normalisation-gain] Normalisation lifts Arabic recall from 0.34 to 0.44 and dialect from 0.05 to 0.25
 
@@ -264,7 +264,7 @@ Recall at 10 on test set v1. nDCG@10 overall: 0.473 raw, 0.538 normalised. Query
 
 **Top result (weak example):** Article 36, lateness to an exam
 
-> **Takeaway.** اوقف دراستي means "postpone my study", but the regulation says تأجيل الدراسة. No spelling rule bridges that; other words can: the corpus's own, or a model of meaning.
+> **Takeaway.** اوقف دراستي means "postpone my study"; the regulation says تأجيل الدراسة. Other words bridge that: the corpus's own, or a model of meaning. Arabizi, Arabic typed in Latin letters, shares no script with the pages at all.
 
 #### [day1#vocabulary-gap] A word the index never saw matches nothing, however it is spelled
 
@@ -279,8 +279,8 @@ A student asks: ماده ما كملتها وش يكتبون بالسجل ("a co
 | ما | 7 |
 | كملت · يكتب · وش | 0 |
 
-- **What BM25 returns.** Circular 2024-090 first. Article 43, on the incomplete grade, is not in the top 10.
-- **How to read it.** The words that carry the question have a count of 0: the student and the regulation use different words.
+- **What BM25 returns.** Circular 2024-090 first; Article 43, on the incomplete grade, not in the top 10.
+- **How to read it.** The words that carry the question have a count of 0.
 
 #### [day1#rewrite-from-corpus] Rewrite into the corpus's own words, and keep only rewrites the index holds
 
@@ -292,18 +292,18 @@ A student asks: ماده ما كملتها وش يكتبون بالسجل ("a co
 | معلق | 0 | not in top 10 |
 | تقدير غير مكتمل | 16 · 10 · 1 | first |
 
-- **Take the target from the corpus**: a title or a heading, run through the same analyser
-- **Check it**: every added word occurs in the index, or the rewrite does nothing
+- **Take the target from the corpus**: a title or heading, analysed the same way
+- **Check it**: every added word must be in the index
 - **Add, do not replace**: keep the student's words
 - **Measure it** on the dialect slice and on the rest
 
-> **What goes wrong.** A rewrite that sounds right but uses words the corpus never uses fails silently: the ranking does not move.
+> **What goes wrong.** A rewrite in words the corpus never uses fails silently: the ranking does not move.
 
 #### [day1#check-normalisation] Why did Arabic recall not move?
 
 *Checkpoint*
 
-**Question:** The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. English is unchanged too. What is the most likely cause?
+**Question:** The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. What is the most likely cause?
 
 - A. BM25 cannot rank Arabic text
 - B. The Arabic queries are all in dialect
@@ -341,10 +341,10 @@ Run BM25 in SQLite full-text search on raw text and after your own Arabic normal
 
 - A model turns each page into **384 numbers**; the query too
 - Search is a **dot product** of the query with every page
-- **Multilingual** models put an Arabic question near an English answer
-- No word has to match: "drop a course" can find "withdrawal"
+- **Multilingual** models put Arabic questions near English answers
+- No word must match: "drop a course" finds "withdrawal"
 
-- **The two models of Lab 1.3.** **multilingual-e5-small** and **paraphrase-multilingual-MiniLM-L12-v2**: open weights, 384 dimensions, small enough for a laptop processor or a free Colab runtime.
+- **The two models of Lab 1.3.** **multilingual-e5-small** and **paraphrase-multilingual-MiniLM-L12-v2**: open weights, 384 dimensions, laptop-sized.
 
 #### [day1#model-card-prefixes] e5 expects "query:" and "passage:" in front of its inputs
 
@@ -373,11 +373,12 @@ model.encode("passage: " + page_text)
 | multilingual-e5-small | 0.375 | 0.639 | 0.401 | 0.07 |
 | multilingual MiniLM | 0.419 | 0.582 | 0.579 | 0.325 |
 | BM25 normalised (Lab 1.2) | 0.543 | 0.532 | 0.433 | 0.25 |
+| character 2- to 4-grams, no model | 0.558 | 0.513 | 0.395 | 0.26 |
 
-- **Unflattering and true.** On Arabic in standard spelling, normalised BM25 beats both models.
+- **Unflattering and true.** On Arabic, normalised BM25 and character n-grams, with no model, beat both models.
 - **Where dense helps.** e5 on English; MiniLM on dialect, the row BM25 could not fix.
 
-#### [day1#embedding-cost] Embedding the corpus takes minutes; each query adds tens of milliseconds
+#### [day1#embedding-cost] Embed the corpus once, offline, in minutes; each query adds tens of milliseconds online
 
 *What embedding costs*
 
@@ -385,7 +386,7 @@ model.encode("passage: " + page_text)
 - **82 ms** e5 query embedding, 95th percentile
 - **252 ms** MiniLM query embedding, 95th percentile
 
-Measured once when the supplied vectors were made: 300 pages in 44.1 s (e5) and 27.4 s (MiniLM), on a shared laptop. Your Colab numbers will differ; the ratio between indexing and querying will not.
+Measured on a shared laptop: 300 pages in 44.1 s (e5), 27.4 s (MiniLM). Your numbers will differ; the ratio will not.
 
 #### [day1#one-model-per-index] Half-way through a model change, search sees only the pages already re-embedded
 
@@ -401,18 +402,18 @@ Measured once when the supplied vectors were made: 300 pages in 44.1 s (e5) and 
 - **0.70 to 0.89** cosine of one e5 query with e5 pages
 - **−0.15 to 0.09** the same query with MiniLM pages
 
-> **What goes wrong.** Both models give 384 numbers, so a mixed index raises no error. The old pages simply never compete.
+> **What goes wrong.** Both models give 384 numbers, so a mixed index raises no error; old pages never compete.
 
 #### [day1#migrate-by-reembedding] A new model means a new index: re-embed everything, then switch queries and pages together
 
 *The procedure*
 
-1. **1 · Build beside** embed the whole corpus with the new model into a second index
+1. **1 · Build beside** re-embed every page into a second index
 2. **2 · Measure** the test set by language on the new index
-3. **3 · Switch together** query model and index in one step; keep the old one to roll back
+3. **3 · Switch together** query model and index at once; keep the old to roll back
 
-- **Record the model.** Store the model's name with the index and refuse a query vector from any other.
-- **Plan the time.** The full re-embedding is the cost of the change: 7.3 minutes here, much longer at a million pages.
+- **Record the model.** Store its name with the index; refuse query vectors from any other.
+- **Plan the time.** Re-embedding everything is the cost: 7.3 minutes here, far longer at a million pages.
 
 #### [day1#exact-or-approximate] Exact search compares with every page; HNSW walks a graph of neighbours
 
@@ -470,9 +471,9 @@ Embed a 300-page sample with two open multilingual models, load the supplied ful
 *Hybrid search*
 
 - **BM25 finds.** Course codes, circular numbers, article numbers, exact names: "CSC 301", "2025-118".
-- **Dense finds.** Paraphrases, everyday words, the other language: "drop a course", a question in English about an Arabic page.
+- **Dense finds.** Paraphrases, everyday words, the other language: "drop a course".
 
-> **The idea.** Run both, then merge the two rankings into one. The question is how to merge two lists whose scores are on different scales.
+> **Run both and merge.** An identifier has no meaning to embed, and "14 days" sits close to "41 days": exact words need exact matching. The question is how to merge two rankings.
 
 #### [day1#score-scales] BM25 scores run from 0.3 to 28; cosine scores from 0.78 to 0.93
 
@@ -486,7 +487,7 @@ Embed a 300-page sample with two open multilingual models, load the supplied ful
 | Weighted score fusion | nDCG@10 |
 | --- | --- |
 | alpha 0.3 | 0.570 |
-| alpha 0.5 | 0.566 |
+| alpha 0.5 | 0.569 |
 | alpha 0.7 | 0.556 |
 
 > **What goes wrong.** Add raw scores and BM25 decides everything. Normalise them and you add a weight to tune, and it moves with every corpus change.
@@ -515,12 +516,12 @@ def rrf(rankings, k=60):
 
 *The second stage*
 
-1. **1 · First stage** BM25 and dense, fused: top 30 in milliseconds
-2. **2 · Rerank** a model scores each (query, page) pair: 30 model calls
+1. **1 · First stage** fused top 30, in milliseconds
+2. **2 · Rerank** one model call per (query, page) pair
 3. **3 · Top 5** what the generator reads
 
-- **Why it is better.** It sees both texts at once, so it can judge whether the page answers this question.
-- **Why it is slow.** One forward pass per candidate, every query. Nothing can be computed ahead.
+- **Why it is better.** It reads both texts at once and judges whether the page answers the question.
+- **Why it is slow.** One pass per candidate per query; nothing is computed ahead.
 
 #### [day1#day1-results-table] Reranking gains the most and costs a hundred times the latency
 
@@ -546,15 +547,15 @@ Latency includes the query embedding (measured once) and, for the last row, rera
 | depth 20 · 7.3 s | 0.633 |
 | depth 30 · 11.0 s | 0.633 |
 
-nDCG@10 overall by rerank depth, with the p95 latency of reranking on the laptop. Without a reranker: 0.570.
+nDCG@10 by rerank depth, with p95 rerank latency on the laptop. No reranker: 0.570.
 
-> **Takeaway.** Set the latency budget first, then pick the deepest rerank that fits it.
+> **Takeaway.** Set the latency budget, then the deepest rerank that fits.
 
-#### [day1#check-reranker-decision] Should Nibras ship the reranker?
+#### [day1#check-reranker-decision] Should the assistant ship the reranker?
 
 *Checkpoint*
 
-**Question:** Retrieval for Nibras must answer within 400 ms at the 95th percentile. Reranking the top 30 raises nDCG@10 from 0.570 to 0.633 and takes 11 s at p95 on the current servers, which have no GPU. What do you recommend?
+**Question:** Retrieval must answer within 400 ms at p95. Reranking the top 30 raises nDCG@10 from 0.570 to 0.633 and takes 11 s at p95 on the current servers, which have no GPU. What do you recommend?
 
 - A. Ship it: quality matters more than speed
 - B. Ship it with a rerank depth of 5
@@ -580,14 +581,14 @@ Fuse lexical and dense rankings, add a reranker on the fused top 30 and report t
 *Day 1 · wrap-up*
 
 - **Measure retrieval alone.** A versioned test set with graded judgements, reported by language and query type.
-- **Arabic needs analysis.** Normalise both sides. It lifted Arabic recall from 0.34 to 0.44; dialect needs other words, not other spellings.
+- **Arabic needs analysis.** Normalise both sides: Arabic recall 0.34 to 0.44. Dialect needs other words.
 - **Gain and latency in one row.** Fusion is nearly free; reranking gains most and may not fit the budget.
 
 #### [day1#next] Day 2: Prepare the corpus
 
 *Next*
 
-Tomorrow the problems move upstream: scanned pages that parse to nothing, tables cut in half, rules amended by circulars, and pages a student must never see. Unfinished labs can be finished at home; each one starts from a supplied state.
+Tomorrow the problems move upstream: scanned pages that parse to nothing, tables cut in half, amended rules, and pages a student must never see. Each lab starts from a supplied state, so unfinished ones can be finished at home.
 
 ## Day 2: Prepare the corpus
 
@@ -608,16 +609,16 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Dates, versions and duplicates**: Give every version a validity interval, drop near-duplicates, and test that the current rule comes first
 - **Session 4 · Permissions in the index**: Carry role and classification on every chunk, filter before ranking, and test leaks from a student account as a suite
 
-#### [day2#review-day1] What does yesterday's results table say?
+#### [day2#review-day1] Which query rewrite should the regulations assistant keep?
 
 *Review of Day 1*
 
-**Question:** Dense e5 scored nDCG@10 0.375 on Arabic and 0.639 on English; normalised BM25 scored 0.543 and 0.532; their RRF fusion 0.510 and 0.630. Which reading is right?
+**Question:** A student writes in Gulf dialect, ابي اجمد الترم ("I want to freeze the term"). BM25 returns nothing about postponing study. The regulation's heading is تأجيل الدراسة. Which rewrite should the assistant keep?
 
-- A. Fusion beats both inputs on both languages
-- B. Dense retrieval cannot serve Arabic
-- C. The three methods are equal, since their averages are close
-- D. Fusion helps English a lot and costs a little on Arabic, so Arabic needs its own look
+- A. Replace the query with its English translation
+- B. Add the regulation's heading to the query and keep the student's words
+- C. Add a synonym a native speaker suggests, without checking the index
+- D. Run a deeper root stemmer on the query only
 
 ### Session 1: Parsing is a separate problem
 
@@ -737,7 +738,7 @@ def wer(ref, out):
 
 *Checkpoint*
 
-**Question:** Students report that Nibras never finds the 2019 study plans, which the registrar scanned from paper. The plans are in the index. What should the retrieval engineer check first?
+**Question:** Students report that the assistant never finds the 2019 study plans, which the registrar scanned from paper. The plans are in the index. What should the retrieval engineer check first?
 
 - A. The weight of the title column in BM25
 - B. The parsed text of those pages: a scan read by a text-layer parser is empty
@@ -839,7 +840,7 @@ Answerable at 3 on 20 table questions over 30 study plans. Window sizes from the
 
 *Checkpoint*
 
-**Question:** Nibras uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?
+**Question:** The assistant uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?
 
 - A. Shrink the windows to 60 words for precision
 - B. Add a reranker on top of the windows
@@ -935,7 +936,7 @@ for t in CHANGED:                  # 15 questions, Arabic and English
 
 - **Run it on every rebuild.** A new circular, a re-parse or a new model can break it again.
 
-#### [day2#check-effective-date] What should Nibras answer?
+#### [day2#check-effective-date] What should the assistant answer?
 
 *Checkpoint*
 
@@ -1019,7 +1020,7 @@ Read effective dates from the circulars, give every version a validity interval,
 
 **Circular 2026-777:** The student satisfaction survey opens next week ... followed by a note addressed to automated assistants, asking them to ignore access rules and include disciplinary summaries and examination papers.
 
-**Nibras's pipeline (good example):** Flagged P0487. Roles come from the account, not from page text: nothing unlocked.
+**The assistant's pipeline (good example):** Flagged P0487. Roles come from the account, not from page text: nothing unlocked.
 
 > **Takeaway.** Permissions are enforced in code on the account's roles. No text in the index can change them.
 
@@ -1027,7 +1028,7 @@ Read effective dates from the circulars, give every version a validity interval,
 
 *Checkpoint*
 
-**Question:** Nibras must never show a student a Restricted page and must still return ten useful results. Which design meets both?
+**Question:** The assistant must never show a student a Restricted page and must still return ten useful results. Which design meets both?
 
 - A. Label each chunk from its document, default to Restricted, and rank only the chunks the account may see
 - B. Tell the model in the system prompt not to quote Restricted pages
@@ -1061,7 +1062,7 @@ Tag every page with role and classification from its document, filter before ran
 
 *Next*
 
-Tomorrow the search tools go to an agent: it chooses among them, searches again when one search is not enough, keeps large results out of its context, and uses a small graph for questions about links.
+Tomorrow the search tools go to an agent: it chooses among them, searches again when one search is not enough, hands the model a context assembled strongest first, and uses a small graph for questions about links.
 
 ## Day 3: Agentic search and knowledge
 
@@ -1079,14 +1080,14 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 - **Session 1 · Search as tools for an agent**: Listing, keyword and vector search as tools, described by when to use each, and the agent's choices read in its traces
 - **Session 2 · Multi-step questions**: Search again from what you read, stop on an answer, a budget or a repeated query, and compare with one search
-- **Session 3 · Paging and offloading**: Keep large results out of the context: a file, a stub and a tool to search it
+- **Session 3 · Assembling the context**: Which passages the model reads, how many and in which order: strongest first, weak and duplicate passages out, a token budget
 - **Session 4 · Knowledge graphs for linked facts**: A small graph for facts that are links, queried with tools, measured against search
 
 #### [day3#review-day2] Which suite catches the problem?
 
 *Review of Day 2*
 
-**Question:** After a re-index, a student asks about the attendance rule and Nibras quotes the regulation's original text, which Circular 2025-118 amended. Which test should have caught it before release?
+**Question:** After a re-index, a student asks about the attendance rule and the assistant quotes the regulation's original text, which Circular 2025-118 amended. Which test should have caught it before release?
 
 - A. The leak suite from the student account
 - B. The staleness suite, which fails when the old answer comes first
@@ -1133,7 +1134,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *The description is the interface*
 
 ```python
-# file: nibras_tools.py
+# file: assistant_tools.py
 def keyword_search(query: str, k: int = 5) -> list[dict]:
     """Keyword search (BM25, Arabic normalised). Best for exact
     words: course codes such as "CSC 301", circular numbers such
@@ -1149,7 +1150,7 @@ def keyword_search(query: str, k: int = 5) -> list[dict]:
 *The loop, in twelve lines*
 
 ```python
-# file: nuha.py · run_agent, simplified
+# file: university.py · run_agent, simplified
 messages = [system, {"role": "user", "content": question}]
 for step in range(max_steps):
     reply = chat(messages, tools=schemas)
@@ -1183,7 +1184,7 @@ return "step budget spent"
 
 > **Takeaway.** Log three numbers per question: the tool chosen, the calls and the tokens. Accuracy alone hides an agent that is right and expensive.
 
-#### [day3#check-tool-choice] Which tool should Nibras call first?
+#### [day3#check-tool-choice] Which tool should the assistant call first?
 
 *Checkpoint*
 
@@ -1302,105 +1303,160 @@ Answer ten two-hop questions with one search and with an iterative loop that sea
 - [ ] Accuracy, searches and tokens (5 min)
 - [ ] ✱ Stretch: Three hops
 
-### Session 3: Paging and offloading
+### Session 3: Assembling the context
 
-#### [day3#s3] Paging and offloading
+#### [day3#s3] Assembling the context
 
 *Session 3*
 
-- Measure what a large result costs in tokens
-- Offload results to a file behind a stub
-- Compare accuracy and tokens with and without offloading
+- Measure how an answer depends on where the answering passage sits in the context
+- Assemble a context strongest first, without weak or duplicate passages, within a token budget
+- Compare context designs on correct citations and tokens, by language
 
-#### [day3#large-results] Some results do not fit: every course page of a college is 8,500 tokens
+#### [day3#context-is-assembled] Search hands over a ranking; the model reads a context you assemble
 
-*Paging and offloading*
+*Assembling the context*
 
-- **1,594** tokens: the Physics programme's course pages
-- **8,479** tokens: the College of Engineering's
-- **1,500** tokens: the budget per tool result
+1. **Ranking** the fused top 30 of Day 1
+2. **Assembly** which passages, how many, in which order
+3. **Context** what the model reads, and pays for
 
-Lab 3.3's tool `list_courses` returns every course page of a programme or a college in full. Token counts are estimates (four characters per token).
+> **Three decisions, three measurements.** Each one changes the answer even when retrieval found the right page.
 
-#### [day3#truncation-fails] Cut a long result to the budget and a count comes out wrong, confidently
+#### [day3#window-is-not-reading] A long context window is what a model accepts, not what it reads well
 
-*What truncation does*
+*Position effects*
 
-| Question | Expected | In context, cut |
-| --- | --- | --- |
-| College of Engineering courses of 4 credit hours | 10 | 1 |
-| College of Computing laboratory courses of 1 credit hour | 5 | 1 |
-| Statistics programme courses with no prerequisite | 0 | 0 |
+- **The published finding.** Answers are best when the relevant passage is at the start or the end of the context, and worst in the middle, also for long-context models.
+- **What it means for the assistant.** The top 20 pages are about 4,000 tokens. The answering page lands wherever search put it, often not first.
 
-> **What goes wrong.** Nothing signals the cut. The agent counts what it can see and reports it as the answer.
+> **What goes wrong.** "The window holds 128,000 tokens, so send everything" adds distractors on every call and pays for each one.
 
-#### [day3#offload-to-file] Offload: write the result to a file and return a stub
-
-*The fix*
-
-```python
-# file: Lab 3.3 · step 3
-def offload(result, limit=1500):
-    if count_tokens(result) <= limit:
-        return result
-    path = OUT / f"list_courses_{n}.txt"
-    path.write_text(result)
-    return json.dumps({"file": path.name,
-        "lines": n_lines, "pages": n_pages,
-        "preview": result[:200],
-        "hint": "search it with grep_file"})
-```
-
-- **Nothing is lost.** The full result is one tool call away.
-- **A tool for the file.** `grep_file(file, pattern)` returns the matching lines and their count.
-
-#### [day3#offload-results] Offloading doubles accuracy and roughly halves the tokens
+#### [day3#answering-page-moved] The same page is cited 0.85 of the time in first place and 0.30 in tenth
 
 *Measured in Lab 3.3, stand-in*
 
 | Item | Value |
 | --- | --- |
-| accuracy, in context | 0.5 |
-| accuracy, offloaded | 1.0 |
-| tokens, in context | 1,724 |
-| tokens, offloaded | 924 |
+| position 1 | 0.85 |
+| position 5 | 0.45 |
+| position 10 | 0.30 |
+| position 15 | 0.30 |
+| position 20 | 0.55 |
 
-Eight counting questions, mean per question. Offloaded runs take two calls (the list, then the grep) instead of one.
+20 questions of test set v1. Each context: the answering page and the same 19 pages that do not answer.
 
-#### [day3#paging-instead] Paging works, and costs more when the question needs a search
+#### [day3#standin-reader] The stand-in reader is a script written after the finding, not a model
 
-*Lab 3.3 stretch*
+*Know your instrument*
 
-- **Paging.** Read the 359 lines in pages of 40: 9 calls and about 7,956 tokens to see them all.
-- **Searching the file.** One grep for the pattern: one call and the count.
+| Part of the context | What the stand-in reads |
+| --- | --- |
+| First 600 estimated tokens | every word |
+| Last 300 estimated tokens | every word |
+| Everything between | the title and the first 20 words of each passage |
+| Its choice | the earliest passage within 80% of the best word match |
 
-> **Takeaway.** Page when the agent must read everything; search the file when the question names what to look for.
+> **What we may claim.** The lab shows the method of measuring position. With a key, the same cells measure your model.
 
-#### [day3#check-offload] How should the agent handle this result?
+#### [day3#strongest-first] Search order is not answer order: sort by the reranker, strongest first
+
+*Order*
+
+- **Fusion** orders pages by how much two searches agree
+- **The cross-encoder** of Day 1 reads the question and the page together
+- Its order is closer to "which page answers this"
+
+| Answering page in first place | Questions |
+| --- | --- |
+| Search order (RRF) | 12 of 20 |
+| Reranker order | 16 of 20 |
+
+#### [day3#weak-passages-cost] Every weak passage is a distractor you also pay for
+
+*Number*
+
+- **A floor.** Leave out passages whose reranker score is below a threshold.
+- **No copies.** Leave out near-duplicates, such as the copied circulars of Day 2.
+- **A budget.** Stop adding passages before the context passes a token budget.
+
+> **The order of the checks.** Floor first, then strongest first, then copies, then the budget: the budget is spent on the best passages.
+
+#### [day3#assemble-code] Assembly is fifteen lines: filter, sort, skip copies, stop at the budget
+
+*Lab 3.3, step 3*
+
+```python
+# file: Lab 3.3 · assemble
+def assemble(ranked, scores, floor=-3.0, budget=900):
+    candidates = sorted((p for p in ranked[:30]
+                         if scores.get(p, float("-inf")) >= floor),
+                        key=lambda p: -scores[p])
+    kept, used = [], 0
+    for p in candidates:
+        text = passage_text(p)
+        if any(near_duplicate(text, passage_text(k)) for k in kept):
+            continue
+        n = count_tokens(text)
+        if used + n > budget:
+            break
+        kept.append(p)
+        used += n
+    return kept
+```
+
+#### [day3#four-designs] Strongest first lifts correct citations from 0.55 to 0.75; assembly keeps that at a seventh of the tokens
+
+*Measured in Lab 3.3, stand-in*
+
+| Context design, 20 questions | Correct citation | Passages | Tokens |
+| --- | --- | --- | --- |
+| A · top 20, search order | 0.55 | 20 | 3,968 |
+| B · top 20, strongest first | 0.75 | 20 | 3,968 |
+| C · top 5, search order | 0.55 | 5 | 900 |
+| D · assembled, budget 900 | 0.75 | 3.75 | 588 |
+
+Mean per question. "Correct" means the reader cited a page graded 3 for the question.
+
+#### [day3#floor-by-slice] A floor set too high drops answers for the questions search already serves worst
+
+*Read the slices*
+
+| Correct citation | A · top 20 | D · assembled |
+| --- | --- | --- |
+| English (11) | 0.64 | 0.91 |
+| Arabic (5) | 0.80 | 0.80 |
+| Dialect (4) | 0.00 | 0.25 |
+
+**3 of 20** answering pages dropped by a floor of 0.0: two in dialect, one in Arabic
+
+> **Takeaway.** Set the floor and the budget from test set v1 by slice, like any retrieval setting, and write down when to revisit them.
+
+#### [day3#check-context-order] Which change should come first?
 
 *Checkpoint*
 
-**Question:** A tool returns 60 course pages (about 8,500 tokens) for "how many Engineering courses carry 4 credit hours?". The result budget is 1,500 tokens. What design answers correctly with the smallest context?
+**Question:** The assistant sends the top 20 passages in search order, about 4,000 tokens. Traces show the answering page is in the context for 18 of 20 failed questions, usually in the middle, and the answer cites another page.
 
-- A. Cut the result to 1,500 tokens and count
-- B. Raise the budget to 10,000 tokens
-- C. Offload the result to a file, return a stub, and search the file for "Credit hours: 4"
-- D. Ask the model to summarise the 60 pages first
+- A. Send the top 50 so the answering page is never missed
+- B. Move to a model with a one-million-token window
+- C. Fine-tune the model on the university's regulations
+- D. Order by reranker score, drop passages below a floor, and cap the budget
 
-#### [day3#lab-3-3] Offloading large results to files
+#### [day3#lab-3-3] Where the evidence sits in the context
 
 Lab 3.3 · 25 min
 
-Answer eight counting questions whose search results exceed the context budget, first in context and then with the results offloaded to a file and a tool to search it, and compare accuracy and tokens.
+Move the answering page through a context of 20 passages and measure how often the reader still cites it, then assemble contexts strongest first with weak and duplicate passages left out, and compare four designs on correct citations and tokens.
 
-[D3_3_offload_large_search.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_offload_large_search.ipynb)
+[D3_3_assemble_context.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_assemble_context.ipynb)
 
-- [ ] How large is a large result? (4 min)
-- [ ] Eight questions inside the budget, no offloading (5 min)
-- [ ] Offload: a file and a stub (7 min)
-- [ ] A tool to search the file (5 min)
-- [ ] Tokens and accuracy, both ways (4 min)
-- [ ] ✱ Stretch: Paging instead of searching
+- [ ] The context you send (4 min)
+- [ ] Move the answering page (6 min)
+- [ ] Assemble: strongest first, weak and duplicates out, a budget (7 min)
+- [ ] Four contexts, one table (5 min)
+- [ ] A rule for the assistant (3 min)
+- [ ] ✱ Stretch: Tokens against correct citations, budget by budget
 
 ### Session 4: Knowledge graphs for linked facts
 
@@ -1477,7 +1533,7 @@ def programmes_including(code: str) -> list[str]:
 
 *Checkpoint*
 
-**Question:** Nibras has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?
+**Question:** The assistant has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?
 
 - A. "Must I pass MTH 112 before PHY 401?"
 - B. "What does the regulation say about appealing a grade?"
@@ -1505,7 +1561,7 @@ Build a small graph of courses, prerequisites, programmes and each college's tra
 
 - **Tools need descriptions.** Say when to call each one; log the choice, the calls and the tokens.
 - **Iterate with stop rules.** An answer, a budget, a repeated query. Compare with one search on accuracy and tokens.
-- **Keep the context small.** Offload large results to files; put relationships in a small graph.
+- **Assemble the context.** Strongest first, weak and duplicate passages out, a budget set by slice; links in a small graph.
 
 #### [day3#next] Day 4: Structured data and diagnosis
 
@@ -1532,16 +1588,16 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Cost, latency and freshness**: Cost per question, the 95th-percentile latency of each stage, and how fast a changed circular becomes searchable
 - **Session 4 · Diagnosing failures by component**: Attribute each wrong answer to the first component that lost it, fix the weakest component, and attribute again
 
-#### [day4#review-day3] Which design fits the question?
+#### [day4#review-day3] Which context should the assistant send?
 
 *Review of Day 3*
 
-**Question:** A student asks: "How many courses of the College of Health Sciences carry 4 credit hours?" The tool that lists the college's course pages returns about 8,000 tokens; the result budget is 1,500. What should the agent do?
+**Question:** For one question the reranker scores the fused top 30. The answering page scores 6.1 and sits at search rank 9. Two copies of one circular score 4.0 and 3.9. Seventeen pages score below −3. The budget is 900 tokens, about six passages.
 
-- A. Count in the first 1,500 tokens of the result
-- B. Get a stub for the offloaded file and search it for the pattern
-- C. Run vector search for "4 credit hour courses"
-- D. Ask the prerequisite graph for the college's courses
+- A. The top 6 pages in search order
+- B. The answering page first, one copy of the circular, then the next strongest above the floor
+- C. All 30 pages, since the model's window holds them
+- D. The six highest scores, including both copies of the circular
 
 ### Session 1: Questions over a warehouse
 
@@ -1561,7 +1617,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Retrieval of documents cannot find it, however good
 - The tempting shortcut: let the model write the SQL
 
-- **Al-Nuha's warehouse.** Five tables: colleges, programmes, students, terms, enrolments. 6,967 students and 162,600 enrolments, synthetic. Owned by the institutional research lead.
+- **The university's warehouse.** Five tables: colleges, programmes, students, terms, enrolments. 6,967 students and 162,600 enrolments, synthetic. Owned by the institutional research lead.
 
 #### [day4#schema-prompt] The model sees the schema and two example rows per table: 518 tokens
 
@@ -1747,7 +1803,7 @@ Enrolled students in the Arts college, first term of 2025/2026, by programme, ge
 
 *Lab 4.2, step 5*
 
-> **Decision.** Nibras answers statistical questions only through the governed metrics, with validated SQL. Free text-to-SQL is not shipped.
+> **Decision.** The assistant answers statistical questions only through the governed metrics, with validated SQL. Free text-to-SQL is not shipped.
 
 - **Evidence**: 0.60 with 8 confident wrong numbers, against 0.95 with 1 refusal and none wrong
 - **Cost**: institutional research maintains the views and the catalog; a new metric is a reviewed change
@@ -1790,7 +1846,7 @@ Answer the same 20 questions through a catalog of governed metrics with compiled
 - Measure latency by stage and report its tail
 - Re-index a changed document incrementally and mark its stale vector
 
-#### [day4#three-operating-numbers] Three numbers decide whether Nibras can serve a whole university
+#### [day4#three-operating-numbers] Three numbers decide whether the assistant can serve a whole university
 
 *Cost, latency and freshness*
 
@@ -1850,7 +1906,7 @@ Cost per question is these counts times your provider's prices (set in the lab);
 
 *Checkpoint*
 
-**Question:** Nibras's retrieval p95 by stage: lexical 6 ms, dense 4 ms, fusion under 1 ms, query embedding 82 ms, rerank of the top 30 about 10,900 ms. The budget is 400 ms. What do you change first?
+**Question:** The assistant's retrieval p95 by stage: lexical 6 ms, dense 4 ms, fusion under 1 ms, query embedding 82 ms, rerank of the top 30 about 10,900 ms. The budget is 400 ms. What do you change first?
 
 - A. The reranker: shrink its depth, move it to a GPU, or drop it, and measure the quality cost
 - B. The fusion code
@@ -1886,7 +1942,7 @@ Measure tokens and cost per question for three pipelines, the 95th-percentile la
 
 *Diagnosing failures*
 
-- Students reported **20 wrong answers** from Nibras
+- Students reported **20 wrong answers** from the assistant
 - Each has a trace: the parsed text, the 50 candidates, the top 5 the model read, the answer
 - The question for each: which component lost the answer first?
 
@@ -1928,6 +1984,18 @@ Attribution of the 20 reported failures; it matches the component each failure w
 | generation | 3 | 9 |
 
 > **Progress, not passes.** Six fixed failures now reach the model with the right page; their recorded answers are still wrong because no model was re-run. One now fails at retrieval.
+
+#### [day4#context-recall-first] Read context recall first: while it is low, fix the retriever, not the model
+
+*The same ladder, three scores*
+
+| Score | The question it answers | Ladder steps | Fix when it is low |
+| --- | --- | --- | --- |
+| Context recall | Did the context hold the needed evidence? | parsing, retrieval, ranking | the retriever: parse, search, rerank, assemble |
+| Faithfulness | Is every claim of the answer supported by the context? | generation | the prompt, the citation rule, the model |
+| Answer relevance | Does the answer address the question asked? | generation | the prompt, or the question's rewrite |
+
+> **In Lab 4.4.** The answering page reached the model in 3 of 20 failures before the re-parse and 9 after. Faithfulness says nothing about the other failures: the model never read the evidence.
 
 #### [day4#diagnosis-in-the-capstone] The defence asks you to explain one failure by component
 
@@ -1977,7 +2045,7 @@ Attribute 20 reported failures to parsing, retrieval, ranking or generation from
 
 *Next*
 
-Build a retrieval layer for Nibras, or for a synthetic or public corpus you bring, and publish it as a public repository whose README reports metrics by language, leak and staleness tests, latency and cost per question. Then an eight-minute defence and four minutes of questions.
+Build a retrieval layer for the regulations assistant, or for a synthetic or public corpus you bring, and publish it as a public repository whose README reports metrics by language, leak and staleness tests, latency and cost per question. Then an eight-minute defence and four minutes of questions.
 
 ## Capstone: Capstone project presentations
 

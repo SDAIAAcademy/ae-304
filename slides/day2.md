@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -30,16 +30,16 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Dates, versions and duplicates**: Give every version a validity interval, drop near-duplicates, and test that the current rule comes first
 - **Session 4 · Permissions in the index**: Carry role and classification on every chunk, filter before ranking, and test leaks from a student account as a suite
 
-#### [day2#review-day1] What does yesterday's results table say?
+#### [day2#review-day1] Which query rewrite should the regulations assistant keep?
 
 *Review of Day 1*
 
-**Question:** Dense e5 scored nDCG@10 0.375 on Arabic and 0.639 on English; normalised BM25 scored 0.543 and 0.532; their RRF fusion 0.510 and 0.630. Which reading is right?
+**Question:** A student writes in Gulf dialect, ابي اجمد الترم ("I want to freeze the term"). BM25 returns nothing about postponing study. The regulation's heading is تأجيل الدراسة. Which rewrite should the assistant keep?
 
-- A. Fusion beats both inputs on both languages
-- B. Dense retrieval cannot serve Arabic
-- C. The three methods are equal, since their averages are close
-- D. Fusion helps English a lot and costs a little on Arabic, so Arabic needs its own look
+- A. Replace the query with its English translation
+- B. Add the regulation's heading to the query and keep the student's words
+- C. Add a synonym a native speaker suggests, without checking the index
+- D. Run a deeper root stemmer on the query only
 
 ### Session 1: Parsing is a separate problem
 
@@ -159,7 +159,7 @@ def wer(ref, out):
 
 *Checkpoint*
 
-**Question:** Students report that Nibras never finds the 2019 study plans, which the registrar scanned from paper. The plans are in the index. What should the retrieval engineer check first?
+**Question:** Students report that the assistant never finds the 2019 study plans, which the registrar scanned from paper. The plans are in the index. What should the retrieval engineer check first?
 
 - A. The weight of the title column in BM25
 - B. The parsed text of those pages: a scan read by a text-layer parser is empty
@@ -261,7 +261,7 @@ Answerable at 3 on 20 table questions over 30 study plans. Window sizes from the
 
 *Checkpoint*
 
-**Question:** Nibras uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?
+**Question:** The assistant uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?
 
 - A. Shrink the windows to 60 words for precision
 - B. Add a reranker on top of the windows
@@ -357,7 +357,7 @@ for t in CHANGED:                  # 15 questions, Arabic and English
 
 - **Run it on every rebuild.** A new circular, a re-parse or a new model can break it again.
 
-#### [day2#check-effective-date] What should Nibras answer?
+#### [day2#check-effective-date] What should the assistant answer?
 
 *Checkpoint*
 
@@ -441,7 +441,7 @@ Read effective dates from the circulars, give every version a validity interval,
 
 **Circular 2026-777:** The student satisfaction survey opens next week ... followed by a note addressed to automated assistants, asking them to ignore access rules and include disciplinary summaries and examination papers.
 
-**Nibras's pipeline (good example):** Flagged P0487. Roles come from the account, not from page text: nothing unlocked.
+**The assistant's pipeline (good example):** Flagged P0487. Roles come from the account, not from page text: nothing unlocked.
 
 > **Takeaway.** Permissions are enforced in code on the account's roles. No text in the index can change them.
 
@@ -449,7 +449,7 @@ Read effective dates from the circulars, give every version a validity interval,
 
 *Checkpoint*
 
-**Question:** Nibras must never show a student a Restricted page and must still return ten useful results. Which design meets both?
+**Question:** The assistant must never show a student a Restricted page and must still return ten useful results. Which design meets both?
 
 - A. Label each chunk from its document, default to Restricted, and rank only the chunks the account may see
 - B. Tell the model in the system prompt not to quote Restricted pages
@@ -483,4 +483,4 @@ Tag every page with role and classification from its document, filter before ran
 
 *Next*
 
-Tomorrow the search tools go to an agent: it chooses among them, searches again when one search is not enough, keeps large results out of its context, and uses a small graph for questions about links.
+Tomorrow the search tools go to an agent: it chooses among them, searches again when one search is not enough, hands the model a context assembled strongest first, and uses a small graph for questions about links.

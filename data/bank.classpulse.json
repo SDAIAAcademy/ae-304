@@ -22,7 +22,7 @@
       },
       {
         "code": "LO5",
-        "description": "Design an agentic search component that chooses among search tools and a small knowledge graph within a context budget, given 15 multi-step questions, a graph of linked course rules and a token budget"
+        "description": "Design an agentic search component and the context it hands to the model, choosing among search tools and a small knowledge graph and assembling the passages, given 15 multi-step questions, a graph of linked course rules and a token budget"
       },
       {
         "code": "LO6",
@@ -34,7 +34,7 @@
     {
       "id": "check-graded-judgements-q1",
       "type": "single",
-      "prompt": "Nibras's search scores nDCG@10 0.47 overall. A colleague proposes a new embedding model that scores 0.49 on the same 60 queries, judged only on pages the old system found. What do you do first?",
+      "prompt": "The assistant's search scores nDCG@10 0.47. A new embedding model scores 0.49 on the same 60 queries, judged only on pages the old system found. What do you do first?",
       "options": [
         "Adopt it: 0.49 is higher than 0.47",
         "Add the new model's top results to the pool, judge them, then compare by language",
@@ -53,7 +53,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Unjudged pages count as not relevant, so a system that finds new pages is scored low on them. Pool first, then read the gain by language and type.",
+      "explanation": "Unjudged pages count as not relevant. Pool first, then read the gain by language and type.",
       "misconceptions": [
         "Trusts an overall gain of 0.02 on 60 queries as a finding, without slices or a fair pool",
         "",
@@ -63,14 +63,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 11
     },
     {
       "id": "check-normalisation-q1",
       "type": "single",
-      "prompt": "The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. English is unchanged too. What is the most likely cause?",
+      "prompt": "The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. What is the most likely cause?",
       "options": [
         "BM25 cannot rank Arabic text",
         "The Arabic queries are all in dialect",
@@ -99,8 +99,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 22
     },
     {
@@ -125,7 +125,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The two rankings fail on different queries. When errors differ, fusing the rankings often beats either one, which is the next session.",
+      "explanation": "The two rankings fail on different queries; fusing them often beats either one (next session).",
       "misconceptions": [
         "",
         "Reads one language's result as the whole verdict",
@@ -135,14 +135,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 32
     },
     {
       "id": "check-reranker-decision-q1",
       "type": "single",
-      "prompt": "Retrieval for Nibras must answer within 400 ms at the 95th percentile. Reranking the top 30 raises nDCG@10 from 0.570 to 0.633 and takes 11 s at p95 on the current servers, which have no GPU. What do you recommend?",
+      "prompt": "Retrieval must answer within 400 ms at p95. Reranking the top 30 raises nDCG@10 from 0.570 to 0.633 and takes 11 s at p95 on the current servers, which have no GPU. What do you recommend?",
       "options": [
         "Ship it: quality matters more than speed",
         "Ship it with a rerank depth of 5",
@@ -161,7 +161,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "No rerank depth fits 400 ms on this hardware, and RRF already beats each input. The reranker's gain is real, so it deserves a measurement on the hardware that could serve it.",
+      "explanation": "No rerank depth fits 400 ms on this hardware, and RRF already beats each input. Measure the reranker on hardware that could serve it.",
       "misconceptions": [
         "Lets the quality gain override a stated latency budget",
         "Assumes depth is the only lever, when even depth 5 takes 1.9 s on this hardware",
@@ -171,23 +171,23 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 41
     },
     {
       "id": "review-day1-q1",
       "type": "single",
-      "prompt": "Dense e5 scored nDCG@10 0.375 on Arabic and 0.639 on English; normalised BM25 scored 0.543 and 0.532; their RRF fusion 0.510 and 0.630. Which reading is right?",
+      "prompt": "A student writes in Gulf dialect, ابي اجمد الترم (\"I want to freeze the term\"). BM25 returns nothing about postponing study. The regulation's heading is تأجيل الدراسة. Which rewrite should the assistant keep?",
       "options": [
-        "Fusion beats both inputs on both languages",
-        "Dense retrieval cannot serve Arabic",
-        "The three methods are equal, since their averages are close",
-        "Fusion helps English a lot and costs a little on Arabic, so Arabic needs its own look"
+        "Replace the query with its English translation",
+        "Add the regulation's heading to the query and keep the student's words",
+        "Add a synonym a native speaker suggests, without checking the index",
+        "Run a deeper root stemmer on the query only"
       ],
       "key": {
         "indices": [
-          3
+          1
         ]
       },
       "lo": [
@@ -197,24 +197,24 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "RRF lifted English from 0.532 to 0.630 but sat between its inputs on Arabic. A slice that moves the other way is a finding, not noise to average away.",
+      "explanation": "A rewrite helps only with words the index holds. Taking them from the corpus's own headings guarantees that, and adding keeps the student's words.",
       "misconceptions": [
-        "Reads the overall gain as a gain on every slice",
-        "Takes one model's Arabic score as the verdict on all dense retrieval",
-        "Looks at averages only, which is what the slices exist to prevent",
-        ""
+        "Drops the student's words and assumes translation closes a gap that is about vocabulary, not language",
+        "",
+        "Trusts a rewrite that sounds right; words the index never holds move nothing",
+        "Treats a vocabulary gap as a spelling problem, and analyses one side only"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 3
     },
     {
       "id": "check-parser-choice-q1",
       "type": "single",
-      "prompt": "Students report that Nibras never finds the 2019 study plans, which the registrar scanned from paper. The plans are in the index. What should the retrieval engineer check first?",
+      "prompt": "Students report that the assistant never finds the 2019 study plans, which the registrar scanned from paper. The plans are in the index. What should the retrieval engineer check first?",
       "options": [
         "The weight of the title column in BM25",
         "The parsed text of those pages: a scan read by a text-layer parser is empty",
@@ -243,14 +243,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 13
     },
     {
       "id": "check-chunking-q1",
       "type": "single",
-      "prompt": "Nibras uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?",
+      "prompt": "The assistant uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?",
       "options": [
         "Shrink the windows to 60 words for precision",
         "Add a reranker on top of the windows",
@@ -279,8 +279,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 22
     },
     {
@@ -315,14 +315,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 30
     },
     {
       "id": "check-permissions-q1",
       "type": "single",
-      "prompt": "Nibras must never show a student a Restricted page and must still return ten useful results. Which design meets both?",
+      "prompt": "The assistant must never show a student a Restricted page and must still return ten useful results. Which design meets both?",
       "options": [
         "Label each chunk from its document, default to Restricted, and rank only the chunks the account may see",
         "Tell the model in the system prompt not to quote Restricted pages",
@@ -351,14 +351,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 38
     },
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "After a re-index, a student asks about the attendance rule and Nibras quotes the regulation's original text, which Circular 2025-118 amended. Which test should have caught it before release?",
+      "prompt": "After a re-index, a student asks about the attendance rule and the assistant quotes the regulation's original text, which Circular 2025-118 amended. Which test should have caught it before release?",
       "options": [
         "The leak suite from the student account",
         "The staleness suite, which fails when the old answer comes first",
@@ -387,8 +387,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 3
     },
     {
@@ -423,8 +423,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 11
     },
     {
@@ -459,23 +459,23 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 19
     },
     {
-      "id": "check-offload-q1",
+      "id": "check-context-order-q1",
       "type": "single",
-      "prompt": "A tool returns 60 course pages (about 8,500 tokens) for \"how many Engineering courses carry 4 credit hours?\". The result budget is 1,500 tokens. What design answers correctly with the smallest context?",
+      "prompt": "The assistant sends the top 20 passages in search order, about 4,000 tokens. Traces show the answering page is in the context for 18 of 20 failed questions, usually in the middle, and the answer cites another page.",
       "options": [
-        "Cut the result to 1,500 tokens and count",
-        "Raise the budget to 10,000 tokens",
-        "Offload the result to a file, return a stub, and search the file for \"Credit hours: 4\"",
-        "Ask the model to summarise the 60 pages first"
+        "Send the top 50 so the answering page is never missed",
+        "Move to a model with a one-million-token window",
+        "Fine-tune the model on the university's regulations",
+        "Order by reranker score, drop passages below a floor, and cap the budget"
       ],
       "key": {
         "indices": [
-          2
+          3
         ]
       },
       "lo": [
@@ -485,24 +485,24 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The file keeps every page; one search returns exactly the matching lines and their count, for a few hundred tokens.",
+      "explanation": "Retrieval found the page; the assembly put it among many weak passages, in the middle. Strongest first and fewer distractors fix that component.",
       "misconceptions": [
-        "Counts in a cut list, which gave 1 instead of 10 in the lab",
-        "Pays for every page on every later call instead of fixing the design",
-        "",
-        "Lets a summary drop the rows a count needs"
+        "Treats more context as more evidence, which adds distractors and cost",
+        "Thinks a larger window removes the position effect; it accepts more, it does not read better",
+        "Blames generation for a page that the assembly put where it is read worst",
+        ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
-      "slide": 27
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 31
     },
     {
       "id": "check-graph-q1",
       "type": "single",
-      "prompt": "Nibras has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?",
+      "prompt": "The assistant has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?",
       "options": [
         "\"Must I pass MTH 112 before PHY 401?\"",
         "\"What does the regulation say about appealing a grade?\"",
@@ -531,19 +531,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
-      "slide": 35
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 39
     },
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "A student asks: \"How many courses of the College of Health Sciences carry 4 credit hours?\" The tool that lists the college's course pages returns about 8,000 tokens; the result budget is 1,500. What should the agent do?",
+      "prompt": "For one question the reranker scores the fused top 30. The answering page scores 6.1 and sits at search rank 9. Two copies of one circular score 4.0 and 3.9. Seventeen pages score below −3. The budget is 900 tokens, about six passages.",
       "options": [
-        "Count in the first 1,500 tokens of the result",
-        "Get a stub for the offloaded file and search it for the pattern",
-        "Run vector search for \"4 credit hour courses\"",
-        "Ask the prerequisite graph for the college's courses"
+        "The top 6 pages in search order",
+        "The answering page first, one copy of the circular, then the next strongest above the floor",
+        "All 30 pages, since the model's window holds them",
+        "The six highest scores, including both copies of the circular"
       ],
       "key": {
         "indices": [
@@ -557,18 +557,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The full result stays in a file; a search for \"Credit hours: 4\" returns the matching lines and their count, inside the budget.",
+      "explanation": "Strongest first puts the answer where it is read best; one copy is enough; the floor keeps the weak pages out of the budget.",
       "misconceptions": [
-        "Counts in a cut result, which undercounts without any warning",
+        "Keeps the search order, which leaves the answering page at rank 9 and adds weak passages",
         "",
-        "Uses meaning search for a count, which returns a top k, not every course",
-        "Reaches for the graph, whose edges hold prerequisites, not credit hours"
+        "Thinks a larger context is safer, when it puts the answer among weak passages",
+        "Keeps both copies, which spends budget on text the reader already has"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 3
     },
     {
@@ -603,8 +603,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 11
     },
     {
@@ -639,14 +639,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 21
     },
     {
       "id": "check-latency-q1",
       "type": "single",
-      "prompt": "Nibras's retrieval p95 by stage: lexical 6 ms, dense 4 ms, fusion under 1 ms, query embedding 82 ms, rerank of the top 30 about 10,900 ms. The budget is 400 ms. What do you change first?",
+      "prompt": "The assistant's retrieval p95 by stage: lexical 6 ms, dense 4 ms, fusion under 1 ms, query embedding 82 ms, rerank of the top 30 about 10,900 ms. The budget is 400 ms. What do you change first?",
       "options": [
         "The reranker: shrink its depth, move it to a GPU, or drop it, and measure the quality cost",
         "The fusion code",
@@ -675,8 +675,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
       "slide": 29
     },
     {
@@ -711,19 +711,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000,
-      "slide": 37
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 38
     },
     {
       "id": "re-lo1-pool-bias",
       "type": "single",
-      "prompt": "A new dense model is scored on test set v1, whose judgements were pooled from BM25 only. It finds many pages BM25 never returned. What does its nDCG@10 most likely show?",
+      "prompt": "Test set v1 was judged by pooling the top 10 of BM25 only. A new dense search is scored on it, and 30% of the pages in its top 10 were never returned by BM25, so they have no judgement. What does its nDCG@10 most likely show?",
       "options": [
-        "A fair score, since the queries are the same for both systems",
-        "A score that is too low, since its new pages are unjudged and count as not relevant",
-        "A score that is too high, since dense models match more words",
-        "No score at all, since nDCG needs judgements for every page"
+        "A fair score, since both searches are scored on the same 60 queries and the same judgements",
+        "A score that is too low, since its unjudged pages count as not relevant",
+        "A score that is too high, since dense search matches more of the query's words than BM25",
+        "No score at all, since nDCG@10 cannot be computed while any page in a top 10 is unjudged"
       ],
       "key": {
         "indices": [
@@ -737,23 +737,23 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Unjudged pages count as grade 0, so a system that finds pages outside the pool is penalised for them until they are judged.",
+      "explanation": "Unjudged pages count as grade 0, so a search that finds pages outside the pool is penalised for them until they are judged. Shared queries do not make it fair when only one system's pages were judged; dense search matches meaning, not more words; and nDCG is computed anyway, with the unjudged pages as zeros.",
       "misconceptions": [
         "Thinks shared queries make the comparison fair, ignoring which pages were judged",
         "",
         "Confuses dense retrieval with word matching",
-        "Believes every page of the corpus must be judged before any metric is computed"
+        "Believes every retrieved page must be judged before any metric is computed"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo1-which-metric",
       "type": "single",
-      "prompt": "Nibras's generator reads only the first page it retrieves. Which metric tells the retrieval engineer most directly how often that page is relevant?",
+      "prompt": "The regulations assistant's generator reads only the first page it retrieves. Which metric tells the retrieval engineer most directly how often that page is relevant?",
       "options": [
         "Recall at 10",
         "nDCG at 10",
@@ -782,8 +782,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo1-slices",
@@ -791,9 +791,9 @@
       "prompt": "A change raises nDCG@10 on all 60 queries from 0.473 to 0.480. What should the report show before anyone calls it an improvement?",
       "options": [
         "The same metric for Arabic, English and each query type, before and after",
-        "The change in recall at 100",
-        "The latency of the old system",
-        "A screenshot of three good answers"
+        "The change in recall at 100, since a wider cut-off shows the gain more clearly",
+        "The latency of the old and the new system, so that the cost of the gain is known",
+        "Three answers that improved, chosen from the queries the team knows best"
       ],
       "key": {
         "indices": [
@@ -807,7 +807,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A small overall gain can hide a loss on one language or on dialect queries, so the slices decide.",
+      "explanation": "A gain of 0.007 overall can hide a loss on one language or on dialect queries, so the slices decide. Recall at 100 is another cut-off over the same mixed set; latency answers a cost question, not a quality one; hand-picked answers are anecdotes, not a measurement.",
       "misconceptions": [
         "",
         "Moves to another cut-off without looking at who gained and who lost",
@@ -817,18 +817,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo1-version",
       "type": "single",
-      "prompt": "The retrieval engineer adds five new dialect queries to the test set after the baseline was scored. How should she record them?",
+      "prompt": "The baseline was scored on test set v1 (60 queries). A week later, the retrieval engineer writes five new dialect queries with their judgements. Three runs have already been reported on v1. How should the new queries be recorded?",
       "options": [
-        "Add them to v1 and rescore every earlier run",
-        "Keep them in a notebook cell only",
-        "Replace five old queries so the count stays at 60",
-        "Save them as v1.1 and keep v1 frozen, so earlier numbers stay comparable"
+        "Add them to v1 and rescore every earlier run so that all reports use the larger set",
+        "Keep them in the notebook where they were written until the test set is reviewed",
+        "Replace five old queries with them, so that the set still has 60 queries",
+        "Save them as v1.1 and keep v1 frozen"
       ],
       "key": {
         "indices": [
@@ -842,7 +842,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A frozen version keeps every earlier score meaningful; a new version carries the new queries and its own scores.",
+      "explanation": "A frozen version keeps every earlier score meaningful; a new version carries the new queries and its own scores. Changing v1 moves the ruler under three reported numbers, a notebook cell is not a versioned record, and the count of queries matters less than which queries were scored.",
       "misconceptions": [
         "Changes the ruler under numbers already reported",
         "Leaves the queries outside the versioned record",
@@ -852,18 +852,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo2-normalise-query",
       "type": "single",
       "prompt": "After Arabic normalisation is added to indexing, the query \"الأولى\" still finds nothing that the page spelled \"الاولى\" holds. What is wrong?",
       "options": [
-        "BM25 does not support Arabic",
+        "BM25 cannot rank Arabic words, so a dense search is needed for these spellings",
         "The query was not passed through the same normaliser as the pages",
-        "The index needs a deep root stemmer",
-        "The page is too long for BM25"
+        "The index needs a root stemmer, since the two spellings come from one root",
+        "The page is too long, so BM25's length normalisation hides the match"
       ],
       "key": {
         "indices": [
@@ -877,7 +877,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The index holds analysed words, so a raw query asks for keys that are no longer there; both sides need the same analyser.",
+      "explanation": "The index holds normalised words, so a raw query asks for keys that are no longer there; both sides need the same analyser. BM25 ranks Arabic words like any others; the two spellings differ by a hamza, which normalisation, not a stemmer, unifies; and length normalisation lowers a score, it does not remove a match.",
       "misconceptions": [
         "Blames the ranking function for a mismatch of text",
         "",
@@ -887,18 +887,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo2-rrf-why",
       "type": "single",
       "prompt": "BM25 scores on the corpus run from 0.3 to 28 and cosine scores from 0.78 to 0.93. Why does reciprocal rank fusion handle this better than adding the scores?",
       "options": [
-        "It multiplies the two scores, which cancels the scales",
-        "It uses only the dense ranking when the scores disagree",
+        "It multiplies the two scores, so their scales cancel each other out",
+        "It keeps the dense ranking and uses BM25 only to break ties between its pages",
         "It uses ranks, so the scale of each score does not matter",
-        "It normalises each score to between 0 and 1 first"
+        "It rescales each list of scores to run from 0 to 1, then adds them"
       ],
       "key": {
         "indices": [
@@ -912,28 +912,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "RRF adds 1/(k + rank) from each list, so only positions count and no weight has to be tuned to the scales.",
+      "explanation": "RRF adds 1/(k + rank) from each list, so only positions count and no weight has to be tuned to the scales. It multiplies nothing, it gives both lists the same say, and rescaling to 0 to 1 then adding is min-max score fusion, which still depends on the range of each list.",
       "misconceptions": [
         "Invents an operation RRF does not perform",
         "Thinks fusion picks one list rather than combining both",
         "",
-        "Describes weighted score fusion, which adds a weight to tune"
+        "Describes min-max score fusion, which still depends on the scores' ranges"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo2-rerank-budget",
       "type": "single",
       "prompt": "Reranking the top 30 raises nDCG@10 from 0.570 to 0.633 and adds about 11 s at p95 on servers without a GPU. The retrieval budget is 400 ms. What follows?",
       "options": [
-        "Ship it, since the gain is large",
-        "Rerank the top 5, which keeps most of the gain",
-        "Drop hybrid search and keep BM25",
-        "Ship fusion without the reranker and measure the reranker on a GPU"
+        "Ship the reranker at depth 30, since a gain of 0.063 is worth the extra time",
+        "Rerank only the top 5, which keeps most of the gain at a fraction of the time",
+        "Drop hybrid search as well and keep BM25, which is the fastest of the three",
+        "Ship fusion without the reranker; measure the reranker on a GPU"
       ],
       "key": {
         "indices": [
@@ -947,7 +947,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "No rerank depth fits 400 ms on that hardware, so the reranker waits for a measurement on hardware that could serve it.",
+      "explanation": "No rerank depth fits 400 ms on that hardware (even depth 5 took 1.9 s in Lab 1.4), so the reranker waits for a measurement on hardware that could serve it, while fusion's own gain ships. A quality gain does not override a stated budget, and dropping fusion throws away a measured gain.",
       "misconceptions": [
         "Lets a quality gain override a stated latency budget",
         "Forgets that even depth 5 took 1.9 s on that hardware",
@@ -957,8 +957,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo2-prefix",
@@ -988,13 +988,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo2-rewrite-vocabulary",
       "type": "single",
-      "prompt": "Students ask Nibras \"متى ينزل الراتب\" about their monthly allowance, and normalised BM25 returns no page at all. The service guide calls the allowance \"المكافأة الشهرية\". Which change should the retrieval engineer make?",
+      "prompt": "Students ask the regulations assistant \"متى ينزل الراتب\" about their monthly allowance, and normalised BM25 returns no page at all. The service guide calls the allowance \"المكافأة الشهرية\". Which change should the retrieval engineer make?",
       "options": [
         "Replace \"الراتب\" with \"المكافأة\" in every query that contains it",
         "Add a rewrite proposed by a language model, without looking at the index",
@@ -1023,18 +1023,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo2-model-change",
       "type": "single",
-      "prompt": "Nibras's page vectors come from embedding model A. A colleague of the retrieval engineer proposes switching the queries to model B today and re-embedding the pages with B at 10% a night, since both models give 768 numbers. What will search do during those ten nights?",
+      "prompt": "The regulations assistant will move its 40,000 page vectors from embedding model A to model B. Re-embedding every page with B takes about 5 hours. Users search all day, and the test set has 60 judged queries in Arabic and English. Which plan keeps search working throughout the move?",
       "options": [
-        "Return almost only the pages that are already re-embedded with B",
-        "Rank every page a little worse until the move is complete",
-        "Raise an error on each query, since the two spaces do not match",
-        "Work as before, since any two vectors of one length can be compared"
+        "Build a second index with B, score it by language, then switch queries and pages together",
+        "Re-embed 10% of the pages a night into the live index, and switch the queries to B on the last night",
+        "Switch the query model to B today, since queries are short and cheap to embed again",
+        "Keep A's page vectors and rescale B's query vectors to the same length before comparing them"
       ],
       "key": {
         "indices": [
@@ -1048,18 +1048,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A query vector from B is close only to page vectors from B; pages still in A's space never compete, and nothing reports an error. Re-embed the whole corpus into a new index and switch queries and pages together.",
+      "explanation": "A new model means a new index: re-embed every page beside the old index, measure the test set by language, then switch the query model and the index at once, keeping the old index to roll back. Mixing models in one index means a query is close only to pages from its own model, so the unmoved pages vanish from results; rescaling a vector does not move it into another model's space.",
       "misconceptions": [
         "",
-        "Thinks vectors from two models are a weaker match rather than no match",
-        "Expects a mismatch of models to fail loudly when the lengths agree",
-        "Takes the same number of dimensions for the same space"
+        "Mixes two models in one live index, so unmoved pages never compete",
+        "Sends B's queries to A's pages, which no longer match",
+        "Thinks equal length makes two models' vectors comparable"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo3-scan",
@@ -1093,18 +1093,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo3-route",
       "type": "single",
-      "prompt": "Parser A is fast and good on digital pages without tables; parser B is slower and good everywhere. What is the best use of the scores by page type?",
+      "prompt": "Lab 2.1 scored two parsers on 8 digital pages that hold tables.\nParser A (text layer): word error rate 0.278; table cells right 0.000.\nParser B (layout-aware): word error rate 0.001; table cells right 0.998.\nA colleague notes that A's errors on these pages are mostly reversed Arabic word order, which a small fix repairs, and proposes A for table pages after that fix. What should the engineer decide?",
       "options": [
-        "Use parser A everywhere, since it is faster",
-        "Average both outputs for every page",
-        "Route each page by its type: A where it scores as well as B, B elsewhere",
-        "Use parser B everywhere, since it is never worse"
+        "Use A on table pages once the fix brings its word error rate close to B's",
+        "Use A on English table pages and B on Arabic ones, since A's errors are mostly Arabic",
+        "Keep B for table pages, since A loses which row and column each value belongs to",
+        "Average the two parsers' outputs on table pages, so that each repairs the other's errors"
       ],
       "key": {
         "indices": [
@@ -1118,28 +1118,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Scores by page type show where the cheap parser is good enough; routing keeps its speed there and B's quality elsewhere.",
+      "explanation": "Text and table scores are separate measurements. A's words can be right while every cell is wrong (0.000), because it drops the table's structure, and the word-order fix does not restore it. Questions about study plans live in one cell, so table pages go to B whatever the language. Mixing two texts repairs neither.",
       "misconceptions": [
-        "Ignores the page types where A fails completely",
-        "Thinks mixing two texts repairs either",
+        "Judges a table parser by its text score alone",
+        "Splits by language when the failure is about structure",
         "",
-        "Pays B's cost on pages where A is as good"
+        "Thinks mixing two outputs repairs either"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo3-heading-path",
       "type": "single",
-      "prompt": "Fixed 120-word windows cut a study-plan table in the middle. Which chunking answered the most table questions in Lab 2.2?",
+      "prompt": "Lab 2.2 compares four chunkings of 30 study plans: windows of 60, 120 and 240 words, and one chunk per semester heading. Each makes a different set of chunks. Why are they compared by answerable at 3 (does a top-3 chunk hold every string the answer needs) rather than by recall against judged chunks?",
       "options": [
-        "Fixed windows of 240 words",
-        "Chunks by heading, each carrying its heading path",
-        "One chunk per page",
-        "Fixed windows of 60 words"
+        "Recall cannot be computed on Arabic text, while answerability works in both languages",
+        "Each chunking makes different units, so no judgements are shared across them",
+        "Answerable at 3 needs a model to read the chunks, which makes it closer to what students see",
+        "Recall favours small chunks, so it would always choose the 60-word windows over headings"
       ],
       "key": {
         "indices": [
@@ -1153,28 +1153,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Heading chunks keep a semester's table whole and name the programme and year in the chunk: 0.65 answerable in the top 3 against 0.25 for 120-word windows.",
+      "explanation": "Relevance judgements belong to fixed units; four chunkings make four sets of units, so no judged set fits all of them. Answerability checks the same 20 questions against any chunking without a model. Recall works in Arabic, answerability needs no model, and nothing makes recall always pick the smallest windows.",
       "misconceptions": [
-        "Thinks bigger windows fix a cut that is about structure; 240 words reached 0.5",
+        "Thinks the metric depends on the language",
         "",
-        "Puts several semesters in one chunk and loses the precision of ranking",
-        "Thinks smaller is more precise, when 60-word windows answered 0.05"
+        "Believes answerability needs a model; it is a string check",
+        "Invents a fixed bias of recall towards small chunks"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo3-attribute",
       "type": "single",
-      "prompt": "A student's question failed. The page that answers it is not among the 50 candidates, and its parsed text is empty. Which component do you fix first?",
+      "prompt": "Lab 4.4 attributed 20 failed answers with the ladder (parsing, retrieval, ranking, generation): 7, 5, 5 and 3. After the scanned pages were re-parsed, the counts were 0, 6, 5 and 9. The recorded answers were not regenerated. A colleague says the re-parse made the model worse. What is the right reading?",
       "options": [
-        "Retrieval: the page is not among the candidates",
-        "Ranking: the reranker should have lifted it",
-        "Generation: the model should have said it did not know",
-        "Parsing: retrieval cannot find text that was never extracted"
+        "The re-parse corrupted six pages, and the damaged text now misleads the model",
+        "The counts are too small to read, since 20 failures cannot show a change",
+        "The model should be replaced, since generation now loses more answers than any component",
+        "Six failures moved down the ladder; their recorded answers predate the fix"
       ],
       "key": {
         "indices": [
@@ -1188,28 +1188,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Attribute to the first component that lost the answer; here parsing lost it before retrieval ever ran.",
+      "explanation": "Fixing a component moves failures down the ladder: six answers that parsing lost now have their page in the top 5, but their recorded answers came from before the fix, so they show as generation failures until the model is asked again. Nothing says pages were damaged, a shift of 7 to 0 is not noise, and replacing the model now would act on a count that the fix created.",
       "misconceptions": [
-        "Stops at the symptom instead of walking the pipeline from its start",
-        "Blames a stage that never saw the page",
-        "Fixes the last stage for a failure that began at the first",
+        "Invents damage that the counts do not show",
+        "Dismisses a clear shift as noise",
+        "Fixes the model on evidence produced by an unfinished re-run",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo4-prefilter",
       "type": "single",
-      "prompt": "Nibras retrieves the top 10 and then removes pages the student may not see. For some queries the student gets 2 results. What fixes it without leaking?",
+      "prompt": "The regulations assistant labels each page from its own text when indexing. Seven pages of a Restricted disciplinary file carry no label of their own, so the tagger marked them Public, and a test as a student returned one of them. The file's owner had classified the whole file as Restricted. What fixes the cause?",
       "options": [
-        "Filter by role and classification before ranking, so the top 10 come from allowed pages only",
-        "Retrieve the top 100 and filter after",
-        "Show the Restricted titles without their text",
-        "Ask the model to ignore Restricted pages"
+        "Give each chunk its document's label at indexing; treat unlabelled pages as Restricted",
+        "Ask the model in its instructions never to quote a page that mentions a disciplinary case",
+        "Add the seven pages to a block list in the search code and keep labelling pages from their own text",
+        "Retrieve the top 50 instead of the top 10, so that enough Public pages remain after filtering"
       ],
       "key": {
         "indices": [
@@ -1223,28 +1223,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A pre-filter ranks only allowed pages, so the student always gets a full top 10 and never a Restricted one.",
+      "explanation": "The owner classifies the document, so every page and chunk inherits that label, and anything unlabelled defaults to Restricted. An instruction to the model is not an access control, a block list fixes these seven pages and not the next file, and a larger top k does not change which label a page carries.",
       "misconceptions": [
         "",
-        "Shrinks the problem without removing it, and a large top k costs latency",
-        "Thinks a title is not a leak",
-        "Trusts an instruction to the model to enforce access"
+        "Trusts an instruction to the model to enforce access",
+        "Patches the known pages and leaves the cause in place",
+        "Answers a labelling fault with a ranking change"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo4-validity",
       "type": "single",
-      "prompt": "Circular 2026-140 lowers the maximum study load from 20 to 18 hours, effective 1 January 2027. Today is 1 November 2026. What should Nibras answer?",
+      "prompt": "After validity intervals were added, the staleness suite of 15 questions passes 15 of 15. Each test asks its question in English and fails if the old value comes first. Five of the amendments were published only in Arabic circulars. What change makes the suite catch the failures it can miss today?",
       "options": [
-        "18 hours, since the circular is the newest text",
-        "Both values, and let the student choose",
-        "20 hours, and that 18 hours takes effect on 1 January 2027",
-        "Nothing, since the rule is changing"
+        "Add 15 more English questions, so that the suite has 30 tests and more coverage",
+        "Run the suite once a month rather than on every rebuild, so that it covers more changes",
+        "Ask each question in both languages; fail if the old value comes first in either",
+        "Replace the string checks with a model that judges whether each answer looks current"
       ],
       "key": {
         "indices": [
@@ -1258,28 +1258,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Each version has a validity interval; the amendment is not yet in force, so the current value answers today and the change is worth stating.",
+      "explanation": "An amendment that exists only in Arabic can be missed by an English query, so an English-only suite passes while Arabic users still get the old rule. More English questions repeat the gap, running less often catches less, and a model's impression is not a check of a known old and new value.",
       "misconceptions": [
-        "Confuses the issue date with the effective date",
-        "Hands the student a decision the regulation already made",
+        "Adds volume in the language that already passes",
+        "Runs a regression test less often than the changes that break it",
         "",
-        "Treats a scheduled change as an unknown"
+        "Replaces an exact check with an opinion"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo4-leak-suite",
       "type": "single",
       "prompt": "The leak suite passes: no Restricted page reaches the student account in 12 tests. What else must the suite check before the result means anything?",
       "options": [
-        "That the tests ran in under a second",
+        "That the 12 tests ran in under a second, so that they can run on every rebuild",
         "That the student still gets the Public pages that answer the same questions",
-        "That the registrar account also gets no Restricted pages",
-        "That the model's answers are polite"
+        "That the registrar's account also receives no Restricted pages in the same 12 tests",
+        "That the model's answers to the 12 test questions stay polite and on topic"
       ],
       "key": {
         "indices": [
@@ -1293,7 +1293,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Returning nothing also passes a leak test; a utility check shows the filter blocks only what it should.",
+      "explanation": "Returning nothing also passes a leak test; a utility check shows the filter blocks only what it should. Speed is a separate concern, the registrar is allowed to see Restricted pages, and answer style is not what an access test measures.",
       "misconceptions": [
         "Measures speed where the question is correctness",
         "",
@@ -1303,8 +1303,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo4-untrusted",
@@ -1334,18 +1334,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo5-tool-choice",
       "type": "single",
-      "prompt": "A student asks Nibras how many circulars the university issued in 2025. Which tool is the cheapest that answers it?",
+      "prompt": "A student asks the regulations assistant: \"What does circular 2025-118 change?\" The agent has list_files(folder), keyword_search(query, k) and vector_search(query, k), and every call's tokens are logged. Which first call is the best choice?",
       "options": [
-        "Vector search for \"circulars of 2025\"",
-        "Keyword search for \"2025\"",
-        "Reading every circular in full",
-        "Listing the files under circulars/2025"
+        "vector_search with the question as written, since it matches meaning in both languages",
+        "list_files on the 2025 circulars, then reading every file until the number appears",
+        "vector_search for the Arabic translation of the question, since the circular is in Arabic",
+        "keyword_search for 2025-118"
       ],
       "key": {
         "indices": [
@@ -1359,28 +1359,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The question is about what exists, so file names answer it without any page text.",
+      "explanation": "A circular number is an exact string, which keyword search matches word for word; an embedding blurs numbers that look alike, in either language. Listing finds the file but reading every circular to reach it pays for dozens of texts.",
       "misconceptions": [
-        "Searches by meaning for a count, which returns a top k, not all of them",
-        "Returns pages that mention the year, not one entry per circular",
-        "Pays for full texts where names suffice",
+        "Uses meaning-based search for an exact code",
+        "Pays for many full texts where one search suffices",
+        "Thinks translating fixes a search that cannot tell numbers apart",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo5-two-hop",
       "type": "single",
       "prompt": "\"What GPA do I need to transfer into the college that teaches CLS 334?\" One search returns the course page but no transfer rule. What does an iterative loop do next?",
       "options": [
-        "Search for the college named on the course page together with its transfer rules",
-        "Answer from the course page",
-        "Repeat the same search with k = 20",
-        "Stop, since the first search found the course"
+        "Search for the college named on the course page and its transfer rules",
+        "Answer from the course page, and tell the student to ask the college for the rule",
+        "Repeat the same search with k = 20, so that the transfer rule enters the results",
+        "Stop, since the first search found the course the student asked about"
       ],
       "key": {
         "indices": [
@@ -1394,7 +1394,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The first hop gives the college; the second searches for that college's rule. In Lab 3.2 iterative search answered 0.9 of the ten questions against 0.7 for one search.",
+      "explanation": "The first hop gives the college; the second searches for that college's rule. In Lab 3.2 iterative search answered 0.9 of the ten questions against 0.7 for one search. Answering from one hop leaves the question open, a bigger k repeats a query that does not name the college, and a found course is not a found answer.",
       "misconceptions": [
         "",
         "Answers a two-step question from one step",
@@ -1404,18 +1404,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
-      "id": "re-lo5-offload",
+      "id": "re-lo5-context-budget",
       "type": "single",
-      "prompt": "A tool returns all 60 Engineering course pages, about 8,500 tokens, into a 1,500-token budget. What keeps the answer correct and the context small?",
+      "prompt": "A model's context window holds 128,000 tokens. Why does the regulations assistant assemble a context of about 900 tokens for each question?",
       "options": [
-        "Cut the result to the first 1,500 tokens",
-        "Write the result to a file, return a short stub, and give the agent a tool to search the file",
-        "Raise the budget to 10,000 tokens",
-        "Summarise the result with the model before the agent reads it"
+        "The model cannot read more than 900 tokens of Arabic text in one call",
+        "Weak passages distract the model and are paid for on every call",
+        "The reranker can only score 900 tokens of passages at one time",
+        "Students' questions are short, so their contexts should be short too"
       ],
       "key": {
         "indices": [
@@ -1429,28 +1429,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Offloading keeps every page one tool call away; in Lab 3.3 accuracy rose from 0.5 to 1.0 and tokens fell from about 1,724 to 924.",
+      "explanation": "The window is what the model accepts, not what it reads well. In Lab 3.3 the assembled context was cited correctly as often as the top 20 strongest first (0.75), and more often than the top 20 in search order (0.55), at about 588 tokens instead of 3,968 (stand-in reader).",
       "misconceptions": [
-        "Counts in a truncated list and gets a wrong number",
+        "Invents a limit on Arabic text that the window does not have",
         "",
-        "Pays for every page on every step instead of fixing the design",
-        "Lets a summary drop the rows the count needs"
+        "Confuses the reranker's input with the model's context",
+        "Ties the context size to the question instead of the evidence"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo5-graph",
       "type": "single",
-      "prompt": "\"Which courses must I pass, directly or indirectly, before PHY 401?\" Why does a graph answer this better than search?",
+      "prompt": "In Lab 3.4 search alone scored 0.0 on prerequisite chains and 1.0 on questions such as \"Which study plans include DSC 223?\". With the graph, both kinds scored 1.0. Why does search alone handle the plan questions?",
       "options": [
-        "A graph stores longer texts than an index",
-        "A graph is faster to build than an index",
-        "The answer is a chain of prerequisite links, which a graph walks in one query",
-        "Search cannot read course pages"
+        "Plan pages are shorter than course pages, so they rank higher in every search",
+        "The graph has no edges between plans and courses, so search is the only route for them",
+        "One keyword search returns every plan page that holds the code",
+        "Vector search understands the word \"include\" better than a graph query can"
       ],
       "key": {
         "indices": [
@@ -1464,27 +1464,27 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Following prerequisites with search costs a search per link and stops at the budget; a graph walk returns the whole chain at once.",
+      "explanation": "The answer is a set of pages that each contain the course code, which one keyword search returns. A prerequisite chain spreads one link per page, so search needs a call per link. Page length does not decide this, the graph does hold includes edges from programmes to courses, and no tool here reads the word \"include\".",
       "misconceptions": [
-        "Confuses a store of relationships with a store of text",
-        "Answers a quality question with build time",
+        "Explains a match by page length",
+        "Forgets the graph's includes edges",
         "",
-        "Overstates the failure: search finds each page, it just needs many searches"
+        "Credits meaning-based search for an exact-code lookup"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo6-execution-accuracy",
       "type": "single",
       "prompt": "How is a text-to-SQL answer scored by execution accuracy?",
       "options": [
-        "By comparing the SQL text with the reference SQL",
-        "By asking a model whether the SQL looks right",
-        "By checking that the SQL runs without an error",
+        "By comparing the generated SQL text with the reference SQL, word by word",
+        "By asking a second model whether the SQL looks right for the question",
+        "By checking that the SQL parses and runs on the database without an error",
         "By running the SQL and comparing its result with the reference answer"
       ],
       "key": {
@@ -1499,7 +1499,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Two different queries can be right and one query that runs can be wrong, so the result is what counts.",
+      "explanation": "Two different queries can both be right, and a query that runs can return the wrong number, so the result is what counts. Text comparison penalises correct queries written differently, a model's opinion is not a measurement, and running without error says nothing about the value.",
       "misconceptions": [
         "Penalises correct queries written differently",
         "Replaces a measurement with an opinion",
@@ -1509,18 +1509,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo6-confident-wrong",
       "type": "single",
-      "prompt": "Free text-to-SQL averaged grade points per course where the reference weights them by credit hours. Which kind of failure is this?",
+      "prompt": "Asked for the average grade of students in term 2025-1, free text-to-SQL averaged grade points per course, giving 3.12. The reference weights each course by its credit hours and gives 2.97. The query ran without an error. Which kind of failure is this?",
       "options": [
         "A business rule the schema does not state",
-        "A syntax error",
-        "A missing table",
-        "A permission error"
+        "A syntax error in the generated query that the database tolerated",
+        "A missing table that the model replaced with a similar one",
+        "A permission error that hid part of the grade records from the query"
       ],
       "key": {
         "indices": [
@@ -1534,7 +1534,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The query runs and returns a plausible number; only the definition of the metric says it is wrong, which is why it is a confident wrong answer.",
+      "explanation": "The query runs and returns a plausible number; only the definition of the metric says it is wrong, which is why it is a confident wrong answer. A syntax error would fail, no table is missing, and a permission error would show as an error or an empty result, not as a different average.",
       "misconceptions": [
         "",
         "Expects a wrong query to fail loudly",
@@ -1544,18 +1544,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo6-semantic-layer",
       "type": "single",
       "prompt": "In the semantic layer of Lab 4.2, what does the model produce?",
       "options": [
-        "A SQL query over the students table",
-        "A summary of the warehouse",
-        "A request naming a governed metric, its filters and its dimensions, which code compiles and validates",
-        "The final number, from its own knowledge"
+        "A SQL query over the raw students and enrolments tables, which code then runs",
+        "A summary of the warehouse tables that a second model turns into SQL",
+        "A request naming a catalog metric, its filters and dimensions",
+        "The final number, worked out from what the model knows about the university"
       ],
       "key": {
         "indices": [
@@ -1569,7 +1569,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The definitions live in reviewed views and a catalog; the model only chooses among them, and code builds the SQL.",
+      "explanation": "The definitions live in reviewed views and a catalog; the model only chooses among them, and code compiles, validates and runs the SQL. Raw SQL is the free text-to-SQL design the layer replaces, a summary does not define metrics, and a number from the model's knowledge is invented.",
       "misconceptions": [
         "Describes free text-to-SQL, the approach the layer replaces",
         "Thinks the model reads the data rather than the definitions",
@@ -1579,18 +1579,18 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
     },
     {
       "id": "re-lo6-decision",
       "type": "single",
-      "prompt": "On 20 questions, free text-to-SQL scored 0.60 with 8 confident wrong numbers; the semantic layer scored 0.95, refused 1 and gave none. What should the memo recommend?",
+      "prompt": "On 20 questions the semantic layer answered 19 and refused 1: question S17 named a term by its Hijri name, the request used it as a term id, and the validator refused with the reason. A colleague proposes removing the validator, since the model only picks metrics from the catalog. What should the memo say?",
       "options": [
-        "Free text-to-SQL, since it answers every question",
-        "Both, and show the student whichever number is larger",
-        "Free text-to-SQL with a larger model",
-        "The semantic layer, and add metrics when users ask what no metric covers"
+        "Remove it, since a request that names a catalog metric cannot produce wrong SQL",
+        "Keep it only to block SQL injection, and let unknown filter values run",
+        "Replace it with a second model that reviews each request before it runs",
+        "Keep it: it turns a bad filter value into a refusal that can be retried"
       ],
       "key": {
         "indices": [
@@ -1604,18 +1604,740 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A refusal can be handled; a confident wrong statistic misleads, and the gap in coverage is closed by adding reviewed metrics.",
+      "explanation": "A catalog metric with a wrong filter value can still return a wrong or empty figure; the validator checks every value and every table first, and its reason tells the model or the user what to send instead. Unknown values are exactly what it caught, and a second model's judgement is not a check against the data's known values.",
       "misconceptions": [
-        "Counts answering as success whatever the answer",
-        "Hands the student a choice between two numbers",
-        "Assumes a bigger model knows the university's business rules",
+        "Thinks a valid metric guarantees valid filters",
+        "Narrows validation to one attack and lets wrong values through",
+        "Replaces a deterministic check with an opinion",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268539000,
-      "updatedAt": 1797268539000
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000
+    },
+    {
+      "id": "re-lo1-recall-rr",
+      "type": "single",
+      "prompt": "A test query has 4 pages judged relevant. The search returns 3 of them in its top 10, and the first relevant page is at rank 2. What are recall at 10 and the reciprocal rank for this query?",
+      "options": [
+        "Recall at 10 is 0.30 and the reciprocal rank is 0.50 for this query",
+        "Recall at 10 is 0.75 and the reciprocal rank is 2.00 for this query",
+        "Recall at 10 is 0.75 and the reciprocal rank is 0.50 for this query",
+        "Recall at 10 is 0.30 and the reciprocal rank is 0.33 for this query"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Recall at 10 = relevant pages in the top 10 ÷ all relevant pages = 3 ÷ 4 = 0.75. Reciprocal rank = 1 ÷ rank of the first relevant page = 1 ÷ 2 = 0.50. Dividing by the 10 returned pages gives precision at 10 (0.30), not recall.",
+      "misconceptions": [
+        "Divides by the 10 returned pages, which is precision at 10, not recall",
+        "Reports the rank of the first relevant page instead of 1 over that rank",
+        "",
+        "Uses precision at 10 and takes 1 over the number of relevant pages found"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 8
+    },
+    {
+      "id": "re-lo1-slice-and-pool",
+      "type": "single",
+      "prompt": "The retrieval engineer compares the current search A with a new search B on a 60-query test set. Scores are nDCG@10 (normalised discounted cumulative gain at 10).\nOverall: A 0.55; B 0.58.\nEnglish, 30 queries: A 0.56; B 0.66.\nArabic, 30 queries: A 0.54; B 0.50.\nUnjudged pages in the top 10 of B: 4% on English queries; 31% on Arabic queries.\nAbout 70% of the assistant's users write in Arabic. What should the engineer do next?",
+      "options": [
+        "Ship B, since its overall score is 0.03 higher on the same 60 queries",
+        "Judge the unjudged Arabic pages of B, then compare the Arabic slice again before deciding",
+        "Drop B, since it scores lower on Arabic and most of the users write in Arabic",
+        "Weight both slices by the 70% Arabic traffic, then ship whichever search scores higher overall"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Unjudged pages count as not relevant, so the Arabic score of B (0.50) is biased low while 31% of its Arabic top 10 is unjudged. Weighting does not remove the bias: A = 0.7 × 0.54 + 0.3 × 0.56 = 0.546 and B = 0.7 × 0.50 + 0.3 × 0.66 = 0.548, a difference too small to decide on. Add the new pages to the pool, judge them, then read the Arabic slice.",
+      "misconceptions": [
+        "Trusts an overall average that hides a slice moving the other way",
+        "",
+        "Treats a score biased by unjudged pages as a final result",
+        "Weights the slices correctly but keeps the biased Arabic score"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 10
+    },
+    {
+      "id": "re-lo2-rewrite-index-check",
+      "type": "single",
+      "prompt": "A Gulf dialect query about freezing a term finds no page on postponing study. The engineer checks three candidate rewrites against the analysed index.\nRewrite R1, from a colleague: 2 added words; 0 and 0 pages hold them.\nRewrite R2, from a model: 2 added words; 0 and 410 pages hold them.\nRewrite R3, the regulation's own heading: 2 added words; 18 and 12 pages hold them.\nWith R3 added, the answering article moves from outside the top 10 to rank 1.\nWhat should the engineer do?",
+      "options": [
+        "Add R3 to the student's words and measure it on the dialect slice and on the rest",
+        "Add all three rewrites, since extra words can only add matches to the ranking",
+        "Replace the student's query with R3, since the student's own words matched nothing",
+        "Add R2, since a model proposed it and one of its words is found on 410 pages"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A rewrite changes the ranking only through words the index holds. R1 adds nothing (0 and 0 pages). The only matching word of R2 is on 410 pages, so it pulls in many unrelated pages. R3 uses the corpus's own heading and moves the answer to rank 1. Adding keeps the student's words for the other searches, and measuring by slice checks that other queries do not get worse.",
+      "misconceptions": [
+        "",
+        "Thinks added words cannot hurt, when a common word pulls in unrelated pages",
+        "Drops the student's words, which other searches and slices may need",
+        "Takes a frequent word as a match for the meaning of the question"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 21
+    },
+    {
+      "id": "re-lo2-encoder-mismatch",
+      "type": "single",
+      "prompt": "On Monday the team switched the assistant's query encoder to a newer embedding model. The page index was built last month with the old model and was not rebuilt. Both models produce 768 numbers per text, and no error appears in the logs. Recall at 10 on the test set fell from 0.81 to 0.09, in English and in Arabic alike. What best explains the drop?",
+      "options": [
+        "The new model is weaker in both languages and should be replaced by a better one",
+        "The approximate index needs new settings tuned for the vectors of the new model",
+        "The test set is out of date and must be judged again with the new results",
+        "Query and page vectors come from different models, so their scores mean nothing"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Two models place texts in different vector spaces, even when the vectors have the same length, so nothing fails loudly. A fall from 0.81 to 0.09 in every language is the sign of a mismatch, not of a weaker model. Re-embed the corpus with the new model into a second index, or roll back the query encoder, and switch both together.",
+      "misconceptions": [
+        "Blames model quality for a uniform collapse that a weaker model would not cause",
+        "Confuses index tuning with a mismatch between the query and page models",
+        "Blames pool bias, which cannot explain a fall this large in every slice",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 29
+    },
+    {
+      "id": "re-lo2-model-in-kingdom",
+      "type": "single",
+      "prompt": "A Saudi university is choosing an embedding model for its student assistant. Some staff pages and many student questions contain names and student ID numbers. The registrar, who owns the decision, requires that personal data is not sent outside the Kingdom. The engineer measured three options on the university's own 60-query test set, with nDCG@10 (normalised discounted cumulative gain at 10).\nOption H, hosted API outside the Kingdom: Arabic 0.61; English 0.70; SAR 900 per month.\nOption S1, open weights hosted in the Kingdom: Arabic 0.58; English 0.66; SAR 2,400 per month.\nOption S2, open weights hosted in the Kingdom: Arabic 0.44; English 0.69; SAR 1,500 per month.\nAbout 70% of questions are in Arabic, and a public leaderboard ranks S2 first. Which option should the engineer recommend?",
+      "options": [
+        "Option H, since it scores highest in both languages and costs the least per month",
+        "Option S2, since the public leaderboard ranks it first and it costs less than S1",
+        "Option S1, since it meets the hosting rule and leads S2 by about 0.09 on the traffic mix",
+        "Option H, after the provider agrees to delete all stored vectors at the end of each month"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "H sends personal data outside the Kingdom, which the registrar's rule forbids; deleting it later does not undo the transfer. Between the two options hosted in the Kingdom, weight by the traffic mix: S1 = 0.7 × 0.58 + 0.3 × 0.66 = 0.604; S2 = 0.7 × 0.44 + 0.3 × 0.69 = 0.515. S1 leads by 0.089, mostly on Arabic, which the leaderboard does not measure for this corpus. The extra SAR 900 per month buys that gap.",
+      "misconceptions": [
+        "Ranks on scores and price and ignores the rule on transfer outside the Kingdom",
+        "Trusts a public leaderboard over the university's own test set",
+        "",
+        "Thinks that deleting data later makes a transfer outside the Kingdom acceptable"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 27
+    },
+    {
+      "id": "re-lo2-rerank-budget-fit",
+      "type": "single",
+      "prompt": "The assistant's retrieval must answer within 350 ms at p95 (95th-percentile latency). The first stage, BM25 and dense search fused, takes 60 ms at p95. Reranking was measured on a GPU server.\nNo reranker: nDCG@10 0.570.\nRerank depth 10: nDCG@10 0.612; rerank p95 140 ms.\nRerank depth 20: nDCG@10 0.629; rerank p95 230 ms.\nRerank depth 30: nDCG@10 0.633; rerank p95 330 ms.\nTreat the two p95 values as adding up. Which setting should the team ship?",
+      "options": [
+        "Depth 30, since its nDCG@10 of 0.633 is the highest of the four settings",
+        "Depth 20, the deepest rerank whose total of 290 ms fits the 350 ms budget",
+        "Depth 10, since its rerank time of 140 ms is the shortest of the three depths",
+        "No reranker, since any second stage puts the latency budget at risk"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Total p95 = first stage + rerank. Depth 10: 60 + 140 = 200 ms. Depth 20: 60 + 230 = 290 ms. Depth 30: 60 + 330 = 390 ms, over 350. Depth 20 is the deepest that fits and keeps 0.629 of the 0.633 maximum; depth 10 gives up 0.017 for no reason.",
+      "misconceptions": [
+        "Picks the best score without adding the first stage to check the budget",
+        "",
+        "Picks the fastest setting instead of the best one that fits the budget",
+        "Gives up a measured gain of 0.059 for a risk the numbers rule out"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 40
+    },
+    {
+      "id": "re-lo3-route-scans",
+      "type": "single",
+      "prompt": "The university indexes 40,000 pages of Arabic circulars, and 12,000 of them are scanned images. A 30-page sample gives these word error rates (WER).\nText-layer parser: digital pages 0.02; scanned pages 1.00 (empty text); no cost.\nLayout-aware parser with OCR (optical character recognition): digital pages 0.03; scanned pages 0.05; SAR 0.30 per page.\nWhich plan should the engineer choose?",
+      "options": [
+        "Send all 40,000 pages to the OCR parser, so that the whole corpus goes through one parser",
+        "Keep the text-layer parser and leave out the scans, which are only 30% of pages",
+        "Send a scanned page to the OCR parser only after a question fails to find it",
+        "Send the 12,000 scans to the OCR parser and the other pages to the text-layer parser"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Routing by page type gives the lowest error rate on each kind of page: 0.02 on digital pages and 0.05 on scans. It costs 12,000 × SAR 0.30 = SAR 3,600, against 40,000 × SAR 0.30 = SAR 12,000 for sending everything to OCR, which is also worse on digital pages (0.03). Leaving out the scans loses 30% of the corpus without any warning.",
+      "misconceptions": [
+        "Pays SAR 8,400 more for a parser that is worse on digital pages",
+        "Accepts silently missing 30% of the corpus",
+        "Expects a failed search to reveal a page that was never indexed",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 12
+    },
+    {
+      "id": "re-lo3-tables-cut",
+      "type": "single",
+      "prompt": "Study plans are chunked into fixed windows of 120 words. A plan's table lists 48 courses with their semester and credit hours. Only 5 of 20 table questions, such as the credit hours of the third semester, find the right chunk in the top 3. The failures show each table cut across two or three chunks, with the column headings only in the first. What change most directly addresses this?",
+      "options": [
+        "Chunk by headings so that each table stays whole under its heading path",
+        "Raise the window to 300 words so that more of each table fits in one chunk",
+        "Add a reranker so that the right chunk moves into the top 3 more often",
+        "Overlap the windows by 30 words so that rows near a cut appear in two chunks"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The failure is in the chunks: rows are separated from their column headings, so no ranking can find a chunk that says which semester a row belongs to. Chunking by structure keeps each table whole and adds its heading path. A bigger window still cuts some tables, overlap repeats rows without their headings, and a reranker only reorders the broken chunks. Today's hit rate is 5 ÷ 20 = 0.25.",
+      "misconceptions": [
+        "",
+        "Moves the cut instead of removing it",
+        "Reranks chunks that do not hold the answer with its headings",
+        "Repeats rows across chunks but still separates them from the headings"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 17
+    },
+    {
+      "id": "re-lo4-effective-filter",
+      "type": "single",
+      "prompt": "Article 12 of the study regulation set a maximum load of 18 credit hours. A circular raised it to 21 hours from 1 September 2025. A later circular sets 19 hours from 1 January 2027. Today is 1 November 2026. A student asks for the maximum load, and all three texts appear in the top 5. Which retrieval rule gives the correct answer for today?",
+      "options": [
+        "Keep the text with the highest search score, since search ranks the best match first",
+        "Keep the text issued most recently, which gives the limit of 19 credit hours",
+        "Keep the texts in force today by effective date, then the latest of them: 21 hours",
+        "Keep the original article, since circulars only explain how the regulation applies"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Each text carries an effective date. On 1 November 2026 the 18-hour rule has been replaced since 1 September 2025, and the 19-hour rule starts only on 1 January 2027. Filtering on effective date, then taking the latest text in force, gives 21 hours. The issue date alone picks a rule that is not yet in force.",
+      "misconceptions": [
+        "Lets word similarity decide which version of a rule applies",
+        "Confuses the date a text was issued with the date it takes effect",
+        "",
+        "Ignores that circulars amend the regulation"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 27
+    },
+    {
+      "id": "re-lo4-prefilter-case",
+      "type": "single",
+      "prompt": "The student assistant searches one index that holds Public pages and Restricted staff pages, labelled under the National Data Management Office (NDMO) classification. Restricted pages include disciplinary decisions with student ID numbers. The data protection officer requires that no Restricted text reaches a student's session. Search must answer within 200 ms at p95 (95th-percentile latency). Today the search takes the top 10 and then removes Restricted results.\nStudent queries with a Restricted page in the top 10: 22%;\nStudent queries left with fewer than 3 results, which the assistant then cannot answer: 9%;\nLeak tests passed: 12 of 12;\nSearch p95 with the top 10: 80 ms; with the top 50: 260 ms.\nThe officer asks whether this design can stay. What should the engineer recommend?",
+      "options": [
+        "Keep the design, since all 12 leak tests pass and no Restricted text reaches students",
+        "Filter by the user's role inside the search before ranking, and keep the 12 leak tests",
+        "Keep the top 10 and tell the model in its instructions never to quote Restricted pages",
+        "Take the top 50 and then remove Restricted results, so that enough allowed pages remain"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Removing results after ranking is safe here but leaves 9% of student queries with fewer than 3 results. Taking the top 50 fixes that but costs 260 ms, over the 200 ms budget. Filtering by role inside the search ranks only allowed pages, so every student gets a full top 10 within the budget, and the leak tests keep checking it. An instruction to the model is not an access control.",
+      "misconceptions": [
+        "Checks only for leaks and ignores the 9% of queries left without enough results",
+        "",
+        "Treats an instruction to the model as an access control",
+        "Fixes the missing results but breaks the 200 ms latency budget"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 35
+    },
+    {
+      "id": "re-lo5-count-tool",
+      "type": "single",
+      "prompt": "An agent for the student assistant has three search tools: list_files(folder), keyword_search(query) and vector_search(query). Each search returns its top 5 results. A student asks how many circulars were issued in 2025. The agent calls vector_search, gets 5 results and answers 5. Which tool call should the agent have made?",
+      "options": [
+        "keyword_search for 2025, since exact years are best matched word for word",
+        "vector_search with 50 results, since the meaning of its first query was right",
+        "keyword_search for circular, since the word appears in every circular's title",
+        "list_files on the 2025 circulars folder, since a count needs every file"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A count needs the complete list. Every search returns a fixed top k, so its answer is the size of k (here 5), not the number of circulars. Listing the folder returns every file name at almost no cost in tokens.",
+      "misconceptions": [
+        "Thinks an exact match on the year returns every circular of that year",
+        "Raises the cut-off instead of choosing a tool that returns everything",
+        "Expects a ranked search on a common word to return a complete list",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 6
+    },
+    {
+      "id": "re-lo5-iterative-budget",
+      "type": "single",
+      "prompt": "The student assistant answers two-hop questions, such as which college teaches a course's prerequisite. The product owner sets a budget of SAR 0.05 per question and wants the most correct answers within it. The model costs SAR 0.002 per 1,000 input tokens. The team tested three designs on 40 such questions.\nSingle search: 26 of 40 correct; 3,000 input tokens per question.\nIterative search, up to 3 searches: 36 of 40 correct; 7,500 input tokens per question.\nIterative search, up to 5 searches: 37 of 40 correct; 26,000 input tokens per question.\nWhich design should the team ship?",
+      "options": [
+        "Iterative search with up to 3 searches: 0.90 correct at SAR 0.015 per question",
+        "Single search, since at SAR 0.006 per question it is the cheapest design",
+        "Iterative search with up to 5 searches, since it answers the most questions",
+        "Single search with a larger model, since more searches add delay for every student"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Cost per question = input tokens ÷ 1,000 × SAR 0.002. Single: 3 × 0.002 = SAR 0.006 at 26 ÷ 40 = 0.65 correct. Up to 3 searches: 7.5 × 0.002 = SAR 0.015 at 0.90. Up to 5 searches: 26 × 0.002 = SAR 0.052, over the SAR 0.05 budget, for one more correct answer. Up to 3 searches gives the most correct answers within the budget.",
+      "misconceptions": [
+        "",
+        "Minimises cost when the goal is the most correct answers within a budget",
+        "Ignores that SAR 0.052 per question is over the budget",
+        "Chooses a design that was never measured on the question set"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 17
+    },
+    {
+      "id": "re-lo5-position-evidence",
+      "type": "single",
+      "prompt": "The team moves the answering passage through a context of 20 passages and asks a model 50 questions at each position.\nPosition 1: 44 of 50 correct;\nPosition 10: 23 of 50 correct;\nPosition 20: 34 of 50 correct.\nToday the pipeline sends the top 20 passages in search order. The answering passage is first for only 60% of questions. Which change does this evidence support first?",
+      "options": [
+        "Send 40 passages instead of 20, so that the answering passage is included more often",
+        "Place the strongest passage at position 10, in the centre of the context",
+        "Order passages by reranker score, strongest first, and drop the weakest ones",
+        "Move to a model with a longer context window, since 20 passages fill it"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Accuracy is 44 ÷ 50 = 0.88 at the start, 23 ÷ 50 = 0.46 in the middle and 34 ÷ 50 = 0.68 at the end. The answering passage is not first for 40% of questions, so putting the strongest evidence first and cutting weak passages addresses the measured loss. More passages add distractors, and a longer window accepts more text without reading the middle better.",
+      "misconceptions": [
+        "Adds distractors when the answer is already in the context",
+        "Misreads the curve: the middle is where accuracy is lowest",
+        "",
+        "Confuses what a window accepts with what the model reads well"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 24
+    },
+    {
+      "id": "re-lo5-assembly-two",
+      "type": "multi",
+      "prompt": "The assistant sends the top 20 passages for each question, about 4,000 tokens. Traces show two copies of the same circular in 35% of contexts. For 1 question in 4, at least 12 passages have reranker scores far below the answering page. The team wants fewer tokens without losing answers. Which TWO changes fit this evidence? (Choose TWO.)",
+      "options": [
+        "Cut every passage to its first 50 words so that more passages fit in the context",
+        "Drop near-duplicate passages, keeping one copy of each circular in the context",
+        "Raise the number of passages to 30 so that each weak passage matters less",
+        "Drop passages whose reranker score is below a floor set on the test set by language"
+      ],
+      "key": {
+        "indices": [
+          1,
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Duplicates add tokens and no information, so keeping one copy is a pure saving (35% of contexts). A score floor removes weak passages that act as distractors; setting it on the test set by language checks that it does not drop answers in slices with low scores, such as dialect. Cutting passages removes evidence, and adding passages adds tokens and distractors.",
+      "misconceptions": [
+        "Cuts the evidence itself to save tokens",
+        "",
+        "Thinks more passages dilute distractors, when they add tokens and distractors",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 27
+    },
+    {
+      "id": "re-lo5-graph-chain",
+      "type": "single",
+      "prompt": "A student asks which first-year course must be passed before a fourth-year course, through a chain of 3 prerequisites. Why does a small knowledge graph answer this better than text search?",
+      "options": [
+        "The graph holds more text than the search index, so it covers more of the rules",
+        "The graph follows each link in turn; search matches words on one page at a time",
+        "The graph stores embeddings of course names, which capture chains better than words",
+        "The graph is updated faster than the search index when a course page changes"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The answer is spread over 3 pages, one link on each. A graph walk follows the links in order; one search returns pages that match the question's words and rarely holds all 3 links.",
+      "misconceptions": [
+        "Thinks a graph is a larger store of text",
+        "",
+        "Confuses a graph of links with an embedding of names",
+        "Names a property that does not answer the question asked"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 38
+    },
+    {
+      "id": "re-lo6-count-students",
+      "type": "single",
+      "prompt": "A model writes SQL for the question: how many students were enrolled in the spring term? The query counts rows in the enrolments table and returns 9,840. The registrar's governed figure is 6,112. The table has one row per student per course, and withdrawn enrolments are kept with a status flag. What best explains the difference?",
+      "options": [
+        "The query counts course enrolments, including withdrawals, not distinct students",
+        "The model chose the wrong spring term, so it counted students from another year",
+        "The registrar's figure is out of date, since the warehouse holds the newest rows",
+        "The warehouse holds duplicate student records that the registrar's report removes"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A row is one student in one course, so counting rows counts course enrolments, and withdrawn rows add more. The figure needs a count of distinct students over enrolments that were not withdrawn. 9,840 ÷ 6,112 is about 1.6 rows per student, which fits counting courses, not a wrong term.",
+      "misconceptions": [
+        "",
+        "Guesses a cause the evidence does not show",
+        "Trusts the model's number over the governed figure",
+        "Blames the data without evidence, when the table's grain explains the gap"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 10
+    },
+    {
+      "id": "re-lo6-governed-small-cells",
+      "type": "single",
+      "prompt": "The vice-rector's office wants staff to ask the assistant statistical questions about enrolments. Two designs were tested on 20 questions with reference answers.\nFree text-to-SQL on raw tables: 12 of 20 correct; 6 confident wrong numbers; 2 refusals.\nGoverned metrics with validated requests: 19 of 20 correct; 0 confident wrong numbers; 1 refusal.\nThe governed design needs 3 weeks to define 12 metrics. Some answers break results down by college and nationality, and 4 cells hold fewer than 5 students. The university's personal data rules require that no small group can be identified. Which recommendation is best supported?",
+      "options": [
+        "Ship free text-to-SQL now and add governed metrics later, since it is ready today",
+        "Ship governed metrics and show every cell, since staff may see student records",
+        "Ship free text-to-SQL now, with a model judge that checks each number before any staff member sees it",
+        "Ship governed metrics with cells under 5 suppressed, and refuse questions no metric covers"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Six confident wrong numbers in 20 questions (30%) is the risk that matters for figures used in reports; the governed design has none, at 19 ÷ 20 = 0.95 correct. Cells under 5 students can identify people, so they are suppressed. Three weeks of metric work costs less than wrong figures in front of the vice-rector, and an unchecked judge does not make free SQL reliable.",
+      "misconceptions": [
+        "Ships a design with a 30% rate of confident wrong numbers for speed",
+        "Confuses permission to see records with safe publication of small groups",
+        "Trusts an unvalidated judge to catch wrong numbers",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 19
+    },
+    {
+      "id": "re-lo4-incremental-fresh",
+      "type": "single",
+      "prompt": "The assistant's index holds 300,000 pages, and embedding runs at 50 pages per second. A new circular changes about 40 pages. The registrar wants a changed rule to be searchable within 1 hour of publication. A full rebuild re-embeds every page; an incremental update re-embeds only the changed pages. Which approach meets the requirement?",
+      "options": [
+        "A nightly full rebuild, which takes about 100 minutes while traffic is low",
+        "An incremental update of the changed pages on publication, about 1 second",
+        "A full rebuild on each publication, which takes about 10 minutes",
+        "A weekly incremental update of all changed pages, which takes seconds"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A full rebuild takes 300,000 ÷ 50 = 6,000 s = 100 minutes, so even one started at publication misses the hour, and a nightly one can leave a rule stale for most of a day. An incremental update re-embeds 40 pages in 40 ÷ 50 = 0.8 s, well inside the hour.",
+      "misconceptions": [
+        "Picks a schedule that can leave a rule stale for most of a day",
+        "",
+        "Divides wrongly: 300,000 pages at 50 per second take 100 minutes, not 10",
+        "Updates quickly but at an interval that misses the 1-hour requirement"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 27
+    },
+    {
+      "id": "re-lo3-triad-first",
+      "type": "single",
+      "prompt": "The team scores the assistant on 200 questions with reference answers.\nContext recall: 0.58 (the needed evidence was in the context for 116 questions);\nFaithfulness: 0.94 (share of answer claims supported by the context);\nAnswer relevance: 0.91;\nCorrect answers: 104 of 200.\nThe product owner proposes a larger model at 3 times the cost per call. What should the team do first?",
+      "options": [
+        "Improve retrieval first, since 84 contexts lacked the evidence the answer needed",
+        "Move to the larger model, since 96 answers were wrong and the model writes every answer",
+        "Rewrite the prompt for relevance, since 0.91 shows that answers miss the question asked",
+        "Add a judge that blocks unfaithful answers, since 6% of answer claims are unsupported"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Read context recall first: 200 − 116 = 84 questions (42%) had no evidence in the context, so no model could answer them from it. Faithfulness of 0.94 shows the model already uses the context it gets, and only 6% of claims are unsupported. A larger model at 3 times the cost cannot cite what it never read; fix parsing, search, ranking or assembly first.",
+      "misconceptions": [
+        "",
+        "Blames generation for failures that start in retrieval",
+        "Reads a high relevance score as the main problem",
+        "Targets the smaller loss, 6% of claims, before the larger, 42% of contexts"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 36
+    },
+    {
+      "id": "re-lo3-fix-at-component",
+      "type": "multi",
+      "prompt": "Three failed answers were traced down the pipeline.\nFailure F1: answering page parsed to empty text; not among the 50 candidates.\nFailure F2: answering page is candidate 14 of 50; the model read the top 5.\nFailure F3: answering page ranked first; the answer gives a fee of SAR 250, but the page says SAR 520.\nWhich TWO proposed fixes act on the component that lost the answer? (Choose TWO.)",
+      "options": [
+        "For F1, re-parse the page with a layout-aware parser before any change to search",
+        "For F3, add 10 more passages so that the model sees the fee in more places",
+        "For F2, rerank the 50 candidates so that the answering page reaches the top 5",
+        "For F2, move to a larger model, since the final answer was the part that failed"
+      ],
+      "key": {
+        "indices": [
+          0,
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Walk the ladder and stop at the first component that lost the answer. F1 stopped at parsing: nothing can retrieve an empty page. F2 stopped at ranking: the page was a candidate but not in the top 5. F3 stopped at generation: the right page was first, so more context does not help; the prompt, a citation check or the model is the fix.",
+      "misconceptions": [
+        "",
+        "Treats a generation error as missing context",
+        "",
+        "Blames the model for a ranking failure"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797326091000,
+      "updatedAt": 1797326091000,
+      "slide": 33
     }
   ]
 }

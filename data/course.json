@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:15:39Z",
-    "version": "2027.2.0",
-    "commit": "177d38a"
+    "at": "2026-12-15T09:14:51Z",
+    "version": "2027.3.0",
+    "commit": "895cbab"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ae-304",
     "code": "AE-304",
-    "version": "2027.2.0",
+    "version": "2027.3.0",
     "title": "Retrieval and Knowledge Engineering for Language Model Systems",
     "tagline": "Build and measure the retrieval layer of a language model system: search, corpus preparation, access, agents and structured data",
-    "description": "Participants build and measure the retrieval layer of a language model system for a fictional university: bilingual regulations, study plans with tables, scanned Arabic circulars and an enrolment statistics warehouse. Starting from a graded test set, they build lexical, dense, hybrid and reranked search with Arabic normalisation, parse and chunk documents by structure, filter by date and role, give an agent search tools and a small knowledge graph, and answer statistical questions through a semantic layer instead of free text-to-SQL.",
+    "description": "Participants build and measure the retrieval layer of a language model system for a fictional university: bilingual regulations, study plans with tables, scanned Arabic circulars and an enrolment statistics warehouse. Starting from a graded test set, they build lexical, dense, hybrid and reranked search with Arabic normalisation, parse and chunk documents by structure, filter by date and role, give an agent search tools and a small knowledge graph, assemble the context the model reads, and answer statistical questions through a semantic layer instead of free text-to-SQL.",
     "track": "ai-engineering",
     "track_name": "AI Engineering Track",
     "level": 300,
@@ -76,9 +76,9 @@
       },
       {
         "id": "LO5",
-        "text": "Design an agentic search component that chooses among search tools and a small knowledge graph within a context budget, given 15 multi-step questions, a graph of linked course rules and a token budget",
+        "text": "Design an agentic search component and the context it hands to the model, choosing among search tools and a small knowledge graph and assembling the passages, given 15 multi-step questions, a graph of linked course rules and a token budget",
         "level": "Performance",
-        "evidence": "traces and a comparison with single-shot search on accuracy, tool calls and tokens"
+        "evidence": "traces, a comparison with single-shot search on accuracy, tool calls and tokens, and a context design measured on correct citations and tokens"
       },
       {
         "id": "LO6",
@@ -88,8 +88,8 @@
       }
     ],
     "case_study": {
-      "name": "Al-Nuha University",
-      "summary": "Al-Nuha University is a fictional public university with six colleges whose regulations assistant, Nibras, answers students and staff from bilingual regulations, study plans with tables, scanned Arabic circulars, staff-only records and an enrolment statistics warehouse. Participants build and measure Nibras's retrieval layer on about 3,000 synthetic pages and a synthetic warehouse, generated with a fixed seed, with planted problems: dialect queries, broken parses, superseded rules, near-duplicate circulars, mislabelled staff pages and warehouse traps."
+      "name": "A public university",
+      "summary": "The case organisation is a fictional public university with six colleges whose regulations assistant answers students and staff from bilingual regulations, study plans with tables, scanned Arabic circulars, staff-only records and an enrolment statistics warehouse. Participants build and measure the assistant's retrieval layer on about 3,000 synthetic pages and a synthetic warehouse, generated with a fixed seed, with planted problems: dialect queries, broken parses, superseded rules, near-duplicate circulars, mislabelled staff pages and warehouse traps."
     },
     "days": [
       {
@@ -576,12 +576,12 @@
           {
             "n": 3,
             "label": "Session 3",
-            "title": "Paging and offloading",
-            "summary": "Keep large results out of the context: a file, a stub and a tool to search it",
+            "title": "Assembling the context",
+            "summary": "Which passages the model reads, how many and in which order: strongest first, weak and duplicate passages out, a token budget",
             "outcomes": [
-              "Measure what a large result costs in tokens",
-              "Offload results to a file behind a stub",
-              "Compare accuracy and tokens with and without offloading"
+              "Measure how an answer depends on where the answering passage sits in the context",
+              "Assemble a context strongest first, without weak or duplicate passages, within a token budget",
+              "Compare context designs on correct citations and tokens, by language"
             ],
             "lo": [
               "LO5"
@@ -589,33 +589,33 @@
             "minutes": 50,
             "lab": {
               "id": "3.3",
-              "title": "Offloading large results to files",
-              "summary": "Answer eight counting questions whose search results exceed the context budget, first in context and then with the results offloaded to a file and a tool to search it, and compare accuracy and tokens.",
+              "title": "Where the evidence sits in the context",
+              "summary": "Move the answering page through a context of 20 passages and measure how often the reader still cites it, then assemble contexts strongest first with weak and duplicate passages left out, and compare four designs on correct citations and tokens.",
               "minutes": 25,
-              "href": "../labs/D3_3_offload_large_search.ipynb",
+              "href": "../labs/D3_3_assemble_context.ipynb",
               "steps": [
                 {
-                  "text": "How large is a large result?",
+                  "text": "The context you send",
                   "minutes": 4
                 },
                 {
-                  "text": "Eight questions inside the budget, no offloading",
-                  "minutes": 5
+                  "text": "Move the answering page",
+                  "minutes": 6
                 },
                 {
-                  "text": "Offload: a file and a stub",
+                  "text": "Assemble: strongest first, weak and duplicates out, a budget",
                   "minutes": 7
                 },
                 {
-                  "text": "A tool to search the file",
+                  "text": "Four contexts, one table",
                   "minutes": 5
                 },
                 {
-                  "text": "Tokens and accuracy, both ways",
-                  "minutes": 4
+                  "text": "A rule for the assistant",
+                  "minutes": 3
                 }
               ],
-              "stretch": "Paging instead of searching"
+              "stretch": "Tokens against correct citations, budget by budget"
             }
           },
           {
@@ -1036,6 +1036,14 @@
           {
             "title": "OWASP GenAI Security Project: LLM01 Prompt injection",
             "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+          },
+          {
+            "title": "Liu et al.: Lost in the Middle: How Language Models Use Long Contexts (TACL 2024)",
+            "url": "https://arxiv.org/abs/2307.03172"
+          },
+          {
+            "title": "Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation (context recall, faithfulness, answer relevance)",
+            "url": "https://arxiv.org/abs/2309.15217"
           }
         ]
       },

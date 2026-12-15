@@ -1,4 +1,5 @@
-"""Hand-written content of the Al-Nuha University case study, used by prepare_data.py.
+"""Hand-written content of the university case study (a public university with six colleges), used by
+prepare_data.py.
 
 Everything here is fictional. The regulation articles, circulars and services describe an
 invented university; numbers are chosen for teaching, not copied from any real regulation.

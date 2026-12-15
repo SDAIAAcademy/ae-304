@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -30,16 +30,16 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Cost, latency and freshness**: Cost per question, the 95th-percentile latency of each stage, and how fast a changed circular becomes searchable
 - **Session 4 · Diagnosing failures by component**: Attribute each wrong answer to the first component that lost it, fix the weakest component, and attribute again
 
-#### [day4#review-day3] Which design fits the question?
+#### [day4#review-day3] Which context should the assistant send?
 
 *Review of Day 3*
 
-**Question:** A student asks: "How many courses of the College of Health Sciences carry 4 credit hours?" The tool that lists the college's course pages returns about 8,000 tokens; the result budget is 1,500. What should the agent do?
+**Question:** For one question the reranker scores the fused top 30. The answering page scores 6.1 and sits at search rank 9. Two copies of one circular score 4.0 and 3.9. Seventeen pages score below −3. The budget is 900 tokens, about six passages.
 
-- A. Count in the first 1,500 tokens of the result
-- B. Get a stub for the offloaded file and search it for the pattern
-- C. Run vector search for "4 credit hour courses"
-- D. Ask the prerequisite graph for the college's courses
+- A. The top 6 pages in search order
+- B. The answering page first, one copy of the circular, then the next strongest above the floor
+- C. All 30 pages, since the model's window holds them
+- D. The six highest scores, including both copies of the circular
 
 ### Session 1: Questions over a warehouse
 
@@ -59,7 +59,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Retrieval of documents cannot find it, however good
 - The tempting shortcut: let the model write the SQL
 
-- **Al-Nuha's warehouse.** Five tables: colleges, programmes, students, terms, enrolments. 6,967 students and 162,600 enrolments, synthetic. Owned by the institutional research lead.
+- **The university's warehouse.** Five tables: colleges, programmes, students, terms, enrolments. 6,967 students and 162,600 enrolments, synthetic. Owned by the institutional research lead.
 
 #### [day4#schema-prompt] The model sees the schema and two example rows per table: 518 tokens
 
@@ -245,7 +245,7 @@ Enrolled students in the Arts college, first term of 2025/2026, by programme, ge
 
 *Lab 4.2, step 5*
 
-> **Decision.** Nibras answers statistical questions only through the governed metrics, with validated SQL. Free text-to-SQL is not shipped.
+> **Decision.** The assistant answers statistical questions only through the governed metrics, with validated SQL. Free text-to-SQL is not shipped.
 
 - **Evidence**: 0.60 with 8 confident wrong numbers, against 0.95 with 1 refusal and none wrong
 - **Cost**: institutional research maintains the views and the catalog; a new metric is a reviewed change
@@ -288,7 +288,7 @@ Answer the same 20 questions through a catalog of governed metrics with compiled
 - Measure latency by stage and report its tail
 - Re-index a changed document incrementally and mark its stale vector
 
-#### [day4#three-operating-numbers] Three numbers decide whether Nibras can serve a whole university
+#### [day4#three-operating-numbers] Three numbers decide whether the assistant can serve a whole university
 
 *Cost, latency and freshness*
 
@@ -348,7 +348,7 @@ Cost per question is these counts times your provider's prices (set in the lab);
 
 *Checkpoint*
 
-**Question:** Nibras's retrieval p95 by stage: lexical 6 ms, dense 4 ms, fusion under 1 ms, query embedding 82 ms, rerank of the top 30 about 10,900 ms. The budget is 400 ms. What do you change first?
+**Question:** The assistant's retrieval p95 by stage: lexical 6 ms, dense 4 ms, fusion under 1 ms, query embedding 82 ms, rerank of the top 30 about 10,900 ms. The budget is 400 ms. What do you change first?
 
 - A. The reranker: shrink its depth, move it to a GPU, or drop it, and measure the quality cost
 - B. The fusion code
@@ -384,7 +384,7 @@ Measure tokens and cost per question for three pipelines, the 95th-percentile la
 
 *Diagnosing failures*
 
-- Students reported **20 wrong answers** from Nibras
+- Students reported **20 wrong answers** from the assistant
 - Each has a trace: the parsed text, the 50 candidates, the top 5 the model read, the answer
 - The question for each: which component lost the answer first?
 
@@ -426,6 +426,18 @@ Attribution of the 20 reported failures; it matches the component each failure w
 | generation | 3 | 9 |
 
 > **Progress, not passes.** Six fixed failures now reach the model with the right page; their recorded answers are still wrong because no model was re-run. One now fails at retrieval.
+
+#### [day4#context-recall-first] Read context recall first: while it is low, fix the retriever, not the model
+
+*The same ladder, three scores*
+
+| Score | The question it answers | Ladder steps | Fix when it is low |
+| --- | --- | --- | --- |
+| Context recall | Did the context hold the needed evidence? | parsing, retrieval, ranking | the retriever: parse, search, rerank, assemble |
+| Faithfulness | Is every claim of the answer supported by the context? | generation | the prompt, the citation rule, the model |
+| Answer relevance | Does the answer address the question asked? | generation | the prompt, or the question's rewrite |
+
+> **In Lab 4.4.** The answering page reached the model in 3 of 20 failures before the re-parse and 9 after. Faithfulness says nothing about the other failures: the model never read the evidence.
 
 #### [day4#diagnosis-in-the-capstone] The defence asks you to explain one failure by component
 
@@ -475,4 +487,4 @@ Attribute 20 reported failures to parsing, retrieval, ranking or generation from
 
 *Next*
 
-Build a retrieval layer for Nibras, or for a synthetic or public corpus you bring, and publish it as a public repository whose README reports metrics by language, leak and staleness tests, latency and cost per question. Then an eight-minute defence and four minutes of questions.
+Build a retrieval layer for the regulations assistant, or for a synthetic or public corpus you bring, and publish it as a public repository whose README reports metrics by language, leak and staleness tests, latency and cost per question. Then an eight-minute defence and four minutes of questions.

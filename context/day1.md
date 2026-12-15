@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -40,29 +40,29 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Compute recall at 10, reciprocal rank and nDCG at 10
 - Report retrieval quality by language and query type
 
-#### [day1#nibras-at-al-nuha] Nibras answers Al-Nuha University's students from 2,977 pages
+#### [day1#university-assistant] A public university's regulations assistant answers students from 2,977 pages
 
 *The case study for four days*
 
-- **Regulations** in Arabic and English, amended by circulars over five years
-- **Course pages and study plans** with tables, some of them scanned
-- **Service guides** and news, written for students
-- **A warehouse** of enrolments for statistical questions
+- **Regulations** in Arabic and English, amended by circulars
+- **Course pages and study plans**, some scanned
+- **Service guides** and news
+- **An enrolment warehouse** for statistics
 - Some pages are **Restricted**: staff only
 
-- **Your role.** You are the retrieval engineer. The model is not your job; what it reads is.
-- **The decision owner.** The vice-rector for digital transformation wants numbers before the pilot widens.
+- **Your role.** Retrieval engineer: not the model, but what it reads.
+- **The decision owner.** The vice-rector for digital transformation wants numbers first.
 
 #### [day1#retrieval-apart-from-answers] A good answer can hide bad retrieval, and the reverse
 
 *Why measure retrieval on its own*
 
 1. **Question** "How many absences before I am denied the final exam?"
-2. **Retrieval** the top 5 pages the model will read
-3. **Generation** the answer written from those pages
+2. **Retrieval** the top 5 pages
+3. **Generation** the answer from them
 
-- **Judging only answers.** A model can answer from memory with the page missing, or paraphrase a superseded rule fluently.
-- **Judging retrieval.** Was the page that answers it in the top 10, and how high? Cheap, repeatable, no model needed.
+- **Judging only answers.** A fluent answer can come from memory, or from a superseded rule.
+- **Judging retrieval.** Is the answering page in the top 10, and how high? Cheap and repeatable.
 
 #### [day1#graded-relevance] Relevance has degrees: grade it 0 to 3
 
@@ -87,15 +87,15 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 **396** judged pairs for 60 queries in test set v1
 
-> **The bias.** A new system that finds pages no pooled system found is scored as wrong on them. Add its top results to the pool before you compare.
+> **The bias.** A new system's unpooled pages score as wrong. Pool its top results before you compare.
 
 #### [day1#three-metrics] Recall, reciprocal rank and nDCG measure different failures
 
 *Three numbers, three questions*
 
-- **Recall at 10.** Of the relevant pages, how many are in the top 10? The model cannot read what is not there.
+- **Recall at 10.** Share of relevant pages in the top 10. The model cannot read what is missing.
 - **Reciprocal rank.** 1 over the rank of the first relevant page. Does the answer come first?
-- **nDCG at 10.** Rewards grade 3 above grade 1 and high ranks above low ones, scaled 0 to 1.
+- **nDCG at 10.** Rewards higher grades at higher ranks, scaled 0 to 1.
 
 ```python
 # file: Lab 1.1 · the gain of one ranking
@@ -128,18 +128,18 @@ nDCG@10 by query type on the right. Test set v1: 60 queries, 30 English and 30 A
 
 *What the outcome asks for*
 
-- **Version the test set**: v1 is frozen; new queries make v1.1, so old numbers stay comparable
-- **One file per run**: the ranking, the test-set version, the date, the settings
+- **Version the test set**: v1 is frozen; new queries make v1.1
+- **One file per run**: ranking, test-set version, date, settings
 - **Slices before averages**: an overall gain can be a loss on Arabic
-- **Small test sets are noisy**: a difference of 0.01 on 60 queries is not a finding
+- **Small sets are noisy**: 0.01 on 60 queries is not a finding
 
-> **For a Saudi university.** An assistant for Arabic speakers that is only measured in English has not been measured. Half of test set v1 is Arabic, and a third of that is Gulf dialect.
+> **For a Saudi university.** An Arabic assistant measured only in English has not been measured. Half of test set v1 is Arabic; a third of that is Gulf dialect.
 
 #### [day1#check-graded-judgements] Which change to the evaluation would you make first?
 
 *Checkpoint*
 
-**Question:** Nibras's search scores nDCG@10 0.47 overall. A colleague proposes a new embedding model that scores 0.49 on the same 60 queries, judged only on pages the old system found. What do you do first?
+**Question:** The assistant's search scores nDCG@10 0.47. A new embedding model scores 0.49 on the same 60 queries, judged only on pages the old system found. What do you do first?
 
 - A. Adopt it: 0.49 is higher than 0.47
 - B. Add the new model's top results to the pool, judge them, then compare by language
@@ -223,8 +223,8 @@ SELECT id, bm25(idx) FROM idx
 2. **2 · Light stem** strip ال, و, ب and common suffixes
 3. **3 · Index** the analysed words, not the raw text
 
-- **The classic bug.** Normalising the pages but not the query, or the reverse: every match fails silently.
-- **Light, not deep.** A root-based stemmer merges words with different meanings. Light stemming removes affixes only.
+- **The classic bug.** Normalising only one side: every match fails silently.
+- **Light, not deep.** Root stemming merges different meanings; light stemming removes affixes only.
 
 #### [day1#normalisation-gain] Normalisation lifts Arabic recall from 0.34 to 0.44 and dialect from 0.05 to 0.25
 
@@ -248,7 +248,7 @@ Recall at 10 on test set v1. nDCG@10 overall: 0.473 raw, 0.538 normalised. Query
 
 **Top result (weak example):** Article 36, lateness to an exam
 
-> **Takeaway.** اوقف دراستي means "postpone my study", but the regulation says تأجيل الدراسة. No spelling rule bridges that; other words can: the corpus's own, or a model of meaning.
+> **Takeaway.** اوقف دراستي means "postpone my study"; the regulation says تأجيل الدراسة. Other words bridge that: the corpus's own, or a model of meaning. Arabizi, Arabic typed in Latin letters, shares no script with the pages at all.
 
 #### [day1#vocabulary-gap] A word the index never saw matches nothing, however it is spelled
 
@@ -263,8 +263,8 @@ A student asks: ماده ما كملتها وش يكتبون بالسجل ("a co
 | ما | 7 |
 | كملت · يكتب · وش | 0 |
 
-- **What BM25 returns.** Circular 2024-090 first. Article 43, on the incomplete grade, is not in the top 10.
-- **How to read it.** The words that carry the question have a count of 0: the student and the regulation use different words.
+- **What BM25 returns.** Circular 2024-090 first; Article 43, on the incomplete grade, not in the top 10.
+- **How to read it.** The words that carry the question have a count of 0.
 
 #### [day1#rewrite-from-corpus] Rewrite into the corpus's own words, and keep only rewrites the index holds
 
@@ -276,18 +276,18 @@ A student asks: ماده ما كملتها وش يكتبون بالسجل ("a co
 | معلق | 0 | not in top 10 |
 | تقدير غير مكتمل | 16 · 10 · 1 | first |
 
-- **Take the target from the corpus**: a title or a heading, run through the same analyser
-- **Check it**: every added word occurs in the index, or the rewrite does nothing
+- **Take the target from the corpus**: a title or heading, analysed the same way
+- **Check it**: every added word must be in the index
 - **Add, do not replace**: keep the student's words
 - **Measure it** on the dialect slice and on the rest
 
-> **What goes wrong.** A rewrite that sounds right but uses words the corpus never uses fails silently: the ranking does not move.
+> **What goes wrong.** A rewrite in words the corpus never uses fails silently: the ranking does not move.
 
 #### [day1#check-normalisation] Why did Arabic recall not move?
 
 *Checkpoint*
 
-**Question:** The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. English is unchanged too. What is the most likely cause?
+**Question:** The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. What is the most likely cause?
 
 - A. BM25 cannot rank Arabic text
 - B. The Arabic queries are all in dialect
@@ -325,10 +325,10 @@ Run BM25 in SQLite full-text search on raw text and after your own Arabic normal
 
 - A model turns each page into **384 numbers**; the query too
 - Search is a **dot product** of the query with every page
-- **Multilingual** models put an Arabic question near an English answer
-- No word has to match: "drop a course" can find "withdrawal"
+- **Multilingual** models put Arabic questions near English answers
+- No word must match: "drop a course" finds "withdrawal"
 
-- **The two models of Lab 1.3.** **multilingual-e5-small** and **paraphrase-multilingual-MiniLM-L12-v2**: open weights, 384 dimensions, small enough for a laptop processor or a free Colab runtime.
+- **The two models of Lab 1.3.** **multilingual-e5-small** and **paraphrase-multilingual-MiniLM-L12-v2**: open weights, 384 dimensions, laptop-sized.
 
 #### [day1#model-card-prefixes] e5 expects "query:" and "passage:" in front of its inputs
 
@@ -357,11 +357,12 @@ model.encode("passage: " + page_text)
 | multilingual-e5-small | 0.375 | 0.639 | 0.401 | 0.07 |
 | multilingual MiniLM | 0.419 | 0.582 | 0.579 | 0.325 |
 | BM25 normalised (Lab 1.2) | 0.543 | 0.532 | 0.433 | 0.25 |
+| character 2- to 4-grams, no model | 0.558 | 0.513 | 0.395 | 0.26 |
 
-- **Unflattering and true.** On Arabic in standard spelling, normalised BM25 beats both models.
+- **Unflattering and true.** On Arabic, normalised BM25 and character n-grams, with no model, beat both models.
 - **Where dense helps.** e5 on English; MiniLM on dialect, the row BM25 could not fix.
 
-#### [day1#embedding-cost] Embedding the corpus takes minutes; each query adds tens of milliseconds
+#### [day1#embedding-cost] Embed the corpus once, offline, in minutes; each query adds tens of milliseconds online
 
 *What embedding costs*
 
@@ -369,7 +370,7 @@ model.encode("passage: " + page_text)
 - **82 ms** e5 query embedding, 95th percentile
 - **252 ms** MiniLM query embedding, 95th percentile
 
-Measured once when the supplied vectors were made: 300 pages in 44.1 s (e5) and 27.4 s (MiniLM), on a shared laptop. Your Colab numbers will differ; the ratio between indexing and querying will not.
+Measured on a shared laptop: 300 pages in 44.1 s (e5), 27.4 s (MiniLM). Your numbers will differ; the ratio will not.
 
 #### [day1#one-model-per-index] Half-way through a model change, search sees only the pages already re-embedded
 
@@ -385,18 +386,18 @@ Measured once when the supplied vectors were made: 300 pages in 44.1 s (e5) and 
 - **0.70 to 0.89** cosine of one e5 query with e5 pages
 - **−0.15 to 0.09** the same query with MiniLM pages
 
-> **What goes wrong.** Both models give 384 numbers, so a mixed index raises no error. The old pages simply never compete.
+> **What goes wrong.** Both models give 384 numbers, so a mixed index raises no error; old pages never compete.
 
 #### [day1#migrate-by-reembedding] A new model means a new index: re-embed everything, then switch queries and pages together
 
 *The procedure*
 
-1. **1 · Build beside** embed the whole corpus with the new model into a second index
+1. **1 · Build beside** re-embed every page into a second index
 2. **2 · Measure** the test set by language on the new index
-3. **3 · Switch together** query model and index in one step; keep the old one to roll back
+3. **3 · Switch together** query model and index at once; keep the old to roll back
 
-- **Record the model.** Store the model's name with the index and refuse a query vector from any other.
-- **Plan the time.** The full re-embedding is the cost of the change: 7.3 minutes here, much longer at a million pages.
+- **Record the model.** Store its name with the index; refuse query vectors from any other.
+- **Plan the time.** Re-embedding everything is the cost: 7.3 minutes here, far longer at a million pages.
 
 #### [day1#exact-or-approximate] Exact search compares with every page; HNSW walks a graph of neighbours
 
@@ -454,9 +455,9 @@ Embed a 300-page sample with two open multilingual models, load the supplied ful
 *Hybrid search*
 
 - **BM25 finds.** Course codes, circular numbers, article numbers, exact names: "CSC 301", "2025-118".
-- **Dense finds.** Paraphrases, everyday words, the other language: "drop a course", a question in English about an Arabic page.
+- **Dense finds.** Paraphrases, everyday words, the other language: "drop a course".
 
-> **The idea.** Run both, then merge the two rankings into one. The question is how to merge two lists whose scores are on different scales.
+> **Run both and merge.** An identifier has no meaning to embed, and "14 days" sits close to "41 days": exact words need exact matching. The question is how to merge two rankings.
 
 #### [day1#score-scales] BM25 scores run from 0.3 to 28; cosine scores from 0.78 to 0.93
 
@@ -470,7 +471,7 @@ Embed a 300-page sample with two open multilingual models, load the supplied ful
 | Weighted score fusion | nDCG@10 |
 | --- | --- |
 | alpha 0.3 | 0.570 |
-| alpha 0.5 | 0.566 |
+| alpha 0.5 | 0.569 |
 | alpha 0.7 | 0.556 |
 
 > **What goes wrong.** Add raw scores and BM25 decides everything. Normalise them and you add a weight to tune, and it moves with every corpus change.
@@ -499,12 +500,12 @@ def rrf(rankings, k=60):
 
 *The second stage*
 
-1. **1 · First stage** BM25 and dense, fused: top 30 in milliseconds
-2. **2 · Rerank** a model scores each (query, page) pair: 30 model calls
+1. **1 · First stage** fused top 30, in milliseconds
+2. **2 · Rerank** one model call per (query, page) pair
 3. **3 · Top 5** what the generator reads
 
-- **Why it is better.** It sees both texts at once, so it can judge whether the page answers this question.
-- **Why it is slow.** One forward pass per candidate, every query. Nothing can be computed ahead.
+- **Why it is better.** It reads both texts at once and judges whether the page answers the question.
+- **Why it is slow.** One pass per candidate per query; nothing is computed ahead.
 
 #### [day1#day1-results-table] Reranking gains the most and costs a hundred times the latency
 
@@ -530,15 +531,15 @@ Latency includes the query embedding (measured once) and, for the last row, rera
 | depth 20 · 7.3 s | 0.633 |
 | depth 30 · 11.0 s | 0.633 |
 
-nDCG@10 overall by rerank depth, with the p95 latency of reranking on the laptop. Without a reranker: 0.570.
+nDCG@10 by rerank depth, with p95 rerank latency on the laptop. No reranker: 0.570.
 
-> **Takeaway.** Set the latency budget first, then pick the deepest rerank that fits it.
+> **Takeaway.** Set the latency budget, then the deepest rerank that fits.
 
-#### [day1#check-reranker-decision] Should Nibras ship the reranker?
+#### [day1#check-reranker-decision] Should the assistant ship the reranker?
 
 *Checkpoint*
 
-**Question:** Retrieval for Nibras must answer within 400 ms at the 95th percentile. Reranking the top 30 raises nDCG@10 from 0.570 to 0.633 and takes 11 s at p95 on the current servers, which have no GPU. What do you recommend?
+**Question:** Retrieval must answer within 400 ms at p95. Reranking the top 30 raises nDCG@10 from 0.570 to 0.633 and takes 11 s at p95 on the current servers, which have no GPU. What do you recommend?
 
 - A. Ship it: quality matters more than speed
 - B. Ship it with a rerank depth of 5
@@ -564,11 +565,11 @@ Fuse lexical and dense rankings, add a reranker on the fused top 30 and report t
 *Day 1 · wrap-up*
 
 - **Measure retrieval alone.** A versioned test set with graded judgements, reported by language and query type.
-- **Arabic needs analysis.** Normalise both sides. It lifted Arabic recall from 0.34 to 0.44; dialect needs other words, not other spellings.
+- **Arabic needs analysis.** Normalise both sides: Arabic recall 0.34 to 0.44. Dialect needs other words.
 - **Gain and latency in one row.** Fusion is nearly free; reranking gains most and may not fit the budget.
 
 #### [day1#next] Day 2: Prepare the corpus
 
 *Next*
 
-Tomorrow the problems move upstream: scanned pages that parse to nothing, tables cut in half, rules amended by circulars, and pages a student must never see. Unfinished labs can be finished at home; each one starts from a supplied state.
+Tomorrow the problems move upstream: scanned pages that parse to nothing, tables cut in half, amended rules, and pages a student must never see. Each lab starts from a supplied state, so unfinished ones can be finished at home.

@@ -1,4 +1,4 @@
-"""Nibras's search tools and the scripted stand-in model of Day 3 (import nibras_tools as T).
+"""The regulations assistant's search tools and the scripted stand-in model of Day 3 (import assistant_tools as T).
 
 The tools are the reference versions of what Lab 3.1 asks you to write. The stand-in functions are
 not a model: they are short scripts that follow the same steps a model is asked to follow (pick a
@@ -13,7 +13,7 @@ import re
 
 import numpy as np
 
-import nuha as U
+import university as U
 
 PUBLIC = [p for p in U.public_pages()]
 BY_PATH = {p["path"]: p for p in PUBLIC}
@@ -180,42 +180,63 @@ def standin_decide(question: str, notes: list, final: bool = False) -> dict:
     return {"answer": "I could not find it."}
 
 
-# --------------------------------------------------------------------------- tools that return a lot (Lab 3.3)
+# --------------------------------------------------------------------------- the reader of Lab 3.3
 
-COURSE_PAGES = [p for p in PUBLIC if p["type"] == "course" and p["lang"] == "en"]
-PROG_PREFIX = {p[0]: p[4] for p in __import__("nuha_content").PROGRAMMES}
-
-
-def list_courses(programme: str = "", college: str = "") -> str:
-    """Every course page of a programme (by id, such as "CS") or of a college (by id, such as "ENG"), in full.
-    The result is large."""
-    if programme:
-        pre = PROG_PREFIX.get(programme.upper(), "")
-        rows = [p for p in COURSE_PAGES if p["title"].startswith(pre + " ")]
-    else:
-        rows = [p for p in COURSE_PAGES if p["college"] == college.upper()]
-    return "\n\n".join(p["text"] for p in rows)
+READER = {"head": 600, "tail": 300, "skim_words": 20, "margin": 0.8, "min_score": 3.0}
+_IDF: dict = {}
 
 
-def standin_count(question: str, history: list) -> dict:
-    """Scripted stand-in for Lab 3.3: fetch the list, then count in what it can see (or grep the file)."""
-    import nuha_content as C
-    pattern = "Prerequisite: none" if "no prerequisite" in question else ("Credit hours: 4" if "4 credit" in question else "Credit hours: 1")
-    if not history:
-        prog = next((p[0] for p in C.PROGRAMMES if f"the {p[2]} programme" in question), "")
-        col = next((c[0] for c in C.COLLEGES if c[1] in question), "")
-        return {"tool": "list_courses", "args": {"programme": prog} if prog else {"college": col}}
-    last = history[-1]
-    if last["tool"] == "list_courses":
-        try:
-            stub = json.loads(last["result"])
-        except json.JSONDecodeError:
-            stub = None
-        if isinstance(stub, dict) and "file" in stub:
-            return {"tool": "grep_file", "args": {"file": stub["file"], "pattern": pattern}}
-        return {"answer": f"{last['result'].count(pattern)} courses."}
-    found = json.loads(last["result"])
-    return {"answer": f"{found['count']} courses."}
+def passage_text(pid: str) -> str:
+    """The text of one page as a passage of a context: its title, then its text."""
+    p = U.page(pid)
+    return p["title"] + "\n" + p["text"]
+
+
+def _idf() -> dict:
+    if not _IDF:
+        import math
+        df: dict = {}
+        for p in PUBLIC:
+            for w in set(U.analyse(p["title"] + " " + p["text"])):
+                df[w] = df.get(w, 0) + 1
+        _IDF.update({w: math.log(len(PUBLIC) / (1 + d)) for w, d in df.items()})
+    return _IDF
+
+
+def standin_reader(question: str, pids: list[str]) -> str | None:
+    """Scripted stand-in for Lab 3.3: which passage of a context would a reader answer from?
+
+    Not a model. It is written after the published finding that language models use information at
+    the start and the end of a long context better than in the middle (Liu et al., Lost in the Middle,
+    TACL 2024). It reads the first 600 and the last 300 estimated tokens of the context in full and
+    only the title and first 20 words of every passage in between. It scores each passage by the rare
+    question words it read (BM25-style weights), and answers from the EARLIEST passage that scores at
+    least 80% of the best, which is how a reader leans on what comes first. Below a score of 3 it
+    answers nothing. Returns the page id it answers from, or None. Numbers measured with it describe
+    this script; run the lab with a key to measure a model."""
+    if not pids:
+        return None
+    texts = [passage_text(p) for p in pids]
+    sizes = [U.count_tokens(t) for t in texts]
+    total, start, scored = sum(sizes), 0, []
+    terms, idf = set(U.analyse(question)), _idf()
+    for pid, text, n in zip(pids, texts, sizes):
+        end = start + n
+        full = start < READER["head"] or end > total - READER["tail"]
+        seen = text if full else " ".join(text.split()[: READER["skim_words"]])
+        scored.append((sum(idf.get(w, 0.0) for w in terms & set(U.analyse(seen))), pid))
+        start = end
+    best = max(s for s, _ in scored)
+    if best < READER["min_score"]:
+        return None
+    return next(pid for s, pid in scored if s >= READER["margin"] * best)
+
+
+def near_duplicate(a: str, b: str, threshold: float = 0.8) -> bool:
+    """True when two passages share at least `threshold` of their word pairs (Jaccard), as in Lab 2.3."""
+    wa, wb = U.analyse(a), U.analyse(b)
+    sa, sb = set(zip(wa, wa[1:])), set(zip(wb, wb[1:]))
+    return len(sa & sb) / max(1, len(sa | sb)) >= threshold
 
 
 # --------------------------------------------------------------------------- relationship questions (Lab 3.4)

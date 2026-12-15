@@ -1,4 +1,4 @@
--- The semantic layer of the Al-Nuha warehouse: governed views, kept under version control.
+-- The semantic layer of the university warehouse: governed views, kept under version control.
 -- Owner: the institutional research unit. A change here is reviewed like code.
 
 CREATE OR REPLACE VIEW enrolment_facts AS

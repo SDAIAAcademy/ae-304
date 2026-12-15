@@ -1,7 +1,7 @@
-"""Helpers shared by the AE-304 labs (import nuha as U).
+"""Helpers shared by the AE-304 labs (import university as U).
 
-The case study is Al-Nuha University and the retrieval layer of Nibras, its regulations
-assistant. Everything here is plain Python you could write yourself: loading the data, Arabic
+The case study is a public university with six colleges (the case organisation) and the retrieval
+layer of its regulations assistant. Everything here is plain Python you could write yourself: loading the data, Arabic
 normalisation, SQLite full-text search, vector search over supplied vectors, metrics, a token
 estimate, a cached call to a free hosted model with a scripted stand-in, and the warehouse.
 Nothing downloads a model.
