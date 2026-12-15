@@ -7,11 +7,11 @@
 #
 # Day 4 · Session 4 (Diagnosing failures by component) · 25 min.
 #
-# Students reported 20 wrong answers from Nibras. "The model is bad" is not a diagnosis. Each failure is
-# attributed to the first component that lost the answer: parsing (the fact is not in the parsed text),
-# retrieval (the page is not among the candidates), ranking (it is a candidate but not in the top 5) or
-# generation (it was in the top 5 and the answer still missed it). Then you fix the weakest component and
-# measure again.
+# Students reported 20 wrong answers from the regulations assistant. "The model is bad" is not a
+# diagnosis. Each failure is attributed to the first component that lost the answer: parsing (the fact
+# is not in the parsed text), retrieval (the page is not among the candidates), ranking (it is a
+# candidate but not in the top 5) or generation (it was in the top 5 and the answer still missed it).
+# Then you fix the weakest component and measure again.
 #
 # **Reference state.** `data/diagnosis/failures.jsonl`: for each failure the question, the page that answers
 # it, the words the answer needs, the parsed text that was indexed, the 50 candidates, the top 5 and the
@@ -37,7 +37,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -47,7 +47,7 @@ import unicodedata
 import numpy as np
 import pandas as pd
 
-import nuha as U
+import university as U
 
 FAILS = U.jsonl("diagnosis/failures.jsonl")
 PUBLIC_PAGES = U.public_pages()

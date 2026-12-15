@@ -13,7 +13,7 @@
 # the ten dialect queries.
 #
 # **Reference state.** The corpus (`data/corpus/`) and test set v1. Nothing from Lab 1.1: the metrics come
-# from `nuha`.
+# from `university`.
 #
 # **Tasks**
 # - [ ] 1 · FTS5 on raw text: the baseline again (4')
@@ -35,7 +35,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -47,7 +47,7 @@ import unicodedata
 
 import pandas as pd
 
-import nuha as U
+import university as U
 
 PAGES = U.public_pages()
 QUERIES, QRELS = U.testset("v1")

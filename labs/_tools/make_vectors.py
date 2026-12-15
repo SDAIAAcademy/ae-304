@@ -24,7 +24,7 @@ import numpy as np
 
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
-import nuha as U  # noqa: E402
+import university as U  # noqa: E402
 
 VEC = U.VEC
 QUERY_FILES = ["testset/v1/queries.jsonl", "agent/tool_questions.jsonl", "agent/multistep.jsonl", "agent/large_questions.jsonl",

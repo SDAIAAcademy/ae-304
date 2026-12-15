@@ -13,7 +13,7 @@
 # plans, expose three graph queries as tools, and answer ten relationship questions with and without it.
 #
 # **The model.** A free hosted model with a key; otherwise the scripted stand-in: without the graph it
-# follows prerequisites page by page (`nibras_tools.standin_without_graph`, at most six searches); with the
+# follows prerequisites page by page (`assistant_tools.standin_without_graph`, at most six searches); with the
 # graph it makes one graph call.
 #
 # **Reference state.** `data/graph/courses.jsonl` (368 courses with credits and prerequisites, extracted
@@ -39,7 +39,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -49,14 +49,14 @@ import re
 import networkx as nx
 import pandas as pd
 
-import nuha as U
-import nibras_tools as T
+import university as U
+import assistant_tools as T
 
 COURSES = U.jsonl("graph/courses.jsonl")
 PLANS = U.jsonl("graph/plans.jsonl")
 COLLEGES = U.jsonl("graph/colleges.jsonl")
 QS = U.jsonl("graph/relationship_questions.jsonl")
-SYSTEM = "You are Nibras. Answer from the tools only. List every course code the answer needs."
+SYSTEM = "You help students. Answer from the tools only. List every course code the answer needs."
 print(U.model_mode(), "|", len(COURSES), "courses |", len(QS), "questions")
 
 # %% [markdown]

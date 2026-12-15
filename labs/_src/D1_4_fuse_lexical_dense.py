@@ -34,7 +34,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -44,7 +44,7 @@ import time
 import numpy as np
 import pandas as pd
 
-import nuha as U
+import university as U
 
 PAGES = U.pages()
 PUBLIC = np.array([U.labels()[p["page_id"]][0] == "Public" for p in PAGES])
@@ -198,8 +198,8 @@ print(f"reranking adds {gain:+.3f} nDCG@10 on Arabic queries for {T['rerank_30_p
 U.check(len(RESULTS) == 4, "four methods in the results table")
 
 # %% [markdown]
-# 🔍 Nibras answers in a chat; the model's reply takes seconds. Is the reranker's cost visible to a student?
-# Would it be in an autocomplete box?
+# 🔍 The regulations assistant answers in a chat; the model's reply takes seconds. Is the reranker's cost
+# visible to a student? Would it be in an autocomplete box?
 
 # %% [markdown]
 # ## ✱ Stretch · The rerank depth that fits a latency budget

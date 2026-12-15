@@ -1,4 +1,4 @@
-"""Write the synthetic data of the Al-Nuha University case study into labs/data/.
+"""Write the synthetic data of the university case study into labs/data/.
 
     uv run python prepare_data.py
 
@@ -17,7 +17,7 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
-import nuha_content as C
+import university_content as C
 
 SEED = 304
 LABS = Path(__file__).resolve().parent

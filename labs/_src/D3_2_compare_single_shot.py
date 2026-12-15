@@ -13,7 +13,7 @@
 # count accuracy, searches and tokens.
 #
 # **The model.** The loop is yours. Deciding the next search is the model's job: a free hosted model with a
-# key, otherwise the scripted stand-in `nibras_tools.standin_decide`, which follows the decomposition a
+# key, otherwise the scripted stand-in `assistant_tools.standin_decide`, which follows the decomposition a
 # model is asked to follow. The notebook says which one ran.
 #
 # **Reference state.** The Public corpus and `data/agent/multistep.jsonl` (15 questions; the first ten
@@ -38,7 +38,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -46,8 +46,8 @@ import json
 
 import pandas as pd
 
-import nuha as U
-import nibras_tools as T
+import university as U
+import assistant_tools as T
 
 QS = U.jsonl("agent/multistep.jsonl")
 TEN = QS[:10]

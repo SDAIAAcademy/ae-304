@@ -35,7 +35,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -44,7 +44,7 @@ import re
 
 import pandas as pd
 
-import nuha as U
+import university as U
 
 PLANS = {f.stem.upper(): f.read_text(encoding="utf-8") for f in sorted((U.DATA / "plans").glob("*.md"))}
 QS = U.jsonl("plans/table_questions.jsonl")
@@ -164,8 +164,8 @@ for q in QS[:6]:
 # %% [markdown]
 # ## 5 · The recommendation (3')
 #
-# ✏️ **Exercise** · Write the recommendation for Nibras's index in two sentences: which chunking, and the
-# condition under which you would revisit it. Save it with the numbers.
+# ✏️ **Exercise** · Write the recommendation for the regulations assistant's index in two sentences: which
+# chunking, and the condition under which you would revisit it. Save it with the numbers.
 
 # %%
 try:
@@ -200,7 +200,7 @@ except NotImplementedError:
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. A window holds the row "MTH 301 | 3 | MTH 212" but not the heading. What can Nibras say?
+# 1. A window holds the row "MTH 301 | 3 | MTH 212" but not the heading. What can the assistant say?
 #    <details><summary>Answer</summary>The credit hours and the prerequisite, not the semester: the fact that answers the question is in another chunk.</details>
 # 2. Why write the plan title into every chunk instead of keeping it as metadata only?
 #    <details><summary>Answer</summary>The ranker and the model read text; a chunk that names its plan matches "the Mathematics plan" in a query.</details>

@@ -25,7 +25,7 @@
     {
       "id": "re-lo1-which-metric",
       "type": "single",
-      "prompt": "Nibras's generator reads only the first page it retrieves. Which metric tells the retrieval engineer most directly how often that page is relevant?",
+      "prompt": "The regulations assistant's generator reads only the first page it retrieves. Which metric tells the retrieval engineer most directly how often that page is relevant?",
       "options": [
         "Recall at 10",
         "nDCG at 10",
@@ -158,7 +158,7 @@
     {
       "id": "re-lo2-rewrite-vocabulary",
       "type": "single",
-      "prompt": "Students ask Nibras \"متى ينزل الراتب\" about their monthly allowance, and normalised BM25 returns no page at all. The service guide calls the allowance \"المكافأة الشهرية\". Which change should the retrieval engineer make?",
+      "prompt": "Students ask the regulations assistant \"متى ينزل الراتب\" about their monthly allowance, and normalised BM25 returns no page at all. The service guide calls the allowance \"المكافأة الشهرية\". Which change should the retrieval engineer make?",
       "options": [
         "Replace \"الراتب\" with \"المكافأة\" in every query that contains it",
         "Add a rewrite proposed by a language model, without looking at the index",
@@ -178,7 +178,7 @@
     {
       "id": "re-lo2-model-change",
       "type": "single",
-      "prompt": "Nibras's page vectors come from embedding model A. A colleague of the retrieval engineer proposes switching the queries to model B today and re-embedding the pages with B at 10% a night, since both models give 768 numbers. What will search do during those ten nights?",
+      "prompt": "The regulations assistant's page vectors come from embedding model A. A colleague of the retrieval engineer proposes switching the queries to model B today and re-embedding the pages with B at 10% a night, since both models give 768 numbers. What will search do during those ten nights?",
       "options": [
         "Return almost only the pages that are already re-embedded with B",
         "Rank every page a little worse until the move is complete",
@@ -278,7 +278,7 @@
     {
       "id": "re-lo4-prefilter",
       "type": "single",
-      "prompt": "Nibras retrieves the top 10 and then removes pages the student may not see. For some queries the student gets 2 results. What fixes it without leaking?",
+      "prompt": "The regulations assistant retrieves the top 10 and then removes pages the student may not see. For some queries the student gets 2 results. What fixes it without leaking?",
       "options": [
         "Filter by role and classification before ranking, so the top 10 come from allowed pages only",
         "Retrieve the top 100 and filter after",
@@ -298,7 +298,7 @@
     {
       "id": "re-lo4-validity",
       "type": "single",
-      "prompt": "Circular 2026-140 lowers the maximum study load from 20 to 18 hours, effective 1 January 2027. Today is 1 November 2026. What should Nibras answer?",
+      "prompt": "Circular 2026-140 lowers the maximum study load from 20 to 18 hours, effective 1 January 2027. Today is 1 November 2026. What should the regulations assistant answer?",
       "options": [
         "18 hours, since the circular is the newest text",
         "Both values, and let the student choose",
@@ -351,7 +351,7 @@
     {
       "id": "re-lo5-tool-choice",
       "type": "single",
-      "prompt": "A student asks Nibras how many circulars the university issued in 2025. Which tool is the cheapest that answers it?",
+      "prompt": "A student asks the regulations assistant how many circulars the university issued in 2025. Which tool is the cheapest that answers it?",
       "options": [
         "Vector search for \"circulars of 2025\"",
         "Keyword search for \"2025\"",
@@ -391,7 +391,7 @@
     {
       "id": "re-lo5-context-budget",
       "type": "single",
-      "prompt": "A model's context window holds 128,000 tokens. Why does Nibras assemble a context of about 900 tokens for each question?",
+      "prompt": "A model's context window holds 128,000 tokens. Why does the regulations assistant assemble a context of about 900 tokens for each question?",
       "options": [
         "The model cannot read more than 900 tokens of Arabic text in one call",
         "Weak passages distract the model and are paid for on every call",

@@ -40,7 +40,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -51,7 +51,7 @@ import pandas as pd
 import sqlglot
 from sqlglot import exp
 
-import nuha as U
+import university as U
 
 DB = U.warehouse()
 CAT = U.semantic_layer(DB)
@@ -228,7 +228,7 @@ def memo() -> str:
     # BEGIN SOLUTION
     f, s = COMPARE.iloc[0], COMPARE.iloc[1]
     return (f"# Decision: statistical questions go through the semantic layer\n\n"
-            f"**Decision.** Nibras answers statistical questions only through the governed metrics, with validated SQL. Free text-to-SQL is not shipped.\n\n"
+            f"**Decision.** The regulations assistant answers statistical questions only through the governed metrics, with validated SQL. Free text-to-SQL is not shipped.\n\n"
             f"**Evidence.** On 20 questions with reference answers, free text-to-SQL scored {f['execution accuracy']:.2f} execution accuracy "
             f"with {f['wrong and confident']} confident wrong numbers; the semantic layer scored {s['execution accuracy']:.2f}, "
             f"refused {s['refused']} and gave {s['wrong and confident']} confident wrong numbers ({U.model_mode()} model).\n\n"

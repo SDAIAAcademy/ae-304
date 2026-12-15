@@ -37,7 +37,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -48,7 +48,7 @@ import faiss
 import numpy as np
 import pandas as pd
 
-import nuha as U
+import university as U
 
 PAGES = U.pages()
 POS = {p["page_id"]: i for i, p in enumerate(PAGES)}
@@ -170,8 +170,8 @@ except NotImplementedError:
 
 # %% [markdown]
 # 🔍 A vector means something only next to vectors from the same model. What must happen to the 2,977
-# page vectors on the day Nibras changes its query model, and what should the index store so that a
-# mismatch is caught before a query runs?
+# page vectors on the day the regulations assistant changes its query model, and what should the index
+# store so that a mismatch is caught before a query runs?
 
 # %% [markdown]
 # ## 4 · An HNSW index: recall against exact, size, latency (6')
@@ -234,7 +234,7 @@ print(RESULTS.to_string(index=False))
 (U.lab_dir("D1_3") / "results.json").write_text(RESULTS.to_json(orient="records"))
 
 # %% [markdown]
-# 🔍 Which model would you ship for Nibras, and what would change your mind: a better score on one
+# 🔍 Which model would you ship for the assistant, and what would change your mind: a better score on one
 # language, or a lower latency?
 
 # %% [markdown]
@@ -270,7 +270,7 @@ except NotImplementedError:
 #    <details><summary>Answer</summary>Overlap depends on the graph settings and the corpus; measure it again at the real size.</details>
 # 3. Which part of the latency does an approximate index not touch?
 #    <details><summary>Answer</summary>The query embedding, which is most of it here.</details>
-# 4. Nibras moves to a new embedding model. Can the old page vectors stay while new pages get new ones?
+# 4. The assistant moves to a new embedding model. Can the old page vectors stay while new pages get new ones?
 #    <details><summary>Answer</summary>No: queries and pages must come from one model. Re-embed the whole corpus into a new index, record the model's name with it, and switch the queries over only when it is complete.</details>
 #
 # **Carry forward.** `artifacts/D1_3/results.json`: two more rows of the results table.

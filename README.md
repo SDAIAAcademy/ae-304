@@ -39,7 +39,7 @@ Participants build and measure the retrieval layer of a language model system fo
 
 ## Case study
 
-**Al-Nuha University (جامعة النُّهى)**, a fictional public university with six colleges, is piloting **Nibras (نبراس)**, an assistant that answers students and staff from its regulations, circulars, course pages, study plans, service guides and an enrolment warehouse. Participants work as the retrieval engineer who must show the vice-rector for digital transformation, with numbers, what Nibras reads and why it answers wrongly when it does.
+The case organisation is a fictional public university with six colleges (جامعة حكومية من ست كليات). It is piloting a regulations assistant (مساعد لوائح الجامعة) that answers students and staff from its regulations, circulars, course pages, study plans, service guides and an enrolment warehouse. Participants work as the retrieval engineer who must show the vice-rector for digital transformation, with numbers, what the assistant reads and why it answers wrongly when it does.
 
 All data is synthetic and generated with a fixed seed by `labs/prepare_data.py`: 2,977 pages in Arabic and English (with Gulf-dialect queries, simulated scans, superseded rules, near-duplicate circulars and staff-only pages), a test set of 60 queries with graded judgements, and a warehouse of 6,967 students and 162,600 enrolments. No real person or record is in it. Vectors for the corpus are supplied, so no lab downloads a model on a laptop.
 

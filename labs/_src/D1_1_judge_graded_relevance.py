@@ -7,11 +7,11 @@
 #
 # Day 1 · Session 1 (Retrieval is measured on its own) · 25 min.
 #
-# Nibras, the regulations assistant of Al-Nuha University, can only answer from what its retrieval
-# layer finds. Before changing any search, you measure it. You judge the relevance of pooled results
-# for 40 bilingual queries yourself, compare your grades with the reference judgements of test set v1,
-# then score the supplied baseline with recall at 10, reciprocal rank and discounted cumulative gain,
-# by language and by query type.
+# The regulations assistant of a public university with six colleges (the case organisation) can only
+# answer from what its retrieval layer finds. Before changing any search, you measure it. You judge the
+# relevance of pooled results for 40 bilingual queries yourself, compare your grades with the reference
+# judgements of test set v1, then score the supplied baseline with recall at 10, reciprocal rank and
+# discounted cumulative gain, by language and by query type.
 #
 # **AI-off.** The judgements and the metric functions are done without an AI assistant.
 #
@@ -38,7 +38,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -47,7 +47,7 @@ import math
 
 import pandas as pd
 
-import nuha as U
+import university as U
 
 QUERIES, QRELS = U.testset("v1")
 POOLS = U.jsonl("testset/v1/pools.jsonl")
@@ -59,7 +59,7 @@ print(len(QUERIES), "queries |", sum(len(g) for g in QRELS.values()), "judged pa
 #
 # A query is judged against each page in its **pool**: the top results of several systems, so that
 # no single system decides what gets judged. The grade answers one question: *would this page let
-# Nibras answer the query?*
+# the assistant answer the query?*
 #
 # | Grade | Meaning |
 # |---|---|

@@ -7,13 +7,13 @@
 #
 # Day 3 · Session 1 (Search as tools for an agent) · 25 min.
 #
-# Instead of one search before every answer, Nibras can choose: list the files of a folder (cheap, names
-# only), search by keyword, or search by meaning. You write the three tools with descriptions that tell a
-# model when to use each, run 15 questions through a small agent loop, and read in the traces which tool
-# it picked, how many calls it made and whether it answered.
+# Instead of one search before every answer, the regulations assistant can choose: list the files of a
+# folder (cheap, names only), search by keyword, or search by meaning. You write the three tools with
+# descriptions that tell a model when to use each, run 15 questions through a small agent loop, and read
+# in the traces which tool it picked, how many calls it made and whether it answered.
 #
 # **The model.** With `OPENROUTER_API_KEY` set, a free hosted model chooses the tools. Without a key (or
-# with `AE304_STANDIN=1`) a scripted stand-in (`nibras_tools.standin_pick`) follows the same loop: it picks
+# with `AE304_STANDIN=1`) a scripted stand-in (`assistant_tools.standin_pick`) follows the same loop: it picks
 # the cheapest tool that fits, reads one result and answers. The notebook says which one ran.
 #
 # **Reference state.** The Public corpus, `data/agent/tool_questions.jsonl` (15 questions, the tool that
@@ -38,7 +38,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -46,13 +46,13 @@ import json
 
 import pandas as pd
 
-import nuha as U
-import nibras_tools as T
+import university as U
+import assistant_tools as T
 
 QS = U.jsonl("agent/tool_questions.jsonl")
 print(U.model_mode(), "|", len(QS), "questions |", len(T.BY_PATH), "Public files")
-SYSTEM = ("You are Nibras, the regulations assistant of Al-Nuha University. Answer from the tools only. "
-          "Prefer the cheapest tool that can answer. Quote the numbers you found.")
+SYSTEM = ("You are the regulations assistant of a public university with six colleges. Answer from the tools "
+          "only. Prefer the cheapest tool that answers. Quote the numbers you found.")
 
 # %% [markdown]
 # ## 1 · The file tree, and listing it (5')

@@ -7,10 +7,11 @@
 #
 # Day 4 · Session 3 (Cost, latency and freshness) · 25 min.
 #
-# Three numbers decide whether Nibras's retrieval layer can run for a whole university: what one question
-# costs, how slow the slowest questions are, and how long a new circular takes to become searchable. You
-# measure tokens and cost per question for three pipelines, the 95th-percentile latency of each stage of the
-# retrieval layer, and the time to re-index after one circular changes, in full and incrementally.
+# Three numbers decide whether the regulations assistant's retrieval layer can run for a whole university:
+# what one question costs, how slow the slowest questions are, and how long a new circular takes to become
+# searchable. You measure tokens and cost per question for three pipelines, the 95th-percentile latency of
+# each stage of the retrieval layer, and the time to re-index after one circular changes, in full and
+# incrementally.
 #
 # **Reference state.** The corpus, test set v1, the supplied vectors, the Day 4 questions, and
 # `U.timings()` (embedding and reranking times measured once on a laptop processor). No model is called:
@@ -36,7 +37,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -46,7 +47,7 @@ import time
 import numpy as np
 import pandas as pd
 
-import nuha as U
+import university as U
 
 PAGES = U.public_pages()
 ALL = U.pages()
@@ -71,7 +72,7 @@ print(len(PAGES), "Public pages | prices per million tokens:", PRICE_IN, PRICE_O
 # prompts, output tokens, and the cost per question and per 10,000 questions at `PRICE_IN` and `PRICE_OUT`.
 
 # %%
-SYSTEM = "You are Nibras, the regulations assistant of Al-Nuha University. Answer from the pages and cite them."
+SYSTEM = "You are the regulations assistant of a public university. Answer only from the retrieved pages and cite them."
 rag_prompts = [SYSTEM + q["text"] + " ".join(U.page(i)["text"] for i, _ in U.fts_query(LEX, q["text"], 5)) for q in QUERIES]
 DB = U.warehouse()
 schema = "\n".join(f"TABLE {t} (" + ", ".join(f"{c[0]} {c[1]}" for c in DB.sql(f"DESCRIBE {t}").fetchall()) + ")" for (t,) in DB.sql("SHOW TABLES").fetchall())
@@ -200,7 +201,7 @@ print(json.dumps(REVIEW["freshness"], indent=1))
 # %% [markdown]
 # ## ✱ Stretch · A latency budget per stage
 #
-# Nibras's budget for retrieval is 400 ms at p95. Which stages would you cut or move first, and which
+# The assistant's budget for retrieval is 400 ms at p95. Which stages would you cut or move first, and which
 # number from Day 1 tells you what that costs in quality?
 
 # %%

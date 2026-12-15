@@ -20,7 +20,7 @@ LABS = Path(__file__).resolve().parents[1]
 os.chdir(LABS)
 sys.path.insert(0, str(LABS))
 
-import nuha as U  # noqa: E402
+import university as U  # noqa: E402
 
 
 def grams(text: str) -> Counter:

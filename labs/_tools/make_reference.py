@@ -15,7 +15,7 @@ import numpy as np
 
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
-import nuha as U  # noqa: E402
+import university as U  # noqa: E402
 
 
 def main():

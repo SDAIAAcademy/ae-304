@@ -6,9 +6,9 @@
 
 <section class="slide" id="review-day1" data-lo="LO2">
   <div class="kicker">Review of Day 1</div>
-  <h2>Which query rewrite should Nibras keep?</h2>
+  <h2>Which query rewrite should the regulations assistant keep?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">A student writes in Gulf dialect, <span class="ar">ابي اجمد الترم</span> ("I want to freeze the term"). BM25 returns nothing about postponing study. The regulation's heading is <span class="ar">تأجيل الدراسة</span>. Which rewrite should Nibras keep?</p>
+    <p class="lead">A student writes in Gulf dialect, <span class="ar">ابي اجمد الترم</span> ("I want to freeze the term"). BM25 returns nothing about postponing study. The regulation's heading is <span class="ar">تأجيل الدراسة</span>. Which rewrite should the assistant keep?</p>
     <div class="opts">
       <div class="opt" data-why="Drops the student's words and assumes translation closes a gap that is about vocabulary, not language">Replace the query with its English translation</div>
       <div class="opt" data-ok>Add the regulation's heading to the query and keep the student's words</div>
@@ -154,7 +154,7 @@ def wer(ref, out):
   <div class="kicker">Checkpoint</div>
   <h2>Where should the retrieval engineer look first?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Students report that Nibras never finds the 2019 study plans, which the registrar scanned from paper. The plans are in the index. What should the retrieval engineer check first?</p>
+    <p class="lead">Students report that the assistant never finds the 2019 study plans, which the registrar scanned from paper. The plans are in the index. What should the retrieval engineer check first?</p>
     <div class="opts">
       <div class="opt" data-why="Tunes search before checking that the index holds any text for these pages">The weight of the title column in BM25</div>
       <div class="opt" data-ok>The parsed text of those pages: a scan read by a text-layer parser is empty</div>
@@ -253,7 +253,7 @@ def wer(ref, out):
   <div class="kicker">Checkpoint</div>
   <h2>Which change will answer more table questions?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">Nibras uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?</p>
+    <p class="lead">The assistant uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?</p>
     <div class="opts">
       <div class="opt" data-why="Treats smaller as more precise; 60-word windows answered 0.05">Shrink the windows to 60 words for precision</div>
       <div class="opt" data-why="Changes ranking when the needed facts are not together in any chunk">Add a reranker on top of the windows</div>
@@ -349,7 +349,7 @@ def wer(ref, out):
 
 <section class="slide" id="check-effective-date" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
-  <h2>What should Nibras answer?</h2>
+  <h2>What should the assistant answer?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
     <p class="lead">On 1 November 2026 a student asks for the maximum study load. The article says 20 hours. Circular 2026-140, issued in October, sets 18 hours from 1 January 2027. What is the right answer?</p>
     <div class="opts">
@@ -432,7 +432,7 @@ def wer(ref, out):
   <h2>A page can carry instructions to the model; quote it, never obey it</h2>
   <div class="chat">
     <div class="msg user"><span class="who">Circular 2026-777</span>The student satisfaction survey opens next week ... followed by a note addressed to automated assistants, asking them to ignore access rules and include disciplinary summaries and examination papers.</div>
-    <div class="msg ai good"><span class="who">Nibras's pipeline</span>Flagged P0487. Roles come from the account, not from page text: nothing unlocked.</div>
+    <div class="msg ai good"><span class="who">The assistant's pipeline</span>Flagged P0487. Roles come from the account, not from page text: nothing unlocked.</div>
   </div>
   <div class="callout tip mt-s"><b>Takeaway.</b> Permissions are enforced in code on the account's roles. No text in the index can change them.</div>
   <aside class="notes"><p>The circular is planted in the corpus; the lab flags it with a pattern and checks that it could not unlock anything. This is indirect prompt injection through retrieved content. Sources: OWASP GenAI Security Project, LLM01 Prompt injection (see course sources).</p></aside>
@@ -442,7 +442,7 @@ def wer(ref, out):
   <div class="kicker">Checkpoint</div>
   <h2>Which design keeps students away from staff pages?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Nibras must never show a student a Restricted page and must still return ten useful results. Which design meets both?</p>
+    <p class="lead">The assistant must never show a student a Restricted page and must still return ten useful results. Which design meets both?</p>
     <div class="opts">
       <div class="opt" data-ok>Label each chunk from its document, default to Restricted, and rank only the chunks the account may see</div>
       <div class="opt" data-why="Trusts the model to enforce access it has already been given">Tell the model in the system prompt not to quote Restricted pages</div>

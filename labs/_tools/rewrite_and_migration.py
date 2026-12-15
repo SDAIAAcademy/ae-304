@@ -21,7 +21,7 @@ sys.path.insert(0, str(LABS))
 
 import numpy as np  # noqa: E402
 
-import nuha as U  # noqa: E402
+import university as U  # noqa: E402
 
 
 def vocabulary_gap() -> None:

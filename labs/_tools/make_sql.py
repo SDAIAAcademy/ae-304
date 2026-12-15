@@ -16,7 +16,7 @@ from pathlib import Path
 
 LABS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(LABS))
-import nuha as U  # noqa: E402
+import university as U  # noqa: E402
 
 E = "enrolments e"
 SP = "JOIN students s USING (student_id) JOIN programmes p ON p.programme_id = s.programme_id"

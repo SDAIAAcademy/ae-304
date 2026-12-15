@@ -7,9 +7,9 @@
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
-<section class="slide" data-label="The case" id="nibras-at-al-nuha" data-lo="LO1">
+<section class="slide" data-label="The case" id="university-assistant" data-lo="LO1">
   <div class="kicker">The case study for four days</div>
-  <h2>Nibras answers Al-Nuha University's students from 2,977 pages</h2>
+  <h2>A public university's regulations assistant answers students from 2,977 pages</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li><b>Regulations</b> in Arabic and English, amended by circulars</li>
@@ -23,7 +23,7 @@
       <div class="card c-coral flat"><h4>The decision owner</h4><p class="small mb0">The vice-rector for digital transformation wants numbers first.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The university and everyone in it are fictional; the corpus is synthetic and generated with a fixed seed (labs/prepare_data.py), so every room sees the same numbers. Stress the split of responsibility: when Nibras answers wrongly, this course teaches you to say which component lost the answer.</p></aside>
+  <aside class="notes"><p>The case organisation, a public university with six colleges, and everyone in it are fictional; the corpus is synthetic and generated with a fixed seed (labs/prepare_data.py), so every room sees the same numbers. Stress the split of responsibility: when the assistant answers wrongly, this course teaches you to say which component lost the answer.</p></aside>
 </section>
 
 <section class="slide" data-label="Two layers" id="retrieval-apart-from-answers" data-lo="LO1">
@@ -129,7 +129,7 @@ ndcg = dcg / ideal_dcg   # the same sum over the best possible order</code></pre
   <div class="kicker">Checkpoint</div>
   <h2>Which change to the evaluation would you make first?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Nibras's search scores nDCG@10 0.47. A new embedding model scores 0.49 on the same 60 queries, judged only on pages the old system found. What do you do first?</p>
+    <p class="lead">The assistant's search scores nDCG@10 0.47. A new embedding model scores 0.49 on the same 60 queries, judged only on pages the old system found. What do you do first?</p>
     <div class="opts">
       <div class="opt" data-why="Trusts an overall gain of 0.02 on 60 queries as a finding, without slices or a fair pool">Adopt it: 0.49 is higher than 0.47</div>
       <div class="opt" data-ok>Add the new model's top results to the pool, judge them, then compare by language</div>
@@ -351,7 +351,7 @@ model.encode("passage: " + page_text)</code></pre>
     <div class="card c-coral flat"><h4>Unflattering and true</h4><p class="small mb0">On Arabic, normalised BM25 and character n-grams, with no model, beat both models.</p></div>
     <div class="card c-teal flat"><h4>Where dense helps</h4><p class="small mb0">e5 on English; MiniLM on dialect, the row BM25 could not fix.</p></div>
   </div>
-  <aside class="notes"><p>Keep this finding honest: a leaderboard rank does not predict your corpus. Start with the simplest search that passes the test set, and add embeddings where a slice shows a gap. The character n-gram row is TF-IDF over 2- to 4-letter pieces of the normalised text, no model at all (figures: labs/_tools/char_ngram_baseline.py); it matches spelling variants within one script and nothing across languages or scripts. Choose an embedding model on your own queries and varieties, and check four more things: the languages it was trained on, the licence of its weights, its input length, and where it may run, since page text that carries personal data may have to stay on hosting inside the Kingdom. MiniLM's recall is higher but its ranks are lower (nDCG similar to e5 overall: 0.501 against 0.507). Ask which model they would ship for Nibras and what would change their mind. There is no single right answer; there is a right way to argue it, from the slices.</p></aside>
+  <aside class="notes"><p>Keep this finding honest: a leaderboard rank does not predict your corpus. Start with the simplest search that passes the test set, and add embeddings where a slice shows a gap. The character n-gram row is TF-IDF over 2- to 4-letter pieces of the normalised text, no model at all (figures: labs/_tools/char_ngram_baseline.py); it matches spelling variants within one script and nothing across languages or scripts. Choose an embedding model on your own queries and varieties, and check four more things: the languages it was trained on, the licence of its weights, its input length, and where it may run, since page text that carries personal data may have to stay on hosting inside the Kingdom. MiniLM's recall is higher but its ranks are lower (nDCG similar to e5 overall: 0.501 against 0.507). Ask which model they would ship for the assistant and what would change their mind. There is no single right answer; there is a right way to argue it, from the slices.</p></aside>
 </section>
 
 <section class="slide" data-label="Cost" id="embedding-cost" data-lo="LO2">
@@ -539,12 +539,12 @@ model.encode("passage: " + page_text)</code></pre>
   </div>
   <p class="caption">nDCG@10 by rerank depth, with p95 rerank latency on the laptop. No reranker: 0.570.</p>
   <div class="callout tip mt-s"><b>Takeaway.</b> Set the latency budget, then the deepest rerank that fits.</div>
-  <aside class="notes"><p>Day 4 Session 3 returns to this with a 400 ms retrieval budget for Nibras: on this hardware no rerank depth fits, so the decision becomes "rerank on a GPU or not at all", and the table says what "not at all" costs (0.570 against 0.633).</p></aside>
+  <aside class="notes"><p>Day 4 Session 3 returns to this with a 400 ms retrieval budget for the assistant: on this hardware no rerank depth fits, so the decision becomes "rerank on a GPU or not at all", and the table says what "not at all" costs (0.570 against 0.633).</p></aside>
 </section>
 
 <section class="slide" id="check-reranker-decision" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
-  <h2>Should Nibras ship the reranker?</h2>
+  <h2>Should the assistant ship the reranker?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
     <p class="lead">Retrieval must answer within 400 ms at p95. Reranking the top 30 raises nDCG@10 from 0.570 to 0.633 and takes 11 s at p95 on the current servers, which have no GPU. What do you recommend?</p>
     <div class="opts">
@@ -571,7 +571,7 @@ model.encode("passage: " + page_text)</code></pre>
     <div class="card c-coral"><h4>Arabic needs analysis</h4><p class="small mb0">Normalise both sides: Arabic recall 0.34 to 0.44. Dialect needs other words.</p></div>
     <div class="card c-purple"><h4>Gain and latency in one row</h4><p class="small mb0">Fusion is nearly free; reranking gains most and may not fit the budget.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for the one number from today they would put on Nibras's dashboard. Good answers: nDCG@10 on Arabic queries, dialect recall, p95 latency of the first stage.</p></aside>
+  <aside class="notes"><p>Ask each table for the one number from today they would put on the assistant's dashboard. Good answers: nDCG@10 on Arabic queries, dialect recall, p95 latency of the first stage.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">

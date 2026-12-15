@@ -1,4 +1,4 @@
-"""Nibras's search tools and the scripted stand-in model of Day 3 (import nibras_tools as T).
+"""The regulations assistant's search tools and the scripted stand-in model of Day 3 (import assistant_tools as T).
 
 The tools are the reference versions of what Lab 3.1 asks you to write. The stand-in functions are
 not a model: they are short scripts that follow the same steps a model is asked to follow (pick a
@@ -13,7 +13,7 @@ import re
 
 import numpy as np
 
-import nuha as U
+import university as U
 
 PUBLIC = [p for p in U.public_pages()]
 BY_PATH = {p["path"]: p for p in PUBLIC}

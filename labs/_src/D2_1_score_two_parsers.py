@@ -7,10 +7,11 @@
 #
 # Day 2 · Session 1 (Parsing is a separate problem) · 25 min.
 #
-# Retrieval can only find text the parser produced. Al-Nuha's corpus mixes digital pages (a text layer
-# exists) with scanned Arabic circulars (only an image). You score two parsers against reference text on
-# 30 pages: parser A reads the text layer, parser B runs character recognition with layout analysis. You
-# measure word error rate and table-cell accuracy by page type and write a routing rule.
+# Retrieval can only find text the parser produced. The corpus of the case organisation, a public
+# university with six colleges, mixes digital pages (a text layer exists) with scanned Arabic circulars
+# (only an image). You score two parsers against reference text on 30 pages: parser A reads the text
+# layer, parser B runs character recognition with layout analysis. You measure word error rate and
+# table-cell accuracy by page type and write a routing rule.
 #
 # **About the parser outputs.** The files in `data/parsing/parser_a/` and `parser_b/` were written by
 # `prepare_data.py` to reproduce the typical failures of the two kinds of parser on Arabic pages
@@ -37,7 +38,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -47,7 +48,7 @@ import unicodedata
 
 import pandas as pd
 
-import nuha as U
+import university as U
 
 BASE = U.DATA / "parsing"
 PAGES = U.jsonl("parsing/pages.jsonl")

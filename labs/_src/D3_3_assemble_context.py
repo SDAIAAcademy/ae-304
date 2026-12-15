@@ -14,7 +14,7 @@
 # citations and tokens.
 #
 # **The reader.** A free hosted model when a key works: it must cite the one passage that answers. Without a
-# key, the scripted stand-in `nibras_tools.standin_reader`. It is a script written after a published finding
+# key, the scripted stand-in `assistant_tools.standin_reader`. It is a script written after a published finding
 # (models use the start and the end of a long context better than the middle: Liu et al., "Lost in the
 # Middle", TACL 2024). Its numbers show the method; they do not show how any model behaves.
 #
@@ -26,7 +26,7 @@
 # - [ ] 2 · Move the answering page (6')
 # - [ ] 3 · Assemble: strongest first, weak and duplicates out, a budget (7')
 # - [ ] 4 · Four contexts, one table (5')
-# - [ ] 5 · A rule for Nibras (3')
+# - [ ] 5 · A rule for the assistant (3')
 # - [ ] ✱ Stretch · Tokens against correct citations, budget by budget
 
 # %%
@@ -41,7 +41,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -52,8 +52,8 @@ import re
 import numpy as np
 import pandas as pd
 
-import nuha as U
-import nibras_tools as T
+import university as U
+import assistant_tools as T
 
 PAGES = U.pages()
 PUBLIC = np.array([U.labels()[p["page_id"]][0] == "Public" for p in PAGES])
@@ -78,7 +78,7 @@ def slice_of(q: dict) -> str:
 
 RANKED = {q["query_id"]: fused(q) for q in QS}
 GOLD = {q["query_id"]: sorted(p for p, g in QRELS[q["query_id"]].items() if g == 3) for q in QS}
-SYSTEM = ("You answer students of Al-Nuha University from the numbered passages only. Reply with the id of the one "
+SYSTEM = ("You answer students of a public university from the numbered passages only. Reply with the id of the one "
           "passage that answers the question, in square brackets, such as [P0123], then one sentence. If no passage "
           "answers it, reply [NONE].")
 
@@ -233,7 +233,7 @@ U.check(SUMMARY.loc["D assembled", "correct"] >= SUMMARY.loc["A top 20, search o
 # %% [markdown]
 # 🔍 Read the dialect row. Which design loses there, and is it the reader or the floor?
 #
-# ## 5 · A rule for Nibras (3')
+# ## 5 · A rule for the assistant (3')
 #
 # The floor decides which passages are weak. Try a stricter one, read the slices, and write the rule down
 # with the evidence for it.

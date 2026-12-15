@@ -36,7 +36,7 @@ if IN_COLAB:
     os.chdir("/content/ae-304/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("nuha.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("university.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
@@ -45,7 +45,7 @@ import re
 import numpy as np
 import pandas as pd
 
-import nuha as U
+import university as U
 
 CHUNKS = U.jsonl("versions/chunks.jsonl")
 QS = U.jsonl("versions/changed_questions.jsonl")
@@ -188,7 +188,7 @@ print(len(VALID) - len(CLEAN), "near-duplicate copies dropped")
 # ## 5 · Staleness tests (5')
 #
 # Five of the amendments exist only in Arabic. An English question alone ranks English pages first, so
-# Nibras asks every question in both languages (`q` and `q_ar`) and fuses the rankings.
+# the regulations assistant asks every question in both languages (`q` and `q_ar`) and fuses the rankings.
 #
 # ✏️ **Exercise** · `test_staleness(ids)` runs every changed question, in both languages, against the valid,
 # deduplicated chunks and checks that the top result states the current rule and that none of the top 5

@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Open with a question: which of Nibras's questions did yesterday's search answer badly, not because a page was missing, but because one search was not the right shape? Collect two: "how many circulars in 2025" and "what GPA do I need to transfer into the college that teaches CLS 334". Today is about questions like those.</p></aside>
+  <aside class="notes"><p>Open with a question: which of the regulations assistant's questions did yesterday's search answer badly, not because a page was missing, but because one search was not the right shape? Collect two: "how many circulars in 2025" and "what GPA do I need to transfer into the college that teaches CLS 334". Today is about questions like those.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -8,7 +8,7 @@
   <div class="kicker">Review of Day 2</div>
   <h2>Which suite catches the problem?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">After a re-index, a student asks about the attendance rule and Nibras quotes the regulation's original text, which Circular 2025-118 amended. Which test should have caught it before release?</p>
+    <p class="lead">After a re-index, a student asks about the attendance rule and the assistant quotes the regulation's original text, which Circular 2025-118 amended. Which test should have caught it before release?</p>
     <div class="opts">
       <div class="opt" data-why="Checks access, not versions: the original text is Public">The leak suite from the student account</div>
       <div class="opt" data-ok>The staleness suite, which fails when the old answer comes first</div>
@@ -58,7 +58,7 @@
 <section class="slide" data-label="Descriptions" id="tool-descriptions" data-lo="LO5">
   <div class="kicker">The description is the interface</div>
   <h2>A tool description tells the model when to call it, not only what it does</h2>
-  <pre class="code s" data-file="nibras_tools.py"><code class="language-python">def keyword_search(query: str, k: int = 5) -&gt; list[dict]:
+  <pre class="code s" data-file="assistant_tools.py"><code class="language-python">def keyword_search(query: str, k: int = 5) -&gt; list[dict]:
     """Keyword search (BM25, Arabic normalised). Best for exact
     words: course codes such as "CSC 301", circular numbers such
     as "2025-118", article numbers and names. English or Arabic."""</code></pre>
@@ -73,7 +73,7 @@
 <section class="slide" data-label="The loop" id="tool-loop" data-lo="LO5">
   <div class="kicker">The loop, in twelve lines</div>
   <h2>Call the model, run the tool it asks for, append the result, repeat</h2>
-  <pre class="code s" data-file="nuha.py · run_agent, simplified"><code class="language-python">messages = [system, {"role": "user", "content": question}]
+  <pre class="code s" data-file="university.py · run_agent, simplified"><code class="language-python">messages = [system, {"role": "user", "content": question}]
 for step in range(max_steps):
     reply = chat(messages, tools=schemas)
     if not reply.tool_calls:
@@ -112,7 +112,7 @@ return "step budget spent"</code></pre>
 
 <section class="slide" id="check-tool-choice" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
-  <h2>Which tool should Nibras call first?</h2>
+  <h2>Which tool should the assistant call first?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
     <p class="lead">A student writes in dialect: "ابي اعرف وش اسوي اذا مرضت يوم الاختبار" (what do I do if I am sick on the exam day). Which first call is best?</p>
     <div class="opts">
@@ -242,7 +242,7 @@ while True:
   <h2>A long context window is what a model accepts, not what it reads well</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>The published finding</h4><p class="small mb0">Answers are best when the relevant passage is at the start or the end of the context, and worst in the middle, also for long-context models.</p></div>
-    <div class="card c-teal"><h4>What it means for Nibras</h4><p class="small mb0">The top 20 pages are about 4,000 tokens. The answering page lands wherever search put it, often not first.</p></div>
+    <div class="card c-teal"><h4>What it means for the assistant</h4><p class="small mb0">The top 20 pages are about 4,000 tokens. The answering page lands wherever search put it, often not first.</p></div>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> "The window holds 128,000 tokens, so send everything" adds distractors on every call and pays for each one.</div>
   <aside class="notes"><p>Source: Liu et al., Lost in the Middle: How Language Models Use Long Contexts, TACL 2024 (see course sources). They moved the answering document through 10, 20 and 30 retrieved documents and found a U-shaped curve. Later models may show a flatter curve: measure your own reader before you rely on either shape. The number 4,000 is the mean of Lab 3.3 step 1 (3,968 estimated tokens for the top 20).</p></aside>
@@ -273,7 +273,7 @@ while True:
     <tr class="hl"><td>Its choice</td><td>the earliest passage within 80% of the best word match</td></tr>
   </table>
   <div class="callout tip mt-s"><b>What we may claim.</b> The lab shows the method of measuring position. With a key, the same cells measure your model.</div>
-  <aside class="notes"><p>The stand-in is in labs/nibras_tools.py (standin_reader), with its rules in the docstring. Its curve has the published shape because it was written to have it: that is a demonstration, not evidence. Ask a participant with a working key to run step 2 live and put their curve beside this one in the debrief.</p></aside>
+  <aside class="notes"><p>The stand-in is in labs/assistant_tools.py (standin_reader), with its rules in the docstring. Its curve has the published shape because it was written to have it: that is a demonstration, not evidence. Ask a participant with a working key to run step 2 live and put their curve beside this one in the debrief.</p></aside>
 </section>
 
 <section class="slide" data-label="Order" id="strongest-first" data-lo="LO5">
@@ -363,7 +363,7 @@ while True:
   <div class="kicker">Checkpoint</div>
   <h2>Which change should come first?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Nibras sends the top 20 passages in search order, about 4,000 tokens. Traces show the answering page is in the context for 18 of 20 failed questions, usually in the middle, and the answer cites another page.</p>
+    <p class="lead">The assistant sends the top 20 passages in search order, about 4,000 tokens. Traces show the answering page is in the context for 18 of 20 failed questions, usually in the middle, and the answer cites another page.</p>
     <div class="opts">
       <div class="opt" data-why="Treats more context as more evidence, which adds distractors and cost">Send the top 50 so the answering page is never missed</div>
       <div class="opt" data-why="Thinks a larger window removes the position effect; it accepts more, it does not read better">Move to a model with a one-million-token window</div>
@@ -452,14 +452,14 @@ def programmes_including(code: str) -&gt; list[str]:
     <div class="card c-coral"><h4>Not worth it</h4><p class="small mb0">"What does the regulation say about appeals?": one passage answers it, and search finds it.</p></div>
   </div>
   <div class="callout tip mt"><b>Takeaway.</b> A graph is a structured index for one family of questions. Keep it small, typed, and checked against its sources.</div>
-  <aside class="notes"><p>The stretch adds a rule edge: transfer requirements per college, which turns Session 2's two-hop question into one graph call. Ask which of Nibras's question logs would tell them a graph is needed: repeated multi-hop questions about the same kinds of link.</p></aside>
+  <aside class="notes"><p>The stretch adds a rule edge: transfer requirements per college, which turns Session 2's two-hop question into one graph call. Ask which of the assistant's question logs would tell them a graph is needed: repeated multi-hop questions about the same kinds of link.</p></aside>
 </section>
 
 <section class="slide" id="check-graph" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>Which question does the graph answer best?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Nibras has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?</p>
+    <p class="lead">The assistant has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?</p>
     <div class="opts">
       <div class="opt" data-ok>"Must I pass MTH 112 before PHY 401?"</div>
       <div class="opt" data-why="Asks for one passage of text, which search finds directly">"What does the regulation say about appealing a grade?"</div>
