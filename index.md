@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.3.0"
+version: "2027.3.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-304/index.html"
@@ -217,4 +217,4 @@ A measured retrieval layer for the university's assistant, or for a synthetic or
 
 SDAIA Academy · AI Engineering Track · Retrieval and Knowledge Engineering for Language Model Systems
 
-Course version 2027.3.0 · engine 1.0.5 · built 2026-12-15 · commit 895cbab
+Course version 2027.3.1 · engine 1.0.6 · built 2026-12-15 · commit 41f131a

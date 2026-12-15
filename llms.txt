@@ -1,6 +1,6 @@
 # Retrieval and Knowledge Engineering for Language Model Systems
 
-> Build and measure the retrieval layer of a language model system: search, corpus preparation, access, agents and structured data. SDAIA Academy course AE-304, version 2027.3.0, in English.
+> Build and measure the retrieval layer of a language model system: search, corpus preparation, access, agents and structured data. SDAIA Academy course AE-304, version 2027.3.1, in English.
 
 Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by that id, and each citation is a link (slides/day1.html#slide-id). These files are what a trainee sees: no speaker notes and no answer keys.
 
