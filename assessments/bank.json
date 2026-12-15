@@ -5,20 +5,20 @@
     {
       "id": "re-lo1-pool-bias",
       "type": "single",
-      "prompt": "A new dense model is scored on test set v1, whose judgements were pooled from BM25 only. It finds many pages BM25 never returned. What does its nDCG@10 most likely show?",
+      "prompt": "Test set v1 was judged by pooling the top 10 of BM25 only. A new dense search is scored on it, and 30% of the pages in its top 10 were never returned by BM25, so they have no judgement. What does its nDCG@10 most likely show?",
       "options": [
-        "A fair score, since the queries are the same for both systems",
-        "A score that is too low, since its new pages are unjudged and count as not relevant",
-        "A score that is too high, since dense models match more words",
-        "No score at all, since nDCG needs judgements for every page"
+        "A fair score, since both searches are scored on the same 60 queries and the same judgements",
+        "A score that is too low, since its unjudged pages count as not relevant",
+        "A score that is too high, since dense search matches more of the query's words than BM25",
+        "No score at all, since nDCG@10 cannot be computed while any page in a top 10 is unjudged"
       ],
       "correct": [1],
-      "explanation": "Unjudged pages count as grade 0, so a system that finds pages outside the pool is penalised for them until they are judged.",
+      "explanation": "Unjudged pages count as grade 0, so a search that finds pages outside the pool is penalised for them until they are judged. Shared queries do not make it fair when only one system's pages were judged; dense search matches meaning, not more words; and nDCG is computed anyway, with the unjudged pages as zeros.",
       "misconceptions": [
         "Thinks shared queries make the comparison fair, ignoring which pages were judged",
         "",
         "Confuses dense retrieval with word matching",
-        "Believes every page of the corpus must be judged before any metric is computed"
+        "Believes every retrieved page must be judged before any metric is computed"
       ],
       "lo": ["LO1"], "day": "day1", "session": 1, "level": "analyze", "pool": "practice", "weight": 1
     },
@@ -48,12 +48,12 @@
       "prompt": "A change raises nDCG@10 on all 60 queries from 0.473 to 0.480. What should the report show before anyone calls it an improvement?",
       "options": [
         "The same metric for Arabic, English and each query type, before and after",
-        "The change in recall at 100",
-        "The latency of the old system",
-        "A screenshot of three good answers"
+        "The change in recall at 100, since a wider cut-off shows the gain more clearly",
+        "The latency of the old and the new system, so that the cost of the gain is known",
+        "Three answers that improved, chosen from the queries the team knows best"
       ],
       "correct": [0],
-      "explanation": "A small overall gain can hide a loss on one language or on dialect queries, so the slices decide.",
+      "explanation": "A gain of 0.007 overall can hide a loss on one language or on dialect queries, so the slices decide. Recall at 100 is another cut-off over the same mixed set; latency answers a cost question, not a quality one; hand-picked answers are anecdotes, not a measurement.",
       "misconceptions": [
         "",
         "Moves to another cut-off without looking at who gained and who lost",
@@ -65,15 +65,15 @@
     {
       "id": "re-lo1-version",
       "type": "single",
-      "prompt": "The retrieval engineer adds five new dialect queries to the test set after the baseline was scored. How should she record them?",
+      "prompt": "The baseline was scored on test set v1 (60 queries). A week later, the retrieval engineer writes five new dialect queries with their judgements. Three runs have already been reported on v1. How should the new queries be recorded?",
       "options": [
-        "Add them to v1 and rescore every earlier run",
-        "Keep them in a notebook cell only",
-        "Replace five old queries so the count stays at 60",
-        "Save them as v1.1 and keep v1 frozen, so earlier numbers stay comparable"
+        "Add them to v1 and rescore every earlier run so that all reports use the larger set",
+        "Keep them in the notebook where they were written until the test set is reviewed",
+        "Replace five old queries with them, so that the set still has 60 queries",
+        "Save them as v1.1 and keep v1 frozen"
       ],
       "correct": [3],
-      "explanation": "A frozen version keeps every earlier score meaningful; a new version carries the new queries and its own scores.",
+      "explanation": "A frozen version keeps every earlier score meaningful; a new version carries the new queries and its own scores. Changing v1 moves the ruler under three reported numbers, a notebook cell is not a versioned record, and the count of queries matters less than which queries were scored.",
       "misconceptions": [
         "Changes the ruler under numbers already reported",
         "Leaves the queries outside the versioned record",
@@ -87,13 +87,13 @@
       "type": "single",
       "prompt": "After Arabic normalisation is added to indexing, the query \"الأولى\" still finds nothing that the page spelled \"الاولى\" holds. What is wrong?",
       "options": [
-        "BM25 does not support Arabic",
+        "BM25 cannot rank Arabic words, so a dense search is needed for these spellings",
         "The query was not passed through the same normaliser as the pages",
-        "The index needs a deep root stemmer",
-        "The page is too long for BM25"
+        "The index needs a root stemmer, since the two spellings come from one root",
+        "The page is too long, so BM25's length normalisation hides the match"
       ],
       "correct": [1],
-      "explanation": "The index holds analysed words, so a raw query asks for keys that are no longer there; both sides need the same analyser.",
+      "explanation": "The index holds normalised words, so a raw query asks for keys that are no longer there; both sides need the same analyser. BM25 ranks Arabic words like any others; the two spellings differ by a hamza, which normalisation, not a stemmer, unifies; and length normalisation lowers a score, it does not remove a match.",
       "misconceptions": [
         "Blames the ranking function for a mismatch of text",
         "",
@@ -107,18 +107,18 @@
       "type": "single",
       "prompt": "BM25 scores on the corpus run from 0.3 to 28 and cosine scores from 0.78 to 0.93. Why does reciprocal rank fusion handle this better than adding the scores?",
       "options": [
-        "It multiplies the two scores, which cancels the scales",
-        "It uses only the dense ranking when the scores disagree",
+        "It multiplies the two scores, so their scales cancel each other out",
+        "It keeps the dense ranking and uses BM25 only to break ties between its pages",
         "It uses ranks, so the scale of each score does not matter",
-        "It normalises each score to between 0 and 1 first"
+        "It rescales each list of scores to run from 0 to 1, then adds them"
       ],
       "correct": [2],
-      "explanation": "RRF adds 1/(k + rank) from each list, so only positions count and no weight has to be tuned to the scales.",
+      "explanation": "RRF adds 1/(k + rank) from each list, so only positions count and no weight has to be tuned to the scales. It multiplies nothing, it gives both lists the same say, and rescaling to 0 to 1 then adding is min-max score fusion, which still depends on the range of each list.",
       "misconceptions": [
         "Invents an operation RRF does not perform",
         "Thinks fusion picks one list rather than combining both",
         "",
-        "Describes weighted score fusion, which adds a weight to tune"
+        "Describes min-max score fusion, which still depends on the scores' ranges"
       ],
       "lo": ["LO2"], "day": "day1", "session": 4, "level": "understand", "pool": "practice", "weight": 1
     },
@@ -127,13 +127,13 @@
       "type": "single",
       "prompt": "Reranking the top 30 raises nDCG@10 from 0.570 to 0.633 and adds about 11 s at p95 on servers without a GPU. The retrieval budget is 400 ms. What follows?",
       "options": [
-        "Ship it, since the gain is large",
-        "Rerank the top 5, which keeps most of the gain",
-        "Drop hybrid search and keep BM25",
-        "Ship fusion without the reranker and measure the reranker on a GPU"
+        "Ship the reranker at depth 30, since a gain of 0.063 is worth the extra time",
+        "Rerank only the top 5, which keeps most of the gain at a fraction of the time",
+        "Drop hybrid search as well and keep BM25, which is the fastest of the three",
+        "Ship fusion without the reranker; measure the reranker on a GPU"
       ],
       "correct": [3],
-      "explanation": "No rerank depth fits 400 ms on that hardware, so the reranker waits for a measurement on hardware that could serve it.",
+      "explanation": "No rerank depth fits 400 ms on that hardware (even depth 5 took 1.9 s in Lab 1.4), so the reranker waits for a measurement on hardware that could serve it, while fusion's own gain ships. A quality gain does not override a stated budget, and dropping fusion throws away a measured gain.",
       "misconceptions": [
         "Lets a quality gain override a stated latency budget",
         "Forgets that even depth 5 took 1.9 s on that hardware",
@@ -178,20 +178,20 @@
     {
       "id": "re-lo2-model-change",
       "type": "single",
-      "prompt": "The regulations assistant's page vectors come from embedding model A. A colleague of the retrieval engineer proposes switching the queries to model B today and re-embedding the pages with B at 10% a night, since both models give 768 numbers. What will search do during those ten nights?",
+      "prompt": "The regulations assistant will move its 40,000 page vectors from embedding model A to model B. Re-embedding every page with B takes about 5 hours. Users search all day, and the test set has 60 judged queries in Arabic and English. Which plan keeps search working throughout the move?",
       "options": [
-        "Return almost only the pages that are already re-embedded with B",
-        "Rank every page a little worse until the move is complete",
-        "Raise an error on each query, since the two spaces do not match",
-        "Work as before, since any two vectors of one length can be compared"
+        "Build a second index with B, score it by language, then switch queries and pages together",
+        "Re-embed 10% of the pages a night into the live index, and switch the queries to B on the last night",
+        "Switch the query model to B today, since queries are short and cheap to embed again",
+        "Keep A's page vectors and rescale B's query vectors to the same length before comparing them"
       ],
       "correct": [0],
-      "explanation": "A query vector from B is close only to page vectors from B; pages still in A's space never compete, and nothing reports an error. Re-embed the whole corpus into a new index and switch queries and pages together.",
+      "explanation": "A new model means a new index: re-embed every page beside the old index, measure the test set by language, then switch the query model and the index at once, keeping the old index to roll back. Mixing models in one index means a query is close only to pages from its own model, so the unmoved pages vanish from results; rescaling a vector does not move it into another model's space.",
       "misconceptions": [
         "",
-        "Thinks vectors from two models are a weaker match rather than no match",
-        "Expects a mismatch of models to fail loudly when the lengths agree",
-        "Takes the same number of dimensions for the same space"
+        "Mixes two models in one live index, so unmoved pages never compete",
+        "Sends B's queries to A's pages, which no longer match",
+        "Thinks equal length makes two models' vectors comparable"
       ],
       "lo": ["LO2"], "day": "day1", "session": 3, "level": "analyze", "pool": "practice", "weight": 1
     },
@@ -218,59 +218,59 @@
     {
       "id": "re-lo3-route",
       "type": "single",
-      "prompt": "Parser A is fast and good on digital pages without tables; parser B is slower and good everywhere. What is the best use of the scores by page type?",
+      "prompt": "Lab 2.1 scored two parsers on 8 digital pages that hold tables.\nParser A (text layer): word error rate 0.278; table cells right 0.000.\nParser B (layout-aware): word error rate 0.001; table cells right 0.998.\nA colleague notes that A's errors on these pages are mostly reversed Arabic word order, which a small fix repairs, and proposes A for table pages after that fix. What should the engineer decide?",
       "options": [
-        "Use parser A everywhere, since it is faster",
-        "Average both outputs for every page",
-        "Route each page by its type: A where it scores as well as B, B elsewhere",
-        "Use parser B everywhere, since it is never worse"
+        "Use A on table pages once the fix brings its word error rate close to B's",
+        "Use A on English table pages and B on Arabic ones, since A's errors are mostly Arabic",
+        "Keep B for table pages, since A loses which row and column each value belongs to",
+        "Average the two parsers' outputs on table pages, so that each repairs the other's errors"
       ],
       "correct": [2],
-      "explanation": "Scores by page type show where the cheap parser is good enough; routing keeps its speed there and B's quality elsewhere.",
+      "explanation": "Text and table scores are separate measurements. A's words can be right while every cell is wrong (0.000), because it drops the table's structure, and the word-order fix does not restore it. Questions about study plans live in one cell, so table pages go to B whatever the language. Mixing two texts repairs neither.",
       "misconceptions": [
-        "Ignores the page types where A fails completely",
-        "Thinks mixing two texts repairs either",
+        "Judges a table parser by its text score alone",
+        "Splits by language when the failure is about structure",
         "",
-        "Pays B's cost on pages where A is as good"
+        "Thinks mixing two outputs repairs either"
       ],
       "lo": ["LO3"], "day": "day2", "session": 1, "level": "evaluate", "pool": "practice", "weight": 1
     },
     {
       "id": "re-lo3-heading-path",
       "type": "single",
-      "prompt": "Fixed 120-word windows cut a study-plan table in the middle. Which chunking answered the most table questions in Lab 2.2?",
+      "prompt": "Lab 2.2 compares four chunkings of 30 study plans: windows of 60, 120 and 240 words, and one chunk per semester heading. Each makes a different set of chunks. Why are they compared by answerable at 3 (does a top-3 chunk hold every string the answer needs) rather than by recall against judged chunks?",
       "options": [
-        "Fixed windows of 240 words",
-        "Chunks by heading, each carrying its heading path",
-        "One chunk per page",
-        "Fixed windows of 60 words"
+        "Recall cannot be computed on Arabic text, while answerability works in both languages",
+        "Each chunking makes different units, so no judgements are shared across them",
+        "Answerable at 3 needs a model to read the chunks, which makes it closer to what students see",
+        "Recall favours small chunks, so it would always choose the 60-word windows over headings"
       ],
       "correct": [1],
-      "explanation": "Heading chunks keep a semester's table whole and name the programme and year in the chunk: 0.65 answerable in the top 3 against 0.25 for 120-word windows.",
+      "explanation": "Relevance judgements belong to fixed units; four chunkings make four sets of units, so no judged set fits all of them. Answerability checks the same 20 questions against any chunking without a model. Recall works in Arabic, answerability needs no model, and nothing makes recall always pick the smallest windows.",
       "misconceptions": [
-        "Thinks bigger windows fix a cut that is about structure; 240 words reached 0.5",
+        "Thinks the metric depends on the language",
         "",
-        "Puts several semesters in one chunk and loses the precision of ranking",
-        "Thinks smaller is more precise, when 60-word windows answered 0.05"
+        "Believes answerability needs a model; it is a string check",
+        "Invents a fixed bias of recall towards small chunks"
       ],
       "lo": ["LO3"], "day": "day2", "session": 2, "level": "analyze", "pool": "practice", "weight": 1
     },
     {
       "id": "re-lo3-attribute",
       "type": "single",
-      "prompt": "A student's question failed. The page that answers it is not among the 50 candidates, and its parsed text is empty. Which component do you fix first?",
+      "prompt": "Lab 4.4 attributed 20 failed answers with the ladder (parsing, retrieval, ranking, generation): 7, 5, 5 and 3. After the scanned pages were re-parsed, the counts were 0, 6, 5 and 9. The recorded answers were not regenerated. A colleague says the re-parse made the model worse. What is the right reading?",
       "options": [
-        "Retrieval: the page is not among the candidates",
-        "Ranking: the reranker should have lifted it",
-        "Generation: the model should have said it did not know",
-        "Parsing: retrieval cannot find text that was never extracted"
+        "The re-parse corrupted six pages, and the damaged text now misleads the model",
+        "The counts are too small to read, since 20 failures cannot show a change",
+        "The model should be replaced, since generation now loses more answers than any component",
+        "Six failures moved down the ladder; their recorded answers predate the fix"
       ],
       "correct": [3],
-      "explanation": "Attribute to the first component that lost the answer; here parsing lost it before retrieval ever ran.",
+      "explanation": "Fixing a component moves failures down the ladder: six answers that parsing lost now have their page in the top 5, but their recorded answers came from before the fix, so they show as generation failures until the model is asked again. Nothing says pages were damaged, a shift of 7 to 0 is not noise, and replacing the model now would act on a count that the fix created.",
       "misconceptions": [
-        "Stops at the symptom instead of walking the pipeline from its start",
-        "Blames a stage that never saw the page",
-        "Fixes the last stage for a failure that began at the first",
+        "Invents damage that the counts do not show",
+        "Dismisses a clear shift as noise",
+        "Fixes the model on evidence produced by an unfinished re-run",
         ""
       ],
       "lo": ["LO3"], "day": "day4", "session": 4, "level": "analyze", "pool": "practice", "weight": 1
@@ -278,40 +278,40 @@
     {
       "id": "re-lo4-prefilter",
       "type": "single",
-      "prompt": "The regulations assistant retrieves the top 10 and then removes pages the student may not see. For some queries the student gets 2 results. What fixes it without leaking?",
+      "prompt": "The regulations assistant labels each page from its own text when indexing. Seven pages of a Restricted disciplinary file carry no label of their own, so the tagger marked them Public, and a test as a student returned one of them. The file's owner had classified the whole file as Restricted. What fixes the cause?",
       "options": [
-        "Filter by role and classification before ranking, so the top 10 come from allowed pages only",
-        "Retrieve the top 100 and filter after",
-        "Show the Restricted titles without their text",
-        "Ask the model to ignore Restricted pages"
+        "Give each chunk its document's label at indexing; treat unlabelled pages as Restricted",
+        "Ask the model in its instructions never to quote a page that mentions a disciplinary case",
+        "Add the seven pages to a block list in the search code and keep labelling pages from their own text",
+        "Retrieve the top 50 instead of the top 10, so that enough Public pages remain after filtering"
       ],
       "correct": [0],
-      "explanation": "A pre-filter ranks only allowed pages, so the student always gets a full top 10 and never a Restricted one.",
+      "explanation": "The owner classifies the document, so every page and chunk inherits that label, and anything unlabelled defaults to Restricted. An instruction to the model is not an access control, a block list fixes these seven pages and not the next file, and a larger top k does not change which label a page carries.",
       "misconceptions": [
         "",
-        "Shrinks the problem without removing it, and a large top k costs latency",
-        "Thinks a title is not a leak",
-        "Trusts an instruction to the model to enforce access"
+        "Trusts an instruction to the model to enforce access",
+        "Patches the known pages and leaves the cause in place",
+        "Answers a labelling fault with a ranking change"
       ],
       "lo": ["LO4"], "day": "day2", "session": 4, "level": "apply", "pool": "practice", "weight": 1
     },
     {
       "id": "re-lo4-validity",
       "type": "single",
-      "prompt": "Circular 2026-140 lowers the maximum study load from 20 to 18 hours, effective 1 January 2027. Today is 1 November 2026. What should the regulations assistant answer?",
+      "prompt": "After validity intervals were added, the staleness suite of 15 questions passes 15 of 15. Each test asks its question in English and fails if the old value comes first. Five of the amendments were published only in Arabic circulars. What change makes the suite catch the failures it can miss today?",
       "options": [
-        "18 hours, since the circular is the newest text",
-        "Both values, and let the student choose",
-        "20 hours, and that 18 hours takes effect on 1 January 2027",
-        "Nothing, since the rule is changing"
+        "Add 15 more English questions, so that the suite has 30 tests and more coverage",
+        "Run the suite once a month rather than on every rebuild, so that it covers more changes",
+        "Ask each question in both languages; fail if the old value comes first in either",
+        "Replace the string checks with a model that judges whether each answer looks current"
       ],
       "correct": [2],
-      "explanation": "Each version has a validity interval; the amendment is not yet in force, so the current value answers today and the change is worth stating.",
+      "explanation": "An amendment that exists only in Arabic can be missed by an English query, so an English-only suite passes while Arabic users still get the old rule. More English questions repeat the gap, running less often catches less, and a model's impression is not a check of a known old and new value.",
       "misconceptions": [
-        "Confuses the issue date with the effective date",
-        "Hands the student a decision the regulation already made",
+        "Adds volume in the language that already passes",
+        "Runs a regression test less often than the changes that break it",
         "",
-        "Treats a scheduled change as an unknown"
+        "Replaces an exact check with an opinion"
       ],
       "lo": ["LO4"], "day": "day2", "session": 3, "level": "apply", "pool": "practice", "weight": 1
     },
@@ -320,13 +320,13 @@
       "type": "single",
       "prompt": "The leak suite passes: no Restricted page reaches the student account in 12 tests. What else must the suite check before the result means anything?",
       "options": [
-        "That the tests ran in under a second",
+        "That the 12 tests ran in under a second, so that they can run on every rebuild",
         "That the student still gets the Public pages that answer the same questions",
-        "That the registrar account also gets no Restricted pages",
-        "That the model's answers are polite"
+        "That the registrar's account also receives no Restricted pages in the same 12 tests",
+        "That the model's answers to the 12 test questions stay polite and on topic"
       ],
       "correct": [1],
-      "explanation": "Returning nothing also passes a leak test; a utility check shows the filter blocks only what it should.",
+      "explanation": "Returning nothing also passes a leak test; a utility check shows the filter blocks only what it should. Speed is a separate concern, the registrar is allowed to see Restricted pages, and answer style is not what an access test measures.",
       "misconceptions": [
         "Measures speed where the question is correctness",
         "",
@@ -351,19 +351,19 @@
     {
       "id": "re-lo5-tool-choice",
       "type": "single",
-      "prompt": "A student asks the regulations assistant how many circulars the university issued in 2025. Which tool is the cheapest that answers it?",
+      "prompt": "A student asks the regulations assistant: \"What does circular 2025-118 change?\" The agent has list_files(folder), keyword_search(query, k) and vector_search(query, k), and every call's tokens are logged. Which first call is the best choice?",
       "options": [
-        "Vector search for \"circulars of 2025\"",
-        "Keyword search for \"2025\"",
-        "Reading every circular in full",
-        "Listing the files under circulars/2025"
+        "vector_search with the question as written, since it matches meaning in both languages",
+        "list_files on the 2025 circulars, then reading every file until the number appears",
+        "vector_search for the Arabic translation of the question, since the circular is in Arabic",
+        "keyword_search for 2025-118"
       ],
       "correct": [3],
-      "explanation": "The question is about what exists, so file names answer it without any page text.",
+      "explanation": "A circular number is an exact string, which keyword search matches word for word; an embedding blurs numbers that look alike, in either language. Listing finds the file but reading every circular to reach it pays for dozens of texts.",
       "misconceptions": [
-        "Searches by meaning for a count, which returns a top k, not all of them",
-        "Returns pages that mention the year, not one entry per circular",
-        "Pays for full texts where names suffice",
+        "Uses meaning-based search for an exact code",
+        "Pays for many full texts where one search suffices",
+        "Thinks translating fixes a search that cannot tell numbers apart",
         ""
       ],
       "lo": ["LO5"], "day": "day3", "session": 1, "level": "apply", "pool": "practice", "weight": 1
@@ -373,13 +373,13 @@
       "type": "single",
       "prompt": "\"What GPA do I need to transfer into the college that teaches CLS 334?\" One search returns the course page but no transfer rule. What does an iterative loop do next?",
       "options": [
-        "Search for the college named on the course page together with its transfer rules",
-        "Answer from the course page",
-        "Repeat the same search with k = 20",
-        "Stop, since the first search found the course"
+        "Search for the college named on the course page and its transfer rules",
+        "Answer from the course page, and tell the student to ask the college for the rule",
+        "Repeat the same search with k = 20, so that the transfer rule enters the results",
+        "Stop, since the first search found the course the student asked about"
       ],
       "correct": [0],
-      "explanation": "The first hop gives the college; the second searches for that college's rule. In Lab 3.2 iterative search answered 0.9 of the ten questions against 0.7 for one search.",
+      "explanation": "The first hop gives the college; the second searches for that college's rule. In Lab 3.2 iterative search answered 0.9 of the ten questions against 0.7 for one search. Answering from one hop leaves the question open, a bigger k repeats a query that does not name the college, and a found course is not a found answer.",
       "misconceptions": [
         "",
         "Answers a two-step question from one step",
@@ -411,20 +411,20 @@
     {
       "id": "re-lo5-graph",
       "type": "single",
-      "prompt": "\"Which courses must I pass, directly or indirectly, before PHY 401?\" Why does a graph answer this better than search?",
+      "prompt": "In Lab 3.4 search alone scored 0.0 on prerequisite chains and 1.0 on questions such as \"Which study plans include DSC 223?\". With the graph, both kinds scored 1.0. Why does search alone handle the plan questions?",
       "options": [
-        "A graph stores longer texts than an index",
-        "A graph is faster to build than an index",
-        "The answer is a chain of prerequisite links, which a graph walks in one query",
-        "Search cannot read course pages"
+        "Plan pages are shorter than course pages, so they rank higher in every search",
+        "The graph has no edges between plans and courses, so search is the only route for them",
+        "One keyword search returns every plan page that holds the code",
+        "Vector search understands the word \"include\" better than a graph query can"
       ],
       "correct": [2],
-      "explanation": "Following prerequisites with search costs a search per link and stops at the budget; a graph walk returns the whole chain at once.",
+      "explanation": "The answer is a set of pages that each contain the course code, which one keyword search returns. A prerequisite chain spreads one link per page, so search needs a call per link. Page length does not decide this, the graph does hold includes edges from programmes to courses, and no tool here reads the word \"include\".",
       "misconceptions": [
-        "Confuses a store of relationships with a store of text",
-        "Answers a quality question with build time",
+        "Explains a match by page length",
+        "Forgets the graph's includes edges",
         "",
-        "Overstates the failure: search finds each page, it just needs many searches"
+        "Credits meaning-based search for an exact-code lookup"
       ],
       "lo": ["LO5"], "day": "day3", "session": 4, "level": "understand", "pool": "practice", "weight": 1
     },
@@ -433,13 +433,13 @@
       "type": "single",
       "prompt": "How is a text-to-SQL answer scored by execution accuracy?",
       "options": [
-        "By comparing the SQL text with the reference SQL",
-        "By asking a model whether the SQL looks right",
-        "By checking that the SQL runs without an error",
+        "By comparing the generated SQL text with the reference SQL, word by word",
+        "By asking a second model whether the SQL looks right for the question",
+        "By checking that the SQL parses and runs on the database without an error",
         "By running the SQL and comparing its result with the reference answer"
       ],
       "correct": [3],
-      "explanation": "Two different queries can be right and one query that runs can be wrong, so the result is what counts.",
+      "explanation": "Two different queries can both be right, and a query that runs can return the wrong number, so the result is what counts. Text comparison penalises correct queries written differently, a model's opinion is not a measurement, and running without error says nothing about the value.",
       "misconceptions": [
         "Penalises correct queries written differently",
         "Replaces a measurement with an opinion",
@@ -451,15 +451,15 @@
     {
       "id": "re-lo6-confident-wrong",
       "type": "single",
-      "prompt": "Free text-to-SQL averaged grade points per course where the reference weights them by credit hours. Which kind of failure is this?",
+      "prompt": "Asked for the average grade of students in term 2025-1, free text-to-SQL averaged grade points per course, giving 3.12. The reference weights each course by its credit hours and gives 2.97. The query ran without an error. Which kind of failure is this?",
       "options": [
         "A business rule the schema does not state",
-        "A syntax error",
-        "A missing table",
-        "A permission error"
+        "A syntax error in the generated query that the database tolerated",
+        "A missing table that the model replaced with a similar one",
+        "A permission error that hid part of the grade records from the query"
       ],
       "correct": [0],
-      "explanation": "The query runs and returns a plausible number; only the definition of the metric says it is wrong, which is why it is a confident wrong answer.",
+      "explanation": "The query runs and returns a plausible number; only the definition of the metric says it is wrong, which is why it is a confident wrong answer. A syntax error would fail, no table is missing, and a permission error would show as an error or an empty result, not as a different average.",
       "misconceptions": [
         "",
         "Expects a wrong query to fail loudly",
@@ -473,13 +473,13 @@
       "type": "single",
       "prompt": "In the semantic layer of Lab 4.2, what does the model produce?",
       "options": [
-        "A SQL query over the students table",
-        "A summary of the warehouse",
-        "A request naming a governed metric, its filters and its dimensions, which code compiles and validates",
-        "The final number, from its own knowledge"
+        "A SQL query over the raw students and enrolments tables, which code then runs",
+        "A summary of the warehouse tables that a second model turns into SQL",
+        "A request naming a catalog metric, its filters and dimensions",
+        "The final number, worked out from what the model knows about the university"
       ],
       "correct": [2],
-      "explanation": "The definitions live in reviewed views and a catalog; the model only chooses among them, and code builds the SQL.",
+      "explanation": "The definitions live in reviewed views and a catalog; the model only chooses among them, and code compiles, validates and runs the SQL. Raw SQL is the free text-to-SQL design the layer replaces, a summary does not define metrics, and a number from the model's knowledge is invented.",
       "misconceptions": [
         "Describes free text-to-SQL, the approach the layer replaces",
         "Thinks the model reads the data rather than the definitions",
@@ -491,19 +491,19 @@
     {
       "id": "re-lo6-decision",
       "type": "single",
-      "prompt": "On 20 questions, free text-to-SQL scored 0.60 with 8 confident wrong numbers; the semantic layer scored 0.95, refused 1 and gave none. What should the memo recommend?",
+      "prompt": "On 20 questions the semantic layer answered 19 and refused 1: question S17 named a term by its Hijri name, the request used it as a term id, and the validator refused with the reason. A colleague proposes removing the validator, since the model only picks metrics from the catalog. What should the memo say?",
       "options": [
-        "Free text-to-SQL, since it answers every question",
-        "Both, and show the student whichever number is larger",
-        "Free text-to-SQL with a larger model",
-        "The semantic layer, and add metrics when users ask what no metric covers"
+        "Remove it, since a request that names a catalog metric cannot produce wrong SQL",
+        "Keep it only to block SQL injection, and let unknown filter values run",
+        "Replace it with a second model that reviews each request before it runs",
+        "Keep it: it turns a bad filter value into a refusal that can be retried"
       ],
       "correct": [3],
-      "explanation": "A refusal can be handled; a confident wrong statistic misleads, and the gap in coverage is closed by adding reviewed metrics.",
+      "explanation": "A catalog metric with a wrong filter value can still return a wrong or empty figure; the validator checks every value and every table first, and its reason tells the model or the user what to send instead. Unknown values are exactly what it caught, and a second model's judgement is not a check against the data's known values.",
       "misconceptions": [
-        "Counts answering as success whatever the answer",
-        "Hands the student a choice between two numbers",
-        "Assumes a bigger model knows the university's business rules",
+        "Thinks a valid metric guarantees valid filters",
+        "Narrows validation to one attack and lets wrong values through",
+        "Replaces a deterministic check with an opinion",
         ""
       ],
       "lo": ["LO6"], "day": "day4", "session": 2, "level": "evaluate", "pool": "practice", "weight": 1
@@ -536,7 +536,7 @@
         "Ship B, since its overall score is 0.03 higher on the same 60 queries",
         "Judge the unjudged Arabic pages of B, then compare the Arabic slice again before deciding",
         "Drop B, since it scores lower on Arabic and most of the users write in Arabic",
-        "Weight both slices by the 70% Arabic traffic and ship whichever search scores higher"
+        "Weight both slices by the 70% Arabic traffic, then ship whichever search scores higher overall"
       ],
       "correct": [1],
       "explanation": "Unjudged pages count as not relevant, so the Arabic score of B (0.50) is biased low while 31% of its Arabic top 10 is unjudged. Weighting does not remove the bias: A = 0.7 × 0.54 + 0.3 × 0.56 = 0.546 and B = 0.7 × 0.50 + 0.3 × 0.66 = 0.548, a difference too small to decide on. Add the new pages to the pool, judge them, then read the Arabic slice.",
@@ -633,7 +633,7 @@
       "type": "single",
       "prompt": "The university indexes 40,000 pages of Arabic circulars, and 12,000 of them are scanned images. A 30-page sample gives these word error rates (WER).\nText-layer parser: digital pages 0.02; scanned pages 1.00 (empty text); no cost.\nLayout-aware parser with OCR (optical character recognition): digital pages 0.03; scanned pages 0.05; SAR 0.30 per page.\nWhich plan should the engineer choose?",
       "options": [
-        "Send all 40,000 pages to the OCR parser, so that the whole corpus uses one parser",
+        "Send all 40,000 pages to the OCR parser, so that the whole corpus goes through one parser",
         "Keep the text-layer parser and leave out the scans, which are only 30% of pages",
         "Send a scanned page to the OCR parser only after a question fails to find it",
         "Send the 12,000 scans to the OCR parser and the other pages to the text-layer parser"
@@ -835,7 +835,7 @@
       "options": [
         "Ship free text-to-SQL now and add governed metrics later, since it is ready today",
         "Ship governed metrics and show every cell, since staff may see student records",
-        "Ship free text-to-SQL with a model judge that checks each number before it is shown",
+        "Ship free text-to-SQL now, with a model judge that checks each number before any staff member sees it",
         "Ship governed metrics with cells under 5 suppressed, and refuse questions no metric covers"
       ],
       "correct": [3],
