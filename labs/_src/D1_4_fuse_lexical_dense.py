@@ -104,7 +104,8 @@ U.check(U.evaluate(fused, QUERIES, QRELS).loc["all", "nDCG@10"] >= max(U.evaluat
 # 0.7 and 0.9. Look at the ranges, then min-max both to [0, 1] before mixing them with a weight.
 #
 # ✏️ **Exercise** · `weighted(qid, alpha)`: min-max each score list of the query, then
-# alpha × dense + (1 − alpha) × BM25, a page missing from a list scoring 0 there.
+# alpha × dense + (1 − alpha) × BM25, a page missing from a list scoring 0 there. Break ties by page id, so the
+# order does not change from one run to the next.
 
 # %%
 b = np.concatenate([list(s.values()) for s in bm25_scores.values()])
@@ -119,7 +120,7 @@ def weighted(qid: str, alpha: float = 0.5) -> list[str]:
         return {k: (v - lo) / (hi - lo or 1) for k, v in s.items()}
     bs, ds = mm(bm25_scores[qid]), mm(dense_scores[qid])
     comb = {p: alpha * ds.get(p, 0) + (1 - alpha) * bs.get(p, 0) for p in set(bs) | set(ds)}
-    return sorted(comb, key=lambda p: -comb[p])
+    return sorted(comb, key=lambda p: (-comb[p], p))  # ties by page id: a set's order changes per run
     # END SOLUTION
 
 

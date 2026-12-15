@@ -81,7 +81,8 @@ print("\n", DB.sql("SELECT term, hijri_term, programme, COUNT(*) FROM enrolment_
 #
 # ✏️ **Exercise** · `compile_request(req)`: the metric's view and SQL expression, a WHERE clause from the
 # filters (the column `term` maps to the metric's `term_column` when it has one), GROUP BY, ORDER BY the
-# value and LIMIT. Quote values safely: allow only letters, digits, spaces and `-/._`, reject anything else.
+# value (then the group columns, so ties come out in the same order every run) and LIMIT. Quote values safely:
+# allow only letters, digits, spaces and `-/._`, reject anything else.
 
 # %%
 SAFE = re.compile(r"^[\w /.\-]+$")
@@ -103,6 +104,7 @@ def compile_request(req: dict) -> str:
         sql += " WHERE " + " AND ".join(where)
     if groups:
         sql += " GROUP BY " + ", ".join(groups) + f" ORDER BY value {'ASC' if req.get('order') == 'asc' else 'DESC'}"
+        sql += "".join(f", {g}" for g in groups)  # ties in a fixed order, so a LIMIT keeps the same rows every run
     if req.get("limit"):
         sql += f" LIMIT {int(req['limit'])}"
     return sql
@@ -256,7 +258,7 @@ try:
     # BEGIN SOLUTION
     df = DB.sql(compile_request({"metric": "enrolled_students", "filters": {"term": "2025-1", "college": "ART"}, "group_by": ["programme", "gender", "nationality"]})).df()
     df["shown"] = [str(v) if v >= CAT["small_cell"] else "fewer than 5" for v in df["value"]]
-    print(df.sort_values("value").head(6).to_string(index=False))
+    print(df.sort_values(["value", "programme", "gender", "nationality"]).head(6).to_string(index=False))
     # END SOLUTION
 except NotImplementedError:
     print("(not attempted yet: the reference solution is in solutions/)")
