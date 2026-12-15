@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.3.1 (2026-12-15)
+
+- Practice: `re-lo2-exact-or-approximate` (day 1, session 3, slide `exact-or-approximate`), an exam-style question on exact against approximate nearest-neighbour search: recall against latency, and when exact search is fine. The practice pool now has 47 questions.
+
 ## 2027.3.0 (2026-12-14)
 
 - Replaced: day 3, session 3 "Paging and offloading" (offloading large tool results is context engineering for agents, taught in AE-302) by "Assembling the context": which passages the model reads, how many and in which order, strongest first, weak and duplicate passages left out, a token budget, and position effects in a long context. New slides `context-is-assembled`, `window-is-not-reading`, `answering-page-moved`, `standin-reader`, `strongest-first`, `weak-passages-cost`, `assemble-code`, `four-designs`, `floor-by-slice`, `check-context-order`; removed `large-results`, `truncation-fails`, `offload-to-file`, `offload-results`, `paging-instead`, `check-offload`.

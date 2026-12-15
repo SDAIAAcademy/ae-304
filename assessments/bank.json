@@ -609,6 +609,26 @@
       "lo": ["LO2"], "day": "day1", "session": 3, "slide": "two-models-compared", "level": "evaluate", "pool": "practice", "weight": 1
     },
     {
+      "id": "re-lo2-exact-or-approximate",
+      "type": "single",
+      "prompt": "A faculty's regulations assistant searches 5,400 page vectors with an approximate index (HNSW, a graph of neighbours). A reviewer runs 400 test queries through this index and exact search, with the same embedding model. On average, the HNSW top 10 misses 8% of the pages in the exact top 10. Exact search takes 1.6 milliseconds at the 95th percentile, and the retrieval budget is 40 milliseconds. The corpus grows by about 300 pages a year. What should the team do?",
+      "options": [
+        "Keep the HNSW index, since losing some neighbours is the normal cost of approximate search",
+        "Switch to exact search, since it fits the time budget and loses none of the nearest pages",
+        "Replace the embedding model, since the missing pages show that it ranks some pages poorly",
+        "Rerank the HNSW top 10 with a cross-encoder, so that the missing pages are recovered"
+      ],
+      "correct": [1],
+      "explanation": "Exact search compares the query with every page, so it always returns the true nearest pages, and its time grows in step with the corpus. Here it uses 1.6 of the 40 milliseconds, and 300 more pages a year add about 0.1 milliseconds (1.6 × 300 / 5,400 = 0.09), so it fits for many years. An approximate index pays only when exact search no longer fits the budget, as at millions of pages; its setting (efSearch) is then tuned against exact search on the same test queries.",
+      "misconceptions": [
+        "Accepts the recall loss of approximate search even when exact search fits the budget",
+        "",
+        "Blames the embedding model for pages that exact search with the same model finds",
+        "Thinks a reranker adds pages; it only reorders the 10 pages the index returned"
+      ],
+      "lo": ["LO2"], "day": "day1", "session": 3, "slide": "exact-or-approximate", "level": "evaluate", "pool": "practice", "weight": 1
+    },
+    {
       "id": "re-lo2-rerank-budget-fit",
       "type": "single",
       "prompt": "The assistant's retrieval must answer within 350 ms at p95 (95th-percentile latency). The first stage, BM25 and dense search fused, takes 60 ms at p95. Reranking was measured on a GPU server.\nNo reranker: nDCG@10 0.570.\nRerank depth 10: nDCG@10 0.612; rerank p95 140 ms.\nRerank depth 20: nDCG@10 0.629; rerank p95 230 ms.\nRerank depth 30: nDCG@10 0.633; rerank p95 330 ms.\nTreat the two p95 values as adding up. Which setting should the team ship?",
