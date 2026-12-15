@@ -148,7 +148,7 @@ Lab 3.1 · 25 min
 
 Expose file listing, keyword search and vector search as tools, run 15 questions through a tool-calling loop and read the traces: which tool, how many calls, how many tokens, and whether the answer was right.
 
-[D3_1_expose_file_listing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_1_expose_file_listing.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_1_expose_file_listing.ipynb)
 
 - [ ] The file tree, and listing it (5 min)
 - [ ] Keyword and vector search as tools (7 min)
@@ -242,7 +242,7 @@ Lab 3.2 · 25 min
 
 Answer ten two-hop questions with one search and with an iterative loop that searches again from what it read, and compare accuracy, searches and tokens.
 
-[D3_2_compare_single_shot.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_2_compare_single_shot.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_2_compare_single_shot.ipynb)
 
 - [ ] Single-shot: one search, then answer (5 min)
 - [ ] The iterative loop and its stop rules (9 min)
@@ -396,7 +396,7 @@ Lab 3.3 · 25 min
 
 Move the answering page through a context of 20 passages and measure how often the reader still cites it, then assemble contexts strongest first with weak and duplicate passages left out, and compare four designs on correct citations and tokens.
 
-[D3_3_assemble_context.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_assemble_context.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_assemble_context.ipynb)
 
 - [ ] The context you send (4 min)
 - [ ] Move the answering page (6 min)
@@ -493,7 +493,7 @@ Lab 3.4 · 25 min
 
 Build a small graph of courses, prerequisites, programmes and each college's transfer rule, expose three graph queries as tools, and answer ten relationship questions with search only and with the graph.
 
-[D3_4_build_small_graph.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb)
 
 - [ ] Nodes and edges from the extraction (7 min)
 - [ ] Three graph queries as tools (7 min)

@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T09:14:51Z",
     "version": "2027.3.0",
@@ -114,7 +114,7 @@
       "n": 12,
       "session": 1,
       "title": "Graded judgements and a baseline score",
-      "text": "Lab 1.1 · 25 min Graded judgements and a baseline score Judge graded relevance for 40 bilingual queries in pairs, measure agreement with the reference judgements of test set v1, and score the supplied baseline by language and query type. D1_1_judge_graded_relevance.ipynb The guideline and the pools 3 min Judge your 20 queries, in pairs 9 min Agreement with the reference judgements 4 min Recall at 10, reciprocal rank, nDCG at 10 6 min By language and by query type 3 min ✱ Stretch: Five queries of your own as test set v1.1",
+      "text": "Lab 1.1 · 25 min Graded judgements and a baseline score Judge graded relevance for 40 bilingual queries in pairs, measure agreement with the reference judgements of test set v1, and score the supplied baseline by language and query type. Open in Colab The guideline and the pools 3 min Judge your 20 queries, in pairs 9 min Agreement with the reference judgements 4 min Recall at 10, reciprocal rank, nDCG at 10 6 min By language and by query type 3 min ✱ Stretch: Five queries of your own as test set v1.1",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -213,7 +213,7 @@
       "n": 23,
       "session": 2,
       "title": "BM25 with and without Arabic normalisation",
-      "text": "Lab 1.2 · 25 min BM25 with and without Arabic normalisation Run BM25 in SQLite full-text search on raw text and after your own Arabic normalisation and light stemming, and compare recall on Arabic and dialect queries. D1_2_run_bm25_without.ipynb FTS5 on raw text: the baseline again 4 min Write the normaliser 7 min Light stemming and a second index 6 min Compare by language and on dialect queries 5 min Read three dialect failures 3 min ✱ Stretch: Give the title its own column and weight",
+      "text": "Lab 1.2 · 25 min BM25 with and without Arabic normalisation Run BM25 in SQLite full-text search on raw text and after your own Arabic normalisation and light stemming, and compare recall on Arabic and dialect queries. Open in Colab FTS5 on raw text: the baseline again 4 min Write the normaliser 7 min Light stemming and a second index 6 min Compare by language and on dialect queries 5 min Read three dialect failures 3 min ✱ Stretch: Give the title its own column and weight",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -303,7 +303,7 @@
       "n": 33,
       "session": 3,
       "title": "Two embedding models: quality, size and latency",
-      "text": "Lab 1.3 · 25 min Two embedding models: quality, size and latency Embed a 300-page sample with two open multilingual models, load the supplied full indexes and compare quality, index size and latency, exact and with HNSW. D1_3_embed_300_page.ipynb Embed the 300-page sample 6 min What e5's prefixes are for 4 min Load the full indexes and search exactly 6 min An HNSW index: recall against exact, size, latency 6 min One row per model in the results table 3 min ✱ Stretch: Store the vectors in eight bits",
+      "text": "Lab 1.3 · 25 min Two embedding models: quality, size and latency Embed a 300-page sample with two open multilingual models, load the supplied full indexes and compare quality, index size and latency, exact and with HNSW. Open in Colab Embed the 300-page sample 6 min What e5's prefixes are for 4 min Load the full indexes and search exactly 6 min An HNSW index: recall against exact, size, latency 6 min One row per model in the results table 3 min ✱ Stretch: Store the vectors in eight bits",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -384,7 +384,7 @@
       "n": 42,
       "session": 4,
       "title": "Fusion, a reranker and its latency",
-      "text": "Lab 1.4 · 25 min Fusion, a reranker and its latency Fuse lexical and dense rankings, add a reranker on the fused top 30 and report the gain by language against the added latency in the Day 1 results table. D1_4_fuse_lexical_dense.ipynb Reciprocal rank fusion 7 min Score fusion and the problem of scales 5 min Rerank the fused top 30 6 min The gain against the added latency 7 min ✱ Stretch: The rerank depth that fits a latency budget",
+      "text": "Lab 1.4 · 25 min Fusion, a reranker and its latency Fuse lexical and dense rankings, add a reranker on the fused top 30 and report the gain by language against the added latency in the Day 1 results table. Open in Colab Reciprocal rank fusion 7 min Score fusion and the problem of scales 5 min Rerank the fused top 30 6 min The gain against the added latency 7 min ✱ Stretch: The rerank depth that fits a latency budget",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -528,7 +528,7 @@
       "n": 14,
       "session": 1,
       "title": "Two parsers scored on 30 pages",
-      "text": "Lab 2.1 · 25 min Two parsers scored on 30 pages Score a text-layer parser and a layout-aware parser on 30 scanned and digital pages with tables against reference text, by page type, and write the routing rule that picks one per page. D2_1_score_two_parsers.ipynb One page, three ways 3 min Word error rate after normalisation 7 min Table-cell accuracy 6 min Scores by page type 5 min A routing rule, and its score 4 min ✱ Stretch: Repair the text layer and score it again",
+      "text": "Lab 2.1 · 25 min Two parsers scored on 30 pages Score a text-layer parser and a layout-aware parser on 30 scanned and digital pages with tables against reference text, by page type, and write the routing rule that picks one per page. Open in Colab One page, three ways 3 min Word error rate after normalisation 7 min Table-cell accuracy 6 min Scores by page type 5 min A routing rule, and its score 4 min ✱ Stretch: Repair the text layer and score it again",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -609,7 +609,7 @@
       "n": 23,
       "session": 2,
       "title": "Two chunkings of the study plans",
-      "text": "Lab 2.2 · 25 min Two chunkings of the study plans Chunk the study plans in fixed windows and by headings with their heading path, and compare how many of 20 table questions each chunking answers in the top 3. D2_2_chunk_study_plans.ipynb One plan, as the parser gave it 3 min Fixed windows of 120 words 5 min Chunks by heading, with the heading path 8 min Retrieve and score on 20 table questions 6 min The recommendation 3 min ✱ Stretch: Window size against answerability",
+      "text": "Lab 2.2 · 25 min Two chunkings of the study plans Chunk the study plans in fixed windows and by headings with their heading path, and compare how many of 20 table questions each chunking answers in the top 3. Open in Colab One plan, as the parser gave it 3 min Fixed windows of 120 words 5 min Chunks by heading, with the heading path 8 min Retrieve and score on 20 table questions 6 min The recommendation 3 min ✱ Stretch: Window size against answerability",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -681,7 +681,7 @@
       "n": 31,
       "session": 3,
       "title": "Effective dates, versions and duplicates",
-      "text": "Lab 2.3 · 25 min Effective dates, versions and duplicates Read effective dates from the circulars, give every version a validity interval, drop near-duplicate copies, and pass 15 staleness tests whose answer changed in a newer circular. D2_3_add_effective_dates.ipynb Fifteen questions, answered from stale text 3 min Read effective dates and amended articles 7 min A validity interval for every version 5 min Near-duplicates by shingles 5 min Staleness tests 5 min ✱ Stretch: A question about the past",
+      "text": "Lab 2.3 · 25 min Effective dates, versions and duplicates Read effective dates from the circulars, give every version a validity interval, drop near-duplicate copies, and pass 15 staleness tests whose answer changed in a newer circular. Open in Colab Fifteen questions, answered from stale text 3 min Read effective dates and amended articles 7 min A validity interval for every version 5 min Near-duplicates by shingles 5 min Staleness tests 5 min ✱ Stretch: A question about the past",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -753,7 +753,7 @@
       "n": 39,
       "session": 4,
       "title": "Role labels and leak tests",
-      "text": "Lab 2.4 · 25 min Role labels and leak tests Tag every page with role and classification from its document, filter before ranking, and run 12 leak tests from a student account with a utility check that nothing allowed is lost. D2_4_tag_chunks_role.ipynb Search as the test student with no filter 4 min Tag every page from its document 6 min Filter before ranking, not after 6 min The leak suite and the utility check 6 min Retrieved text is untrusted 3 min ✱ Stretch: The registrar's view: no over-blocking",
+      "text": "Lab 2.4 · 25 min Role labels and leak tests Tag every page with role and classification from its document, filter before ranking, and run 12 leak tests from a student account with a utility check that nothing allowed is lost. Open in Colab Search as the test student with no filter 4 min Tag every page from its document 6 min Filter before ranking, not after 6 min The leak suite and the utility check 6 min Retrieved text is untrusted 3 min ✱ Stretch: The registrar's view: no over-blocking",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -879,7 +879,7 @@
       "n": 12,
       "session": 1,
       "title": "Three search tools and a traced agent",
-      "text": "Lab 3.1 · 25 min Three search tools and a traced agent Expose file listing, keyword search and vector search as tools, run 15 questions through a tool-calling loop and read the traces: which tool, how many calls, how many tokens, and whether the answer was right. D3_1_expose_file_listing.ipynb The file tree, and listing it 5 min Keyword and vector search as tools 7 min Fifteen questions through the loop 6 min Read the traces: choice, calls, answer 7 min ✱ Stretch: A misleading description",
+      "text": "Lab 3.1 · 25 min Three search tools and a traced agent Expose file listing, keyword search and vector search as tools, run 15 questions through a tool-calling loop and read the traces: which tool, how many calls, how many tokens, and whether the answer was right. Open in Colab The file tree, and listing it 5 min Keyword and vector search as tools 7 min Fifteen questions through the loop 6 min Read the traces: choice, calls, answer 7 min ✱ Stretch: A misleading description",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -951,7 +951,7 @@
       "n": 20,
       "session": 2,
       "title": "Single-shot against iterative search",
-      "text": "Lab 3.2 · 25 min Single-shot against iterative search Answer ten two-hop questions with one search and with an iterative loop that searches again from what it read, and compare accuracy, searches and tokens. D3_2_compare_single_shot.ipynb Single-shot: one search, then answer 5 min The iterative loop and its stop rules 9 min Ten questions both ways 6 min Accuracy, searches and tokens 5 min ✱ Stretch: Three hops",
+      "text": "Lab 3.2 · 25 min Single-shot against iterative search Answer ten two-hop questions with one search and with an iterative loop that searches again from what it read, and compare accuracy, searches and tokens. Open in Colab Single-shot: one search, then answer 5 min The iterative loop and its stop rules 9 min Ten questions both ways 6 min Accuracy, searches and tokens 5 min ✱ Stretch: Three hops",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1059,7 +1059,7 @@
       "n": 32,
       "session": 3,
       "title": "Where the evidence sits in the context",
-      "text": "Lab 3.3 · 25 min Where the evidence sits in the context Move the answering page through a context of 20 passages and measure how often the reader still cites it, then assemble contexts strongest first with weak and duplicate passages left out, and compare four designs on correct citations and tokens. D3_3_assemble_context.ipynb The context you send 4 min Move the answering page 6 min Assemble: strongest first, weak and duplicates out, a budget 7 min Four contexts, one table 5 min A rule for the assistant 3 min ✱ Stretch: Tokens against correct citations, budget by budget",
+      "text": "Lab 3.3 · 25 min Where the evidence sits in the context Move the answering page through a context of 20 passages and measure how often the reader still cites it, then assemble contexts strongest first with weak and duplicate passages left out, and compare four designs on correct citations and tokens. Open in Colab The context you send 4 min Move the answering page 6 min Assemble: strongest first, weak and duplicates out, a budget 7 min Four contexts, one table 5 min A rule for the assistant 3 min ✱ Stretch: Tokens against correct citations, budget by budget",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1131,7 +1131,7 @@
       "n": 40,
       "session": 4,
       "title": "A graph of courses, prerequisites and rules",
-      "text": "Lab 3.4 · 25 min A graph of courses, prerequisites and rules Build a small graph of courses, prerequisites, programmes and each college's transfer rule, expose three graph queries as tools, and answer ten relationship questions with search only and with the graph. D3_4_build_small_graph.ipynb Nodes and edges from the extraction 7 min Three graph queries as tools 7 min Ten questions without the graph 4 min The same ten with the graph 4 min Accuracy, calls and tokens 3 min ✱ Stretch: A rule edge: transfer requirements",
+      "text": "Lab 3.4 · 25 min A graph of courses, prerequisites and rules Build a small graph of courses, prerequisites, programmes and each college's transfer rule, expose three graph queries as tools, and answer ten relationship questions with search only and with the graph. Open in Colab Nodes and edges from the extraction 7 min Three graph queries as tools 7 min Ten questions without the graph 4 min The same ten with the graph 4 min Accuracy, calls and tokens 3 min ✱ Stretch: A rule edge: transfer requirements",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1257,7 +1257,7 @@
       "n": 12,
       "session": 1,
       "title": "Free text-to-SQL on 20 statistical questions",
-      "text": "Lab 4.1 · 25 min Free text-to-SQL on 20 statistical questions Ask a model for SQL on 20 statistical questions over the student warehouse, measure execution accuracy against the reference answers, classify each failure, and list which tables the queries read. D4_1_run_free_text.ipynb The schema the model sees 4 min Ask for SQL on 20 questions 6 min Execution accuracy against the reference answers 7 min Read the failures by kind 5 min What the model was allowed to read 3 min ✱ Stretch: Business rules in the prompt",
+      "text": "Lab 4.1 · 25 min Free text-to-SQL on 20 statistical questions Ask a model for SQL on 20 statistical questions over the student warehouse, measure execution accuracy against the reference answers, classify each failure, and list which tables the queries read. Open in Colab The schema the model sees 4 min Ask for SQL on 20 questions 6 min Execution accuracy against the reference answers 7 min Read the failures by kind 5 min What the model was allowed to read 3 min ✱ Stretch: Business rules in the prompt",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1347,7 +1347,7 @@
       "n": 22,
       "session": 2,
       "title": "Governed metrics and validated SQL",
-      "text": "Lab 4.2 · 25 min Governed metrics and validated SQL Answer the same 20 questions through a catalog of governed metrics with compiled and validated SQL, compare execution accuracy and confident wrong answers with Lab 4.1, and write the one-page decision memo. D4_2_answer_same_questions.ipynb The views and the metric catalog 4 min Compile a metric request to SQL 7 min Validate before running 6 min Twenty questions through the layer 5 min The decision memo 3 min ✱ Stretch: Small cells",
+      "text": "Lab 4.2 · 25 min Governed metrics and validated SQL Answer the same 20 questions through a catalog of governed metrics with compiled and validated SQL, compare execution accuracy and confident wrong answers with Lab 4.1, and write the one-page decision memo. Open in Colab The views and the metric catalog 4 min Compile a metric request to SQL 7 min Validate before running 6 min Twenty questions through the layer 5 min The decision memo 3 min ✱ Stretch: Small cells",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1419,7 +1419,7 @@
       "n": 30,
       "session": 3,
       "title": "Cost per question, tail latency and re-index time",
-      "text": "Lab 4.3 · 25 min Cost per question, tail latency and re-index time Measure tokens and cost per question for three pipelines, the 95th-percentile latency of each retrieval stage, and the time to make a changed circular searchable, in full and incrementally. D4_3_measure_cost_per.ipynb Tokens and cost per question, three pipelines 6 min Latency by stage, and its tail 7 min One circular changes: re-index everything 5 min Re-index only what changed 5 min One table for the operations review 2 min ✱ Stretch: A latency budget per stage",
+      "text": "Lab 4.3 · 25 min Cost per question, tail latency and re-index time Measure tokens and cost per question for three pipelines, the 95th-percentile latency of each retrieval stage, and the time to make a changed circular searchable, in full and incrementally. Open in Colab Tokens and cost per question, three pipelines 6 min Latency by stage, and its tail 7 min One circular changes: re-index everything 5 min Re-index only what changed 5 min One table for the operations review 2 min ✱ Stretch: A latency budget per stage",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1500,7 +1500,7 @@
       "n": 39,
       "session": 4,
       "title": "Twenty failures, attributed by component",
-      "text": "Lab 4.4 · 25 min Twenty failures, attributed by component Attribute 20 reported failures to parsing, retrieval, ranking or generation from their traces, re-parse the parsing failures, search again, and compare the counts before and after. D4_4_attribute_20_failures.ipynb The attribution ladder 4 min Attribute each failure 8 min Count by component 3 min Fix the weakest component and run again 6 min Before and after 4 min ✱ Stretch: The second-weakest component",
+      "text": "Lab 4.4 · 25 min Twenty failures, attributed by component Attribute 20 reported failures to parsing, retrieval, ranking or generation from their traces, re-parse the parsing failures, search again, and compare the counts before and after. Open in Colab The attribution ladder 4 min Attribute each failure 8 min Count by component 3 min Fix the weakest component and run again 6 min Before and after 4 min ✱ Stretch: The second-weakest component",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

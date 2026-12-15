@@ -152,7 +152,7 @@ Lab 1.1 · 25 min
 
 Judge graded relevance for 40 bilingual queries in pairs, measure agreement with the reference judgements of test set v1, and score the supplied baseline by language and query type.
 
-[D1_1_judge_graded_relevance.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_1_judge_graded_relevance.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_1_judge_graded_relevance.ipynb)
 
 - [ ] The guideline and the pools (3 min)
 - [ ] Judge your 20 queries, in pairs (9 min)
@@ -300,7 +300,7 @@ Lab 1.2 · 25 min
 
 Run BM25 in SQLite full-text search on raw text and after your own Arabic normalisation and light stemming, and compare recall on Arabic and dialect queries.
 
-[D1_2_run_bm25_without.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_2_run_bm25_without.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_2_run_bm25_without.ipynb)
 
 - [ ] FTS5 on raw text: the baseline again (4 min)
 - [ ] Write the normaliser (7 min)
@@ -431,7 +431,7 @@ Lab 1.3 · 25 min
 
 Embed a 300-page sample with two open multilingual models, load the supplied full indexes and compare quality, index size and latency, exact and with HNSW.
 
-[D1_3_embed_300_page.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_3_embed_300_page.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_3_embed_300_page.ipynb)
 
 - [ ] Embed the 300-page sample (6 min)
 - [ ] What e5's prefixes are for (4 min)
@@ -552,7 +552,7 @@ Lab 1.4 · 25 min
 
 Fuse lexical and dense rankings, add a reranker on the fused top 30 and report the gain by language against the added latency in the Day 1 results table.
 
-[D1_4_fuse_lexical_dense.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_4_fuse_lexical_dense.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D1_4_fuse_lexical_dense.ipynb)
 
 - [ ] Reciprocal rank fusion (7 min)
 - [ ] Score fusion and the problem of scales (5 min)
