@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.6",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T15:00:52Z",
     "version": "2027.3.1",
@@ -33,7 +33,7 @@
       "n": 3,
       "session": 1,
       "title": "Retrieval is measured on its own",
-      "text": "Session 1 Retrieval is measured on its own Judge graded relevance against a written guideline Compute recall at 10, reciprocal rank and nDCG at 10 Report retrieval quality by language and query type 01",
+      "text": "Session 1 Retrieval is measured on its own Judge graded relevance against a written guideline Compute recall at 10, reciprocal rank and nDCG at 10 Report retrieval quality by language and query type 01 Day 1 Measure and search You are here Day 2 Prepare the corpus Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -123,7 +123,7 @@
       "n": 13,
       "session": 2,
       "title": "Lexical search and Arabic text",
-      "text": "Session 2 Lexical search and Arabic text Explain how BM25 weighs rare and repeated words Normalise Arabic text and apply light stemming on both sides Measure the gain on Arabic and dialect queries 02",
+      "text": "Session 2 Lexical search and Arabic text Explain how BM25 weighs rare and repeated words Normalise Arabic text and apply light stemming on both sides Measure the gain on Arabic and dialect queries 02 Day 1 Measure and search You are here Day 2 Prepare the corpus Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -222,7 +222,7 @@
       "n": 24,
       "session": 3,
       "title": "Dense retrieval and embedding choice",
-      "text": "Session 3 Dense retrieval and embedding choice Embed pages and queries with an open multilingual model Follow a model card's input conventions and show why they matter Compare exact and approximate indexes on quality, size and latency 03",
+      "text": "Session 3 Dense retrieval and embedding choice Embed pages and queries with an open multilingual model Follow a model card's input conventions and show why they matter Compare exact and approximate indexes on quality, size and latency 03 Day 1 Measure and search You are here Day 2 Prepare the corpus Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -312,7 +312,7 @@
       "n": 34,
       "session": 4,
       "title": "Hybrid search and reranking",
-      "text": "Session 4 Hybrid search and reranking Fuse two rankings with reciprocal rank fusion Rerank candidates with a cross-encoder Decide on a reranker from its gain and its 95th-percentile latency 04",
+      "text": "Session 4 Hybrid search and reranking Fuse two rankings with reciprocal rank fusion Rerank candidates with a cross-encoder Decide on a reranker from its gain and its 95th-percentile latency 04 Day 1 Measure and search You are here Day 2 Prepare the corpus Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -438,7 +438,7 @@
       "n": 4,
       "session": 1,
       "title": "Parsing is a separate problem",
-      "text": "Session 1 Parsing is a separate problem Score parsed text against reference text with a word error rate Score tables cell by cell Route pages to a parser by page type 01",
+      "text": "Session 1 Parsing is a separate problem Score parsed text against reference text with a word error rate Score tables cell by cell Route pages to a parser by page type 01 Day 1 Measure and search Day 2 Prepare the corpus You are here Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -537,7 +537,7 @@
       "n": 15,
       "session": 2,
       "title": "Chunking by structure",
-      "text": "Session 2 Chunking by structure Chunk documents by headings and keep the heading path Compare chunkings by retrieval on table questions Recommend a chunking from the evidence 02",
+      "text": "Session 2 Chunking by structure Chunk documents by headings and keep the heading path Compare chunkings by retrieval on table questions Recommend a chunking from the evidence 02 Day 1 Measure and search Day 2 Prepare the corpus You are here Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -618,7 +618,7 @@
       "n": 24,
       "session": 3,
       "title": "Dates, versions and duplicates",
-      "text": "Session 3 Dates, versions and duplicates Read effective dates and amended articles from circulars Keep a validity interval for every version Remove near-duplicates and write staleness tests 03",
+      "text": "Session 3 Dates, versions and duplicates Read effective dates and amended articles from circulars Keep a validity interval for every version Remove near-duplicates and write staleness tests 03 Day 1 Measure and search Day 2 Prepare the corpus You are here Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -690,7 +690,7 @@
       "n": 32,
       "session": 4,
       "title": "Permissions in the index",
-      "text": "Session 4 Permissions in the index Tag every chunk with its document's classification and roles Filter before ranking rather than after Run leak and utility tests from a student account 04",
+      "text": "Session 4 Permissions in the index Tag every chunk with its document's classification and roles Filter before ranking rather than after Run leak and utility tests from a student account 04 Day 1 Measure and search Day 2 Prepare the corpus You are here Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -807,7 +807,7 @@
       "n": 4,
       "session": 1,
       "title": "Search as tools for an agent",
-      "text": "Session 1 Search as tools for an agent Write search tools whose descriptions say when to use them Trace an agent's tool choices Judge a choice by its cost and its answer 01",
+      "text": "Session 1 Search as tools for an agent Write search tools whose descriptions say when to use them Trace an agent's tool choices Judge a choice by its cost and its answer 01 Day 1 Measure and search Day 2 Prepare the corpus Day 3 Agentic search and knowledge You are here Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -888,7 +888,7 @@
       "n": 13,
       "session": 2,
       "title": "Multi-step questions",
-      "text": "Session 2 Multi-step questions Write an iterative search loop with stop rules Compare single-shot and iterative search on accuracy, searches and tokens Set a search budget from the evidence 02",
+      "text": "Session 2 Multi-step questions Write an iterative search loop with stop rules Compare single-shot and iterative search on accuracy, searches and tokens Set a search budget from the evidence 02 Day 1 Measure and search Day 2 Prepare the corpus Day 3 Agentic search and knowledge You are here Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -960,7 +960,7 @@
       "n": 21,
       "session": 3,
       "title": "Assembling the context",
-      "text": "Session 3 Assembling the context Measure how an answer depends on where the answering passage sits in the context Assemble a context strongest first, without weak or duplicate passages, within a token budget Compare context designs on correct citations and tokens, by language 03",
+      "text": "Session 3 Assembling the context Measure how an answer depends on where the answering passage sits in the context Assemble a context strongest first, without weak or duplicate passages, within a token budget Compare context designs on correct citations and tokens, by language 03 Day 1 Measure and search Day 2 Prepare the corpus Day 3 Agentic search and knowledge You are here Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1068,7 +1068,7 @@
       "n": 33,
       "session": 4,
       "title": "Knowledge graphs for linked facts",
-      "text": "Session 4 Knowledge graphs for linked facts Build a graph of courses, prerequisites and rules from extracted facts Expose graph queries as tools Compare relationship answers with and without the graph 04",
+      "text": "Session 4 Knowledge graphs for linked facts Build a graph of courses, prerequisites and rules from extracted facts Expose graph queries as tools Compare relationship answers with and without the graph 04 Day 1 Measure and search Day 2 Prepare the corpus Day 3 Agentic search and knowledge You are here Day 4 Structured data and diagnosis Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1185,7 +1185,7 @@
       "n": 4,
       "session": 1,
       "title": "Questions over a warehouse",
-      "text": "Session 1 Questions over a warehouse Give a model a schema and ask it for SQL Measure execution accuracy against reference answers Classify text-to-SQL failures and what the model could read 01",
+      "text": "Session 1 Questions over a warehouse Give a model a schema and ask it for SQL Measure execution accuracy against reference answers Classify text-to-SQL failures and what the model could read 01 Day 1 Measure and search Day 2 Prepare the corpus Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1266,7 +1266,7 @@
       "n": 13,
       "session": 2,
       "title": "Semantic layers and validated SQL",
-      "text": "Session 2 Semantic layers and validated SQL Define metrics as version-controlled views and a catalog Compile and validate metric requests before running them Write the decision memo from the comparison 02",
+      "text": "Session 2 Semantic layers and validated SQL Define metrics as version-controlled views and a catalog Compile and validate metric requests before running them Write the decision memo from the comparison 02 Day 1 Measure and search Day 2 Prepare the corpus Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1356,7 +1356,7 @@
       "n": 23,
       "session": 3,
       "title": "Cost, latency and freshness",
-      "text": "Session 3 Cost, latency and freshness Compute tokens and cost per question for a pipeline Measure latency by stage and report its tail Re-index a changed document incrementally and mark its stale vector 03",
+      "text": "Session 3 Cost, latency and freshness Compute tokens and cost per question for a pipeline Measure latency by stage and report its tail Re-index a changed document incrementally and mark its stale vector 03 Day 1 Measure and search Day 2 Prepare the corpus Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1428,7 +1428,7 @@
       "n": 31,
       "session": 4,
       "title": "Diagnosing failures by component",
-      "text": "Session 4 Diagnosing failures by component Attribute a failure to parsing, retrieval, ranking or generation Fix the weakest component and measure again Explain why failures move down the ladder 04",
+      "text": "Session 4 Diagnosing failures by component Attribute a failure to parsing, retrieval, ranking or generation Fix the weakest component and measure again Explain why failures move down the ladder 04 Day 1 Measure and search Day 2 Prepare the corpus Day 3 Agentic search and knowledge Day 4 Structured data and diagnosis You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

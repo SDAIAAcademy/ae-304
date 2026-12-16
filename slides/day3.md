@@ -51,6 +51,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Trace an agent's tool choices
 - Judge a choice by its cost and its answer
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#search-as-tools] Give the model search as tools, and it decides what to look for
 
 *Agentic search*
@@ -166,6 +168,8 @@ Expose file listing, keyword search and vector search as tools, run 15 questions
 - Compare single-shot and iterative search on accuracy, searches and tokens
 - Set a search budget from the evidence
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#two-hop-questions] Some answers sit two pages apart, linked by a fact on the first
 
 *Multi-step questions*
@@ -259,6 +263,8 @@ Answer ten two-hop questions with one search and with an iterative loop that sea
 - Measure how an answer depends on where the answering passage sits in the context
 - Assemble a context strongest first, without weak or duplicate passages, within a token budget
 - Compare context designs on correct citations and tokens, by language
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#context-is-assembled] Search hands over a ranking; the model reads a context you assemble
 
@@ -414,6 +420,8 @@ Move the answering page through a context of 20 passages and measure how often t
 - Build a graph of courses, prerequisites and rules from extracted facts
 - Expose graph queries as tools
 - Compare relationship answers with and without the graph
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#facts-that-are-links] Some questions are about links between facts, not about any one page
 

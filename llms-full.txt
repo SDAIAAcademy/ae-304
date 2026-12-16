@@ -56,6 +56,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Compute recall at 10, reciprocal rank and nDCG at 10
 - Report retrieval quality by language and query type
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#university-assistant] A public university's regulations assistant answers students from 2,977 pages
 
 *The case study for four days*
@@ -186,6 +188,8 @@ Judge graded relevance for 40 bilingual queries in pairs, measure agreement with
 - Explain how BM25 weighs rare and repeated words
 - Normalise Arabic text and apply light stemming on both sides
 - Measure the gain on Arabic and dialect queries
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#inverted-index] An inverted index maps each word to the pages that contain it
 
@@ -335,6 +339,8 @@ Run BM25 in SQLite full-text search on raw text and after your own Arabic normal
 - Follow a model card's input conventions and show why they matter
 - Compare exact and approximate indexes on quality, size and latency
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#embeddings-as-meaning] An embedding places texts with similar meaning close together
 
 *Dense retrieval*
@@ -465,6 +471,8 @@ Embed a 300-page sample with two open multilingual models, load the supplied ful
 - Fuse two rankings with reciprocal rank fusion
 - Rerank candidates with a cross-encoder
 - Decide on a reranker from its gain and its 95th-percentile latency
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#errors-differ] Lexical and dense search fail on different queries
 
@@ -630,6 +638,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Score tables cell by cell
 - Route pages to a parser by page type
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#parsing-before-retrieval] Retrieval can only find what the parser wrote down
 
 *Corpus preparation*
@@ -770,6 +780,8 @@ Score a text-layer parser and a layout-aware parser on 30 scanned and digital pa
 - Compare chunkings by retrieval on table questions
 - Recommend a chunking from the evidence
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#why-chunk] A chunk is the unit the model reads: big enough to answer, small enough to rank
 
 *Chunking*
@@ -872,6 +884,8 @@ Chunk the study plans in fixed windows and by headings with their heading path, 
 - Keep a validity interval for every version
 - Remove near-duplicates and write staleness tests
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#superseded-rules] A rule amended by a circular is still in the corpus, and it still ranks
 
 *Dates and versions*
@@ -971,6 +985,8 @@ Read effective dates from the circulars, give every version a validity interval,
 - Tag every chunk with its document's classification and roles
 - Filter before ranking rather than after
 - Run leak and utility tests from a student account
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#search-can-leak] A search index without labels shows students what only staff may see
 
@@ -1104,6 +1120,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Trace an agent's tool choices
 - Judge a choice by its cost and its answer
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#search-as-tools] Give the model search as tools, and it decides what to look for
 
 *Agentic search*
@@ -1219,6 +1237,8 @@ Expose file listing, keyword search and vector search as tools, run 15 questions
 - Compare single-shot and iterative search on accuracy, searches and tokens
 - Set a search budget from the evidence
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#two-hop-questions] Some answers sit two pages apart, linked by a fact on the first
 
 *Multi-step questions*
@@ -1312,6 +1332,8 @@ Answer ten two-hop questions with one search and with an iterative loop that sea
 - Measure how an answer depends on where the answering passage sits in the context
 - Assemble a context strongest first, without weak or duplicate passages, within a token budget
 - Compare context designs on correct citations and tokens, by language
+
+Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#context-is-assembled] Search hands over a ranking; the model reads a context you assemble
 
@@ -1468,6 +1490,8 @@ Move the answering page through a context of 20 passages and measure how often t
 - Expose graph queries as tools
 - Compare relationship answers with and without the graph
 
+Course map: Day 3 of 4, session 4 of 4
+
 #### [day3#facts-that-are-links] Some questions are about links between facts, not about any one page
 
 *Knowledge graphs*
@@ -1609,6 +1633,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Measure execution accuracy against reference answers
 - Classify text-to-SQL failures and what the model could read
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#statistics-are-not-pages] No page holds "how many students enrolled last semester"
 
 *Questions over a warehouse*
@@ -1717,6 +1743,8 @@ Ask a model for SQL on 20 statistical questions over the student warehouse, meas
 - Define metrics as version-controlled views and a catalog
 - Compile and validate metric requests before running them
 - Write the decision memo from the comparison
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#governed-metrics] Define each metric once, as reviewed code, and let the model only choose
 
@@ -1846,6 +1874,8 @@ Answer the same 20 questions through a catalog of governed metrics with compiled
 - Measure latency by stage and report its tail
 - Re-index a changed document incrementally and mark its stale vector
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#three-operating-numbers] Three numbers decide whether the assistant can serve a whole university
 
 *Cost, latency and freshness*
@@ -1937,6 +1967,8 @@ Measure tokens and cost per question for three pipelines, the 95th-percentile la
 - Attribute a failure to parsing, retrieval, ranking or generation
 - Fix the weakest component and measure again
 - Explain why failures move down the ladder
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#model-is-bad] "The model is bad" is not a diagnosis
 

@@ -40,6 +40,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Compute recall at 10, reciprocal rank and nDCG at 10
 - Report retrieval quality by language and query type
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#university-assistant] A public university's regulations assistant answers students from 2,977 pages
 
 *The case study for four days*
@@ -170,6 +172,8 @@ Judge graded relevance for 40 bilingual queries in pairs, measure agreement with
 - Explain how BM25 weighs rare and repeated words
 - Normalise Arabic text and apply light stemming on both sides
 - Measure the gain on Arabic and dialect queries
+
+Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#inverted-index] An inverted index maps each word to the pages that contain it
 
@@ -319,6 +323,8 @@ Run BM25 in SQLite full-text search on raw text and after your own Arabic normal
 - Follow a model card's input conventions and show why they matter
 - Compare exact and approximate indexes on quality, size and latency
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#embeddings-as-meaning] An embedding places texts with similar meaning close together
 
 *Dense retrieval*
@@ -449,6 +455,8 @@ Embed a 300-page sample with two open multilingual models, load the supplied ful
 - Fuse two rankings with reciprocal rank fusion
 - Rerank candidates with a cross-encoder
 - Decide on a reranker from its gain and its 95th-percentile latency
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#errors-differ] Lexical and dense search fail on different queries
 

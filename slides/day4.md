@@ -51,6 +51,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Measure execution accuracy against reference answers
 - Classify text-to-SQL failures and what the model could read
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#statistics-are-not-pages] No page holds "how many students enrolled last semester"
 
 *Questions over a warehouse*
@@ -159,6 +161,8 @@ Ask a model for SQL on 20 statistical questions over the student warehouse, meas
 - Define metrics as version-controlled views and a catalog
 - Compile and validate metric requests before running them
 - Write the decision memo from the comparison
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#governed-metrics] Define each metric once, as reviewed code, and let the model only choose
 
@@ -288,6 +292,8 @@ Answer the same 20 questions through a catalog of governed metrics with compiled
 - Measure latency by stage and report its tail
 - Re-index a changed document incrementally and mark its stale vector
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#three-operating-numbers] Three numbers decide whether the assistant can serve a whole university
 
 *Cost, latency and freshness*
@@ -379,6 +385,8 @@ Measure tokens and cost per question for three pipelines, the 95th-percentile la
 - Attribute a failure to parsing, retrieval, ranking or generation
 - Fix the weakest component and measure again
 - Explain why failures move down the ladder
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#model-is-bad] "The model is bad" is not a diagnosis
 

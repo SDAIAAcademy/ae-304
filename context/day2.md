@@ -51,6 +51,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Score tables cell by cell
 - Route pages to a parser by page type
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#parsing-before-retrieval] Retrieval can only find what the parser wrote down
 
 *Corpus preparation*
@@ -191,6 +193,8 @@ Score a text-layer parser and a layout-aware parser on 30 scanned and digital pa
 - Compare chunkings by retrieval on table questions
 - Recommend a chunking from the evidence
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#why-chunk] A chunk is the unit the model reads: big enough to answer, small enough to rank
 
 *Chunking*
@@ -293,6 +297,8 @@ Chunk the study plans in fixed windows and by headings with their heading path, 
 - Keep a validity interval for every version
 - Remove near-duplicates and write staleness tests
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#superseded-rules] A rule amended by a circular is still in the corpus, and it still ranks
 
 *Dates and versions*
@@ -392,6 +398,8 @@ Read effective dates from the circulars, give every version a validity interval,
 - Tag every chunk with its document's classification and roles
 - Filter before ranking rather than after
 - Run leak and utility tests from a student account
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#search-can-leak] A search index without labels shows students what only staff may see
 
