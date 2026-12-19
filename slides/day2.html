@@ -186,13 +186,13 @@ def wer(ref, out):
 
 <section class="slide" data-label="Fixed windows" id="fixed-windows-cut-tables" data-lo="LO3">
   <div class="kicker">The library default</div>
-  <h2>A fixed window starts a new chunk every 120 words</h2>
+  <h2>A fixed window cuts the text into chunks of 120 words</h2>
   <div class="trace s">
-    <div class="ev result"><b>window 1</b>... | Total | 14 | | ### Year 1 · Semester 2 | Code | Course | Credit hours | Prerequisite | |---|---|---|---| | ACC 101 | Introduction to Financial ...</div>
-    <div class="ev result dim frag"><b>window 2</b>... Accounting | 3 | UNI 105 | | ACC 112 | ...</div>
+    <div class="ev result"><b>window 1</b>... ### Year 2 · Semester 3 | Code | Course | Credit hours | Prerequisite | ... | ACC 212 | Zakat and Tax | 3 | ACC 101 | | UNI 105</div>
+    <div class="ev result dim frag"><b>window 2</b>| Prerequisite | ... | UNI 105 | Calculus I | 3 | None | | UNI 106 | Calculus II | 3 | UNI 105 | ...</div>
   </div>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Windows cut tables wherever the count falls. Window 2 has lost its semester, and neither window names the programme: no single chunk says where in which plan a course is taught.</div>
-  <aside class="notes"><p>Read window 1 and point at where it stops, in the middle of a row. Press 1: the next window. Ask: in which plan and semester is ACC 112 taught? Press 2: the semester stayed behind in window 1, and neither window names the plan.</p><p>The first window of the Accounting plan, printed in Lab 2.2 step 2 (120-word windows, 210 chunks over 30 plans). Overlap between windows helps a little and doubles the index.</p></aside>
+  <aside class="notes"><p>Read window 1 and point at where it stops, in the middle of a row. Press 1: the next window. Ask: from window 2 alone, in which plan and semester is UNI 106 taught? Press 2: the semester stayed behind in window 1, and neither window names the plan.</p><p>These are the second and third windows of the Accounting plan, cut as in Lab 2.2 step 2: 120 words each, a new one every 100 words, so 20 words are shared (210 chunks over 30 plans). The shared words help a little and make the index about a fifth larger.</p></aside>
 </section>
 
 <section class="slide" data-label="Headings" id="chunk-by-heading" data-lo="LO3">

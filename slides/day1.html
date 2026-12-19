@@ -378,7 +378,7 @@ model.encode("passage: " + page_text)</code></pre>
   <h2>Two embedding costs: the pages and the query</h2>
   <div class="cols cols-3">
     <div class="stat frag"><div class="big">7.3 min</div><div class="lbl">to embed all 2,977 pages with e5: once, offline</div></div>
-    <div class="stat frag"><div class="big">82 ms</div><div class="lbl">to embed one query with e5, online, every time: <dfn data-term="95th percentile|p95">95th percentile</dfn> (p95): 95 of 100 queries are faster</div></div>
+    <div class="stat frag"><div class="big">82 ms</div><div class="lbl">to embed one query with e5, online, every time. This is the <dfn data-term="95th percentile|p95">95th percentile</dfn> (p95): 95 of 100 queries are faster</div></div>
     <div class="stat frag"><div class="big">252 ms</div><div class="lbl">to embed one query with MiniLM, p95</div></div>
   </div>
   <p class="small mt">Measured on a shared laptop; your numbers will differ.</p>
