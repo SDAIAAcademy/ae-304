@@ -73,7 +73,7 @@
   <aside class="notes"><p>Read the four meanings, then ask the room to name a page of each grade for the query in the last column. Press 1: the grade 3 page. Press 2: the grade 2 circular. Press 3: the grade 1 and grade 0 pages. Press 4: the guideline.</p><p>The grades 1 to 3 are real rows of test set v1 for query Q02 (data/testset/v1/qrels.jsonl); Article 58 was ranked second by the baseline and is not judged, so it counts as 0. Point out the grade-2 circular: it changes the deadline, so the full answer needs both pages. Which one is current comes back in Day 2 Session 3 as effective dates.</p></aside>
 </section>
 
-<section class="slide" data-label="Pooling" id="pooling" data-lo="LO1">
+<section class="slide" data-label="What to judge" id="pooling" data-lo="LO1">
   <div class="kicker">Which pages get judged</div>
   <h2>Nobody can judge 2,977 pages for every query</h2>
   <div class="cols cols-2">
@@ -97,7 +97,7 @@
   <h2>Three numbers catch three different failures</h2>
   <div class="cols cols-3">
     <div class="card c-teal frag"><h4>Recall at 10</h4><p class="small mb0">Share of relevant pages in the top 10. The model cannot read what is missing.</p></div>
-    <div class="card c-cyan frag"><h4><dfn data-term="reciprocal rank|RR|MRR">Reciprocal rank</dfn> (RR)</h4><p class="small mb0">Does the answer come first? 1 over the rank of the first relevant page; averaged over queries, MRR.</p></div>
+    <div class="card c-cyan frag"><h4><dfn data-term="reciprocal rank|RR|MRR">Reciprocal rank</dfn> (RR)</h4><p class="small mb0">Does the answer come first? 1 over the rank of the first relevant page; averaged over queries, the mean reciprocal rank (MRR).</p></div>
     <div class="card c-purple frag"><h4><dfn>nDCG</dfn> at 10</h4><p class="small mb0"><span data-noterm>Normalised discounted cumulative gain</span>: higher grades at higher ranks count more, scaled 0 to 1.</p></div>
   </div>
   <pre class="code s mt frag" data-file="Lab 1.1 · the gain of one ranking"><code class="language-python">dcg = sum((2**grade[p] - 1) / log2(rank + 1) for rank, p in enumerate(top10, 1))
@@ -138,7 +138,7 @@ ndcg = dcg / ideal_dcg   # the same sum over the best possible order</code></pre
     <li class="frag"><b>Small sets are noisy</b>: 0.01 on 60 queries is not a finding</li>
   </ul>
   <div class="callout note mt frag"><b>For a Saudi university.</b> An Arabic assistant measured only in English has not been measured.</div>
-  <aside class="notes"><p>Ask what the next team needs to repeat your number. Press 1: a versioned test set. Press 2: one file per run. Press 3: slices before averages. Press 4: noise on small sets. Press 5: what this means for an Arabic assistant; half of test set v1 is Arabic, a third of that Gulf dialect.</p><p>The lab saves artifacts/D1_1/baseline_report.json: this is the format the capstone README reports. Multilingual benchmarks such as MIRACL report results per language for the same reason. Sources: MIRACL (see course sources).</p></aside>
+  <aside class="notes"><p>The heading is one rule of the report; ask what else the next team needs to trust and repeat your number. Press 1: a versioned test set. Press 2: one file per run. Press 3: the heading's rule, slices before averages, and why. Press 4: noise on small sets. Press 5: what this means for an Arabic assistant; half of test set v1 is Arabic, a third of that Gulf dialect.</p><p>The lab saves artifacts/D1_1/baseline_report.json: this is the format the capstone README reports. Multilingual benchmarks such as MIRACL report results per language for the same reason. Sources: MIRACL (see course sources).</p></aside>
 </section>
 
 <section class="slide" id="check-graded-judgements" data-lo="LO1">
@@ -164,7 +164,7 @@ ndcg = dcg / ideal_dcg   # the same sum over the best possible order</code></pre
 <!-- ======================= SESSION 2 ======================= -->
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
-<section class="slide" data-label="Inverted index" id="inverted-index" data-lo="LO2">
+<section class="slide" data-label="Word lookup" id="inverted-index" data-lo="LO2">
   <div class="kicker">Searching by words</div>
   <h2>How does search find a word without reading every page?</h2>
   <div class="cols cols-2">
@@ -236,7 +236,8 @@ SELECT id, bm25(idx) FROM idx
   <div class="bars">
     <div class="row"><span>Arabic, raw</span><div class="bar c-coral" style="--w:34%"></div><span class="val">0.340</span></div>
     <div class="row"><span>Arabic, normalised</span><div class="bar c-teal frag" data-frag="a" style="--w:43.5%"></div><span class="val frag" data-frag="a">0.435</span></div>
-    <div class="row"><span>English, either</span><div class="bar c-cyan frag" data-frag="b" style="--w:43.2%"></div><span class="val frag" data-frag="b">0.432</span></div>
+    <div class="row"><span>English, raw</span><div class="bar c-coral" style="--w:43.2%"></div><span class="val">0.432</span></div>
+    <div class="row"><span>English, normalised</span><div class="bar c-cyan frag" data-frag="b" style="--w:43.2%"></div><span class="val frag" data-frag="b">0.432</span></div>
     <div class="row"><span>Dialect, raw</span><div class="bar c-coral" style="--w:5%"></div><span class="val">0.05</span></div>
     <div class="row"><span>Dialect, normalised</span><div class="bar c-teal frag" data-frag="c" style="--w:25%"></div><span class="val frag" data-frag="c">0.25</span></div>
   </div>
@@ -245,7 +246,7 @@ SELECT id, bm25(idx) FROM idx
 </section>
 
 <section class="slide" data-label="Dialect" id="dialect-failures" data-lo="LO2">
-  <div class="kicker">Read the failures, not only the score</div>
+  <div class="kicker">One question, read by hand</div>
   <h2>A dialect question after the cleaning: what comes back?</h2>
   <div class="chat">
     <div class="msg user"><span class="who">Student</span><span class="ar">ابي اوقف دراستي ترم كم مره يسمحون</span></div>
@@ -266,7 +267,9 @@ SELECT id, bm25(idx) FROM idx
         <tr><td class="ar">ماد</td><td class="num frag" data-frag="a">119</td></tr>
         <tr><td class="ar">سجل</td><td class="num frag" data-frag="a">43</td></tr>
         <tr><td class="ar">ما</td><td class="num frag" data-frag="a">7</td></tr>
-        <tr><td class="ar">كملت · يكتب · وش</td><td class="num frag" data-frag="b">0</td></tr>
+        <tr><td class="ar">كملت</td><td class="num frag" data-frag="b">0</td></tr>
+        <tr><td class="ar">يكتب</td><td class="num frag" data-frag="b">0</td></tr>
+        <tr><td class="ar">وش</td><td class="num frag" data-frag="b">0</td></tr>
       </table>
     </div>
     <div class="stack">
@@ -343,7 +346,7 @@ SELECT id, bm25(idx) FROM idx
     <pre class="code s" data-file="Lab 1.3 · step 2"><code class="language-python">model.encode("query: " + question)
 model.encode("passage: " + page_text)</code></pre>
     <table class="t small">
-      <tr><th>nDCG@10, dense e5</th><th class="num">with prefixes</th><th class="num">without</th></tr>
+      <tr><th>nDCG@10, dense e5</th><th class="num">with prefixes</th><th class="num frag" data-frag="a">without</th></tr>
       <tr><td>Arabic</td><td class="num">0.375</td><td class="num frag" data-frag="a">0.354</td></tr>
       <tr><td>English</td><td class="num">0.639</td><td class="num frag" data-frag="a">0.615</td></tr>
       <tr><td>All</td><td class="num">0.507</td><td class="num frag" data-frag="a">0.484</td></tr>
@@ -372,14 +375,14 @@ model.encode("passage: " + page_text)</code></pre>
 
 <section class="slide" data-label="Cost" id="embedding-cost" data-lo="LO2">
   <div class="kicker">What embedding costs</div>
-  <h2>Pages are embedded once, offline; every query is embedded online</h2>
+  <h2>Two embedding costs: the pages and the query</h2>
   <div class="cols cols-3">
-    <div class="stat frag"><div class="big">7.3 min</div><div class="lbl">to embed all 2,977 pages with e5, laptop processor</div></div>
-    <div class="stat frag"><div class="big">82 ms</div><div class="lbl">e5 query embedding, <dfn data-term="95th percentile|p95">95th percentile</dfn> (p95): 95 of 100 queries are faster</div></div>
-    <div class="stat frag"><div class="big">252 ms</div><div class="lbl">MiniLM query embedding, p95</div></div>
+    <div class="stat frag"><div class="big">7.3 min</div><div class="lbl">to embed all 2,977 pages with e5: once, offline</div></div>
+    <div class="stat frag"><div class="big">82 ms</div><div class="lbl">to embed one query with e5, online, every time: <dfn data-term="95th percentile|p95">95th percentile</dfn> (p95): 95 of 100 queries are faster</div></div>
+    <div class="stat frag"><div class="big">252 ms</div><div class="lbl">to embed one query with MiniLM, p95</div></div>
   </div>
   <p class="small mt">Measured on a shared laptop; your numbers will differ.</p>
-  <aside class="notes"><p>Ask which cost a student feels. Press 1: the pages, once, in minutes. Press 2: one query with e5, and what a 95th percentile is. Press 3: the same with MiniLM.</p><p>The 300-page sample took 44.1 s (e5) and 27.4 s (MiniLM). Sources: the timings are in data/reference/timings.json, written by labs/_tools/make_vectors.py. MiniLM was faster to index here but slower per query on this machine; timings on a shared laptop are noisy, which is why the lab reports the 95th percentile and not one run.</p></aside>
+  <aside class="notes"><p>Ask which cost a student feels. Press 1: the pages, once, offline, so no student waits for it. Press 2: one query with e5, the cost every student feels, and what a 95th percentile is. Press 3: the same with MiniLM.</p><p>The 300-page sample took 44.1 s (e5) and 27.4 s (MiniLM). Sources: the timings are in data/reference/timings.json, written by labs/_tools/make_vectors.py. MiniLM was faster to index here but slower per query on this machine; timings on a shared laptop are noisy, which is why the lab reports the 95th percentile and not one run.</p></aside>
 </section>
 
 <section class="slide" data-label="One space" id="one-model-per-index" data-lo="LO2">
@@ -426,7 +429,7 @@ model.encode("passage: " + page_text)</code></pre>
     <div class="flow v">
       <div class="step c-teal"><b>Exact (flat)</b>every page, every query: perfect recall, linear time</div>
       <div class="arrow">↓</div>
-      <div class="step c-cyan"><b>Approximate (HNSW)</b>a layered graph, coarse to fine: a few hundred comparisons</div>
+      <div class="step c-cyan"><b>Approximate (HNSW)</b>hierarchical navigable small world: a layered graph, coarse to fine, a few hundred comparisons</div>
     </div>
     <table class="t small">
       <tr><th>2,617 Public pages</th><th class="num">e5</th><th class="num">MiniLM</th></tr>
@@ -437,7 +440,7 @@ model.encode("passage: " + page_text)</code></pre>
       <tr><td>Exact p95</td><td class="num frag" data-frag="c">1.15 ms</td><td class="num frag" data-frag="c">1.29 ms</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Ask what an approximate index gives up, and what it buys. Press 1: the share of the exact top 10 it keeps. Press 2: the sizes. Press 3: the times.</p><p>HNSW stands for hierarchical navigable small world. At 3,000 pages exact search is already fast; the point is what you give up at a million. With efSearch 32 e5's overlap was 0.897; at 64 it is 0.922. That knob trades recall for time. Tools: FAISS in the lab; pgvector, Qdrant and LanceDB offer the same index types. Memory is usually the first limit on modest hardware: the lab's stretch stores the vectors in eight bits (scalar quantisation), an option most vector databases offer.</p></aside>
+  <aside class="notes"><p>Read the two boxes. Ask for two guesses: how many of the exact top 10 does HNSW still return, and how much time does it save on 2,617 pages? Press 1: the share of the exact top 10 it keeps. Press 2: the sizes. Press 3: the times.</p><p>At 3,000 pages exact search is already fast; the point is what you give up at a million. With efSearch 32 e5's overlap was 0.897; at 64 it is 0.922. That knob trades recall for time. Tools: FAISS in the lab; pgvector, Qdrant and LanceDB offer the same index types. Memory is usually the first limit on modest hardware: the lab's stretch stores the vectors in eight bits (scalar quantisation), an option most vector databases offer.</p></aside>
 </section>
 
 <section class="slide" id="check-embedding-choice" data-lo="LO2">
@@ -527,7 +530,7 @@ model.encode("passage: " + page_text)</code></pre>
     <div class="card c-teal flat frag"><h4>Why it is better</h4><p class="small mb0">It judges whether this page answers this question.</p></div>
     <div class="card c-coral flat frag"><h4>Why it is slow</h4><p class="small mb0">One pass per candidate per query; nothing is computed ahead.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: the second stage reorders the candidates. Press 2: only the top 5 go to the model that answers. Ask what it costs to read every pair. Press 3: why it is better. Press 4: why it is slow.</p><p>The lab uses mmarco-mMiniLMv2-L12-H384-v1, a multilingual cross-encoder with open weights. Its scores for the fused candidates are supplied (data/reference/rerank_scores.json), computed once on a laptop, so no participant downloads it; they cover 92% of the fused top 30.</p></aside>
+  <aside class="notes"><p>Press 1: the second stage reorders the candidates. Press 2: only the top 5 go to the model that answers. Press 3: why it is better. Ask which of its calls could be made before the query arrives, as the page embeddings were. Press 4: none, so it is slow.</p><p>The lab uses mmarco-mMiniLMv2-L12-H384-v1, a multilingual cross-encoder with open weights. Its scores for the fused candidates are supplied (data/reference/rerank_scores.json), computed once on a laptop, so no participant downloads it; they cover 92% of the fused top 30.</p></aside>
 </section>
 
 <section class="slide" data-label="Results" id="day1-results-table" data-lo="LO2">
@@ -541,7 +544,7 @@ model.encode("passage: " + page_text)</code></pre>
     <tr><td>hybrid RRF + rerank 30</td><td class="num frag" data-frag="b">0.566</td><td class="num frag" data-frag="b">0.700</td><td class="num frag" data-frag="b">0.499</td><td class="num frag" data-frag="b">0.872</td><td class="num frag" data-frag="c">10,971</td></tr>
   </table>
   <p class="caption frag" data-frag="c">Reranking gains the most and costs a hundred times the latency, on a laptop without a GPU.</p>
-  <aside class="notes"><p>Give the room a minute with the first two rows. Press 1: fusion. Press 2: the reranker's scores. Ask what it costs. Press 3: 11 seconds.</p><p>Latency includes the query embedding, measured once. This table is LO2's evidence. Be honest about the last column: 11 seconds is a laptop processor under load; on a GPU the same reranker runs in tens of milliseconds. The lesson is not the number but the method: put the gain and its latency in the same row.</p></aside>
+  <aside class="notes"><p>Give the room a minute with the first two rows. Press 1: fusion. Press 2: the reranker's scores. Ask for a guess at its p95. Press 3: 11 seconds.</p><p>Latency includes the query embedding, measured once. This table is LO2's evidence. Be honest about the last column: 11 seconds is a laptop processor under load; on a GPU the same reranker runs in tens of milliseconds. The lesson is not the number but the method: put the gain and its latency in the same row.</p></aside>
 </section>
 
 <section class="slide" data-label="Depth" id="rerank-depth" data-lo="LO2">

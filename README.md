@@ -22,7 +22,7 @@ Participants build and measure the retrieval layer of a language model system fo
 | LO2 | Implement lexical, dense, hybrid and reranked search with Arabic normalisation and compare them on quality and latency, given the corpus and the test set | Applied | a results table with ranking metrics and 95th-percentile latency per method |
 | LO3 | Analyse parsing and chunking choices by scoring two parsers and two chunking schemes, given 30 scanned and digital pages with tables | Applied | a parsing score per page type and a retrieval comparison with a recommendation |
 | LO4 | Build retrieval that never returns a document the requester may not see or a superseded rule, given role labels and effective dates on every chunk | Performance | a passing suite of leak and staleness tests |
-| LO5 | Design an agentic search component that chooses among search tools and a small knowledge graph within a context budget, given 15 multi-step questions, a graph of linked course rules and a token budget | Performance | traces and a comparison with single-shot search on accuracy, tool calls and tokens |
+| LO5 | Design an agentic search component and the context it hands to the model, choosing among search tools and a small knowledge graph and assembling the passages, given 15 multi-step questions, a graph of linked course rules and a token budget | Performance | traces, a comparison with single-shot search on accuracy, tool calls and tokens, and a context design measured on correct citations and tokens |
 | LO6 | Evaluate free text-to-SQL against a semantic layer with validated SQL and decide which to ship, given 20 statistical questions with reference answers | Performance | execution accuracy for both and a one-page decision memo |
 
 <!-- academy:units -->

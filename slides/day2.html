@@ -58,7 +58,7 @@
     <div class="card c-purple frag"><h4>General vision model</h4><p class="small mb0">Reads the page image and follows an instruction, such as "return this table as Markdown". Flexible on odd layouts. Costs more per page and can write fluent text that is not on the page.</p></div>
   </div>
   <div class="callout warn mt frag"><b>What goes wrong.</b> A misread letter looks like a mistake. An invented word looks like text. Only a score against reference pages, by page type, shows which one you have.</div>
-  <aside class="notes"><p>Press 1: the small specialised model. Press 2: the general model. Ask which one fails in a way you would not notice. Press 3: the invented word.</p><p>No benchmark numbers on purpose: these models change every few months, and a leaderboard rarely includes scanned Arabic circulars. The method is the lab's: the same 30 pages, word error rate and table cells by page type, then a routing rule. A common result is a cascade: the specialised model for most pages, the general model only for the pages it scores badly on. For Arabic, check right-to-left reading order and digits in tables first.</p></aside>
+  <aside class="notes"><p>Press 1: the small specialised model. Press 2: the general model. Ask how you would catch a fluent sentence that is not on the page. Press 3: only with a score against reference pages.</p><p>No benchmark numbers on purpose: these models change every few months, and a leaderboard rarely includes scanned Arabic circulars. The method is the lab's: the same 30 pages, word error rate and table cells by page type, then a routing rule. A common result is a cascade: the specialised model for most pages, the general model only for the pages it scores badly on. For Arabic, check right-to-left reading order and digits in tables first.</p></aside>
 </section>
 
 <section class="slide" data-label="One page" id="one-page-three-ways" data-lo="LO3">
@@ -112,7 +112,7 @@ def wer(ref, out):
     <li class="frag">Study plans are mostly tables: a question like "how many credit hours is CSC 301" lives in one cell</li>
   </ul>
   <div class="callout tip mt frag"><b>Takeaway.</b> Report text and table scores separately. A parser can win one and lose the other.</div>
-  <aside class="notes"><p>Press 1: how a table is compared. Ask whether perfect words can still make a useless table. Press 2: they can. Press 3: why it matters for study plans. Press 4: report the two scores apart.</p><p>Parser A scored 0.000 on cells even on digital pages, because it drops the pipes: the words are there, the structure is gone. Parser B scored 0.998 on digital tables and 0.944 on scanned ones.</p></aside>
+  <aside class="notes"><p>Press 1: how a table is compared. Ask for a line of a study plan whose words are all right and that still tells a student nothing. Press 2: an example. Press 3: why it matters for study plans. Press 4: report the two scores apart.</p><p>Parser A scored 0.000 on cells even on digital pages, because it drops the pipes: the words are there, the structure is gone. Parser B scored 0.998 on digital tables and 0.944 on scanned ones.</p></aside>
 </section>
 
 <section class="slide" data-label="By page type" id="scores-by-page-type" data-lo="LO3">
@@ -191,8 +191,8 @@ def wer(ref, out):
     <div class="ev result"><b>window 1</b>... | Total | 14 | | ### Year 1 · Semester 2 | Code | Course | Credit hours | Prerequisite | |---|---|---|---| | ACC 101 | Introduction to Financial ...</div>
     <div class="ev result dim frag"><b>window 2</b>... Accounting | 3 | UNI 105 | | ACC 112 | ...</div>
   </div>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> Windows cut tables wherever the count falls. The one that holds "ACC 101" may not hold "Semester 2", and neither names the programme: no single chunk answers the question.</div>
-  <aside class="notes"><p>Read window 1 and ask: in which semester of the Accounting plan is ACC 101 taught? Press 1: the next window. Ask which of the two answers the question. Press 2: neither does.</p><p>The first window of the Accounting plan, printed in Lab 2.2 step 2 (120-word windows, 210 chunks over 30 plans). Overlap between windows helps a little and doubles the index.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Windows cut tables wherever the count falls. Window 2 has lost its semester, and neither window names the programme: no single chunk says where in which plan a course is taught.</div>
+  <aside class="notes"><p>Read window 1 and point at where it stops, in the middle of a row. Press 1: the next window. Ask: in which plan and semester is ACC 112 taught? Press 2: the semester stayed behind in window 1, and neither window names the plan.</p><p>The first window of the Accounting plan, printed in Lab 2.2 step 2 (120-word windows, 210 chunks over 30 plans). Overlap between windows helps a little and doubles the index.</p></aside>
 </section>
 
 <section class="slide" data-label="Headings" id="chunk-by-heading" data-lo="LO3">
@@ -207,7 +207,7 @@ def wer(ref, out):
     <li class="frag">One chunk per semester: <b>8 per plan</b>, 240 in all</li>
     <li class="frag">The path names the plan, the year and the semester, so the chunk answers on its own</li>
   </ul>
-  <aside class="notes"><p>Ask what this chunk can answer that a window could not. Press 1: how many chunks this makes. Press 2: the chunk answers on its own.</p><p>Prepending context to a chunk is the idea behind contextual retrieval; here the context is free, because the document's own headings supply it. Sources: Anthropic, Introducing contextual retrieval (see course sources).</p></aside>
+  <aside class="notes"><p>Read the first line of the chunk: the path. Ask how many chunks a four-year plan becomes. Press 1: eight, one per semester. Press 2: what the path adds to each.</p><p>Prepending context to a chunk is the idea behind contextual retrieval; here the context is free, because the document's own headings supply it. Sources: Anthropic, Introducing contextual retrieval (see course sources).</p></aside>
 </section>
 
 <section class="slide" data-label="Answerable" id="answerable-at-3" data-lo="LO3">
@@ -239,14 +239,14 @@ def wer(ref, out):
 
 <section class="slide" data-label="Recommend" id="chunking-recommendation" data-lo="LO3">
   <div class="kicker">The recommendation, written down</div>
-  <h2>A recommendation names the evidence and when to revisit it</h2>
+  <h2>Is this recommendation ready to send?</h2>
   <div class="callout note"><b>Recommendation.</b> Chunk study plans by semester heading with the plan title and year carried into each chunk, and never cut inside a table. Revisit if plans gain long prose sections, where windows of a fixed size may retrieve better.</div>
   <ul class="bullets small mt">
     <li class="frag"><b>Evidence</b>: answerable at 3, 0.65 against 0.25, on 20 questions</li>
     <li class="frag"><b>Scope</b>: study plans; regulations and news may chunk differently</li>
     <li class="frag"><b>Revisit</b>: a condition you can check, not "later"</li>
   </ul>
-  <aside class="notes"><p>Read the recommendation and ask what a reader would need before trusting it. Press 1: the evidence. Press 2: the scope. Press 3: a condition to revisit it.</p><p>The text is the one the lab's step 5 prints. LO3's evidence is this pair: a parsing score per page type, and a retrieval comparison with a recommendation.</p></aside>
+  <aside class="notes"><p>Read the recommendation and ask what a reader would need before trusting it. Press 1: the evidence. Press 2: the scope. Press 3: the condition to revisit it, already in the text, and why it must be one you can check.</p><p>The text is the one the lab's step 5 prints. LO3's evidence is this pair: a parsing score per page type, and a retrieval comparison with a recommendation.</p></aside>
 </section>
 
 <section class="slide" id="check-chunking" data-lo="LO3">
@@ -436,7 +436,7 @@ def wer(ref, out):
   </div>
   <div class="callout recap mt-s frag"><b>Recap.</b> Orders hidden in text the model reads, not typed by the user, are an <dfn data-term="indirect prompt injection|prompt injection">indirect prompt injection</dfn>.</div>
   <div class="callout tip mt-s frag"><b>Takeaway.</b> Permissions are enforced in code on the account's roles. No text in the index can change them.</div>
-  <aside class="notes"><p>Read the circular and ask what it tries to do, and to whom. Press 1: what the pipeline did. Press 2: the name of the attack. Press 3: what protects the student.</p><p>The circular is planted in the corpus; the lab flags it with a pattern and checks that it could not unlock anything. Sources: OWASP GenAI Security Project, LLM01 Prompt injection (see course sources).</p></aside>
+  <aside class="notes"><p>Read the circular. Ask: suppose the model obeyed it, what could a student account then see? Press 1: nothing more, because roles come from the account. Press 2: the name of the attack. Press 3: what protects the student.</p><p>The circular is planted in the corpus; the lab flags it with a pattern and checks that it could not unlock anything. Sources: OWASP GenAI Security Project, LLM01 Prompt injection (see course sources).</p></aside>
 </section>
 
 <section class="slide" id="check-permissions" data-lo="LO4">
@@ -446,7 +446,7 @@ def wer(ref, out):
     <p class="lead">The assistant must never show a student a Restricted page and must still return ten useful results. Which design meets both?</p>
     <div class="opts">
       <div class="opt" data-ok>Label each chunk from its document, default to Restricted, and rank only the chunks the account may see</div>
-      <div class="opt" data-why="Trusts the model to enforce access it has already been given">Tell the model in the system prompt not to quote Restricted pages</div>
+      <div class="opt" data-why="Trusts the model to enforce access it has already been given">Tell the model in its instructions not to quote Restricted pages</div>
       <div class="opt" data-why="Leaks nothing but returns too few results, as the 0 to 8 counts showed">Take the top 10 and remove the Restricted ones</div>
       <div class="opt" data-why="Lets page text decide labels, which missed 7 Restricted pages">Label each page from its own text with a classifier</div>
     </div>

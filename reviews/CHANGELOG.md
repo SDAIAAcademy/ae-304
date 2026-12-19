@@ -9,6 +9,8 @@
 - Corrected: `near-duplicates` (day 2) said word shingles are runs of 3 words; Lab 2.3 uses runs of 5, and the overlap on the slide was measured with 5.
 - Removed: the next-course line on the capstone's `what-next`.
 - Practice: `re-lo1-pool-bias`, `re-lo2-normalise-query` and `re-lo2-exact-or-approximate` no longer use a term from a later session; keys are unchanged.
+- Review fixes: questions in the notes that a heading, label or kicker already answered are reworded, or the slide text is now neutral (all four days). `normalisation-gain` shows raw English beside normalised English. HNSW and MRR are spelled out on their slides. `iterative-trace` is now about how to word each search.
+- Review fixes: `check-permissions` and `check-context-order` say one option each in plain words; keys are unchanged. The note of `assemble-code` gives the right near-duplicate measure. The README states LO5 as `course.json` does.
 
 ## 2027.3.1 (2026-12-15)
 

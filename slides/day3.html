@@ -68,7 +68,7 @@
     <li class="frag">Examples of when to use it beat a list of features</li>
     <li class="frag">A misleading description changes the choices</li>
   </ul>
-  <aside class="notes"><p>Ask what the model knows about this function: only these lines. Press 1: where the description comes from. Press 2: what to write in it. Press 3: what a bad one does.</p><p>The schema is generated from the signature and the docstring by U.tool_schema, so the description cannot drift from the code. With a live model, the stretch is the most instructive five minutes of the day: swap the descriptions of keyword and vector search and rerun.</p></aside>
+  <aside class="notes"><p>These lines are all the model knows about the function. Press 1: where the description comes from. Press 2: what to write in it. Ask what a wrong description would do. Press 3: the choices change.</p><p>The schema is generated from the signature and the docstring by U.tool_schema, so the description cannot drift from the code. With a live model, the stretch is the most instructive five minutes of the day: swap the descriptions of keyword and vector search and rerun.</p></aside>
 </section>
 
 <section class="slide" data-label="The loop" id="tool-loop" data-lo="LO5">
@@ -168,17 +168,17 @@ while True:
 </section>
 
 <section class="slide" data-label="Trace" id="iterative-trace" data-lo="LO5">
-  <div class="kicker">One question, three searches</div>
-  <h2>What GPA does the college that teaches CLS 334 ask for?</h2>
+  <div class="kicker">The same question, three searches</div>
+  <h2>How should each search be worded?</h2>
   <div class="trace s">
-    <div class="ev call"><b>search 1</b>the question as written</div>
+    <div class="ev call"><b>search 1</b>What minimum GPA does a student need to transfer into the college that teaches CLS 334?</div>
     <div class="ev result dim frag" data-frag="a"><b>notes</b>no course page in the top 3</div>
     <div class="ev call frag" data-frag="b"><b>search 2</b><code>CLS 334 course description</code></div>
     <div class="ev result frag" data-frag="b"><b>notes</b>CLS 334 · offered by the College of Health Sciences</div>
     <div class="ev call frag" data-frag="c"><b>search 3</b><code>College of Health Sciences handbook admission by transfer</code></div>
     <div class="ev final frag" data-frag="c"><b>answer</b>At least 4.00 out of 5.00 (College of Health Sciences)</div>
   </div>
-  <aside class="notes"><p>Press 1: the question as written finds no course page. Ask what the second search should be. Press 2: the fact the first hop needs. Ask for the third. Press 3: the rule of that college, and the answer.</p><p>The trace of M01 in Lab 3.2 with the stand-in decider. The second search is the decomposition: it asks for the fact the first hop needs, not for the answer.</p></aside>
+  <aside class="notes"><p>The question is the one from the two-hop slide, so the room knows the answer; here watch the wording of the searches. Ask whether the question as written will find the course page. Press 1: it does not. Ask why, and how to word the next search. Most of its words are about a GPA and a transfer, not about the course. Press 2: the course code and the kind of page. Ask how to word the last one. Press 3: the college and the kind of page, then the answer.</p><p>The trace of M01 in Lab 3.2 with the stand-in decider. The second search is the decomposition: it asks for the fact the first hop needs, not for the answer.</p></aside>
 </section>
 
 <section class="slide" data-label="Measured" id="single-against-iterative" data-lo="LO5">
@@ -277,7 +277,7 @@ while True:
     <tr><td>Its choice</td><td class="frag" data-frag="c">the earliest passage within 80% of the best word match</td></tr>
   </table>
   <div class="callout tip mt-s frag"><b>What we may claim.</b> The lab shows the method of measuring position. With a key, the same cells measure your model.</div>
-  <aside class="notes"><p>Ask what a script would need to do to give the curve they just saw. Press 1: it reads the start and the end in full. Press 2: it skims the middle. Press 3: how it chooses. Press 4: what the lab may claim.</p><p>The stand-in is in labs/assistant_tools.py (standin_reader), with its rules in the docstring. Its curve has the published shape because it was written to have it: that is a demonstration, not evidence. Ask a participant with a working key to run step 2 live and put their curve beside this one in the debrief.</p></aside>
+  <aside class="notes"><p>Ask how much of each part the script must read to give the curve they just saw. Press 1: it reads the start and the end in full. Press 2: it skims the middle. Press 3: how it chooses. Press 4: what the lab may claim.</p><p>The stand-in is in labs/assistant_tools.py (standin_reader), with its rules in the docstring. Its curve has the published shape because it was written to have it: that is a demonstration, not evidence. Ask a participant with a working key to run step 2 live and put their curve beside this one in the debrief.</p></aside>
 </section>
 
 <section class="slide" data-label="Two orders" id="strongest-first" data-lo="LO5">
@@ -328,7 +328,7 @@ while True:
         kept.append(p)
         used += n
     return kept</code></pre>
-  <aside class="notes"><p>From Lab 3.3 step 3. Ask the room to find the floor, the order, the copy check and the budget in the code. The scores are the supplied cross-encoder scores of Day 1. A page with no score (outside the fused top 30) is never a candidate. near_duplicate is the word-pair Jaccard of Lab 2.3 at 0.8.</p></aside>
+  <aside class="notes"><p>From Lab 3.3 step 3. Ask the room to find the floor, the order, the copy check and the budget in the code. The scores are the supplied cross-encoder scores of Day 1. A page with no score (outside the fused top 30) is never a candidate. near_duplicate uses the same Jaccard overlap as Lab 2.3, here on word pairs with a threshold of 0.8 (Lab 2.3 uses runs of 5 words and 0.5).</p></aside>
 </section>
 
 <section class="slide" data-label="Four designs" id="four-designs" data-lo="LO5">
@@ -371,7 +371,7 @@ while True:
     <div class="opts">
       <div class="opt" data-why="Treats more context as more evidence, which adds distractors and cost">Send the top 50 so the answering page is never missed</div>
       <div class="opt" data-why="Thinks a larger window removes the position effect; it accepts more, it does not read better">Move to a model with a one-million-token window</div>
-      <div class="opt" data-why="Blames generation for a page that the assembly put where it is read worst">Fine-tune the model on the university's regulations</div>
+      <div class="opt" data-why="Blames generation for a page that the assembly put where it is read worst">Train the model further on the university's regulations</div>
       <div class="opt" data-ok>Order by reranker score, drop passages below a floor, and cap the budget</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Retrieval found the page; the assembly put it among many weak passages, in the middle. Strongest first and fewer distractors fix that component.</div>
