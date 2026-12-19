@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -93,7 +93,6 @@ Rehearse once, record a backup, try the demo on this screen.
 *After the course*
 
 - **Your project stays yours:** keep it reproducible and add the next improvement you named today
-- **Next Academy course:** AE-390 AI Engineering Practicum, which builds on this course
 
 #### [capstone#thanks] Thank you
 

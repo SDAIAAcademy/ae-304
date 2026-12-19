@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -55,20 +55,22 @@ Course map: Day 3 of 4, session 1 of 4
 
 #### [day3#search-as-tools] Give the model search as tools, and it decides what to look for
 
-*Agentic search*
+*Search as tools*
+
+> **Recap.** An agent is a model that calls tools in a loop: it names a function, your code runs it, and it reads the result.
 
 - user: How many circulars did the university issue in 2025?
 - tool call: `list_files("circulars/2025")`
 - result: `["circulars/2025/2025-031-ar.md", ...]`
 - final: The count and the circular numbers
 
-- Yesterday the pipeline searched once with the question; today a **loop** calls tools
-- The model reads each result and chooses the next call or answers
+- Yesterday the pipeline searched once; today a loop calls search tools: agentic search
+- The model reads each result, then calls again or answers; the record is a trace
 - Coding agents work this way over files: list, grep, read
 
 #### [day3#three-tools] Three tools, each cheapest for one kind of question
 
-*Lab 3.1*
+*Three ways to search*
 
 | Tool | Returns | Best for |
 | --- | --- | --- |
@@ -90,13 +92,13 @@ def keyword_search(query: str, k: int = 5) -> list[dict]:
     as "2025-118", article numbers and names. English or Arabic."""
 ```
 
-- The function's docstring becomes the tool's description in the schema the model sees
+- The docstring becomes the description the model reads
 - Examples of when to use it beat a list of features
-- The stretch writes a misleading description and watches the choices change
+- A misleading description changes the choices
 
 #### [day3#tool-loop] Call the model, run the tool it asks for, append the result, repeat
 
-*The loop, in twelve lines*
+*The loop in twelve lines*
 
 ```python
 # file: university.py · run_agent, simplified
@@ -112,9 +114,11 @@ for step in range(max_steps):
 return "step budget spent"
 ```
 
-#### [day3#read-the-traces] The right tool was chosen every time; the vector questions still failed most
+> **Recap.** A token is the piece of text a model reads and is priced by; every call resends all the messages.
 
-*Measured in Lab 3.1, stand-in*
+#### [day3#read-the-traces] Where did the answers go wrong?
+
+*Fifteen questions, three tools*
 
 | Best tool | Questions | Right tool | Correct | Tokens |
 | --- | --- | --- | --- | --- |
@@ -122,16 +126,18 @@ return "step budget spent"
 | keyword_search | 5 | 1.0 | 0.8 | 1,226 |
 | vector_search | 5 | 1.0 | 0.4 | 1,212 |
 
+Run by a stand-in: a script that follows rules, not a model.
+
 > **Read the trace before blaming the agent.** The choice was right; e5 returned the wrong pages for short paraphrases. That is a Day 1 problem showing up in Day 3.
 
-#### [day3#choice-has-a-cost] A wrong tool can still answer, at many times the tokens
+#### [day3#choice-has-a-cost] Two ways to count the 2025 circulars
 
 *Judge a choice by its cost and its answer*
 
 - **Listing for a count.** File names, one call: the count is exact.
-- **Search for a count.** A top k of pages: the count is capped at k and every page's text is paid for.
+- **Search for a count.** The top k pages: the count is capped at k, and every page's text is paid for.
 
-> **Takeaway.** Log three numbers per question: the tool chosen, the calls and the tokens. Accuracy alone hides an agent that is right and expensive.
+> **Takeaway.** Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can still answer, at many times the tokens.
 
 #### [day3#check-tool-choice] Which tool should the assistant call first?
 
@@ -170,7 +176,7 @@ Expose file listing, keyword search and vector search as tools, run 15 questions
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#two-hop-questions] Some answers sit two pages apart, linked by a fact on the first
+#### [day3#two-hop-questions] A two-hop question: the first page only tells you what to look for next
 
 *Multi-step questions*
 
@@ -180,7 +186,7 @@ Course map: Day 3 of 4, session 2 of 4
 
 > **What goes wrong.** One search for the whole question returns the course page and some other college's transfer rule, and the answer quotes the wrong GPA.
 
-#### [day3#iterative-loop] The iterative loop: search, read, decide the next search or answer
+#### [day3#iterative-loop] Iterative search: search, read, then search again or answer
 
 *Search again from what you read*
 
@@ -198,31 +204,33 @@ while True:
     notes.append({"query": q, "top": hybrid_search(q, 3)})
 ```
 
-#### [day3#iterative-trace] The decider finds the college, then searches for its rule
+The **decider** is the model, or the stand-in. Three stop rules: an answer, a repeated query, a spent budget.
 
-*One question, three searches*
+#### [day3#iterative-trace] How should each search be worded?
 
-- search 1: the question as written
+*The same question, three searches*
+
+- search 1: What minimum GPA does a student need to transfer into the college that teaches CLS 334?
 - notes: no course page in the top 3
 - search 2: `CLS 334 course description`
 - notes: CLS 334 · offered by the College of Health Sciences
 - search 3: `College of Health Sciences handbook admission by transfer`
 - answer: At least 4.00 out of 5.00 (College of Health Sciences)
 
-#### [day3#single-against-iterative] Iterative search answers 9 of 10 two-hop questions, at twice the tokens
+#### [day3#single-against-iterative] Does searching again earn its tokens?
 
-*Measured in Lab 3.2, stand-in*
+*One search against several · stand-in run*
 
 | Ten two-hop questions | Accuracy | Searches | Tokens read |
 | --- | --- | --- | --- |
-| Single-shot, top 5 | 0.7 | 1.0 | 1,114 |
+| Single-shot (one search), top 5 | 0.7 | 1.0 | 1,114 |
 | Iterative, up to 4 searches | 0.9 | 2.1 | 2,363 |
 
 > **Honest reading.** Single-shot already answers 7 of 10, because a top 5 with long excerpts often holds both hops. Iteration earns its cost on the rest.
 
 #### [day3#search-budget] A search budget is a stop rule you set from evidence
 
-*Lab 3.2 stretch*
+*When to stop*
 
 - **3 of 5** three-hop questions answered with 2 searches
 - **3 of 5** with 4 searches
@@ -268,7 +276,7 @@ Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#context-is-assembled] Search hands over a ranking; the model reads a context you assemble
 
-*Assembling the context*
+*Between search and model*
 
 1. **Ranking** the fused top 30 of Day 1
 2. **Assembly** which passages, how many, in which order
@@ -276,18 +284,18 @@ Course map: Day 3 of 4, session 3 of 4
 
 > **Three decisions, three measurements.** Each one changes the answer even when retrieval found the right page.
 
-#### [day3#window-is-not-reading] A long context window is what a model accepts, not what it reads well
+#### [day3#window-is-not-reading] A context window is the most tokens a model accepts, not what it reads well
 
-*Position effects*
+*Long contexts*
 
-- **The published finding.** Answers are best when the relevant passage is at the start or the end of the context, and worst in the middle, also for long-context models.
+- **The published finding.** Answers are best when the relevant passage is at the start or the end of the context, and worst in the middle: a position effect, also in long-context models.
 - **What it means for the assistant.** The top 20 pages are about 4,000 tokens. The answering page lands wherever search put it, often not first.
 
-> **What goes wrong.** "The window holds 128,000 tokens, so send everything" adds distractors on every call and pays for each one.
+> **What goes wrong.** "The window holds 128,000 tokens, so send everything" adds distractors, passages that do not answer, and pays for them on every call.
 
-#### [day3#answering-page-moved] The same page is cited 0.85 of the time in first place and 0.30 in tenth
+#### [day3#answering-page-moved] Move one page through the context: how often is it cited?
 
-*Measured in Lab 3.3, stand-in*
+*Position, measured · stand-in run*
 
 | Item | Value |
 | --- | --- |
@@ -312,13 +320,13 @@ Course map: Day 3 of 4, session 3 of 4
 
 > **What we may claim.** The lab shows the method of measuring position. With a key, the same cells measure your model.
 
-#### [day3#strongest-first] Search order is not answer order: sort by the reranker, strongest first
+#### [day3#strongest-first] Search order or reranker order?
 
 *Order*
 
 - **Fusion** orders pages by how much two searches agree
 - **The cross-encoder** of Day 1 reads the question and the page together
-- Its order is closer to "which page answers this"
+- So its order, strongest first, is closer to "which page answers this"
 
 | Answering page in first place | Questions |
 | --- | --- |
@@ -327,7 +335,7 @@ Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#weak-passages-cost] Every weak passage is a distractor you also pay for
 
-*Number*
+*How many passages*
 
 - **A floor.** Leave out passages whose reranker score is below a threshold.
 - **No copies.** Leave out near-duplicates, such as the copied circulars of Day 2.
@@ -337,7 +345,7 @@ Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#assemble-code] Assembly is fifteen lines: filter, sort, skip copies, stop at the budget
 
-*Lab 3.3, step 3*
+*Assembly in code*
 
 ```python
 # file: Lab 3.3 · assemble
@@ -358,9 +366,9 @@ def assemble(ranked, scores, floor=-3.0, budget=900):
     return kept
 ```
 
-#### [day3#four-designs] Strongest first lifts correct citations from 0.55 to 0.75; assembly keeps that at a seventh of the tokens
+#### [day3#four-designs] What does each change to the context buy?
 
-*Measured in Lab 3.3, stand-in*
+*Four contexts, measured · stand-in run*
 
 | Context design, 20 questions | Correct citation | Passages | Tokens |
 | --- | --- | --- | --- |
@@ -369,9 +377,9 @@ def assemble(ranked, scores, floor=-3.0, budget=900):
 | C · top 5, search order | 0.55 | 5 | 900 |
 | D · assembled, budget 900 | 0.75 | 3.75 | 588 |
 
-Mean per question. "Correct" means the reader cited a page graded 3 for the question.
+Order does the work; assembly keeps the gain at a seventh of the tokens. "Correct": the reader cited a page graded 3.
 
-#### [day3#floor-by-slice] A floor set too high drops answers for the questions search already serves worst
+#### [day3#floor-by-slice] Who loses when the floor is too high?
 
 *Read the slices*
 
@@ -383,7 +391,7 @@ Mean per question. "Correct" means the reader cited a page graded 3 for the ques
 
 **3 of 20** answering pages dropped by a floor of 0.0: two in dialect, one in Arabic
 
-> **Takeaway.** Set the floor and the budget from test set v1 by slice, like any retrieval setting, and write down when to revisit them.
+> **Takeaway.** Too high a floor drops answers for the questions search already serves worst. Set it, and the budget, from the test set by slice.
 
 #### [day3#check-context-order] Which change should come first?
 
@@ -393,7 +401,7 @@ Mean per question. "Correct" means the reader cited a page graded 3 for the ques
 
 - A. Send the top 50 so the answering page is never missed
 - B. Move to a model with a one-million-token window
-- C. Fine-tune the model on the university's regulations
+- C. Train the model further on the university's regulations
 - D. Order by reranker score, drop passages below a floor, and cap the budget
 
 #### [day3#lab-3-3] Where the evidence sits in the context
@@ -423,32 +431,32 @@ Move the answering page through a context of 20 passages and measure how often t
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#facts-that-are-links] Some questions are about links between facts, not about any one page
+#### [day3#facts-that-are-links] Which page answers these?
 
-*Knowledge graphs*
+*Questions about links*
 
 - "Which courses must I pass, **directly or indirectly**, before PHY 401?"
 - "How many courses list CSC 201 as a prerequisite?"
 - "Which study plans include DSC 223?"
 
-> **The shape of the answer.** A chain or a set gathered from many pages. Search finds pages one at a time; a graph stores the links themselves.
+> **The shape of the answer.** A chain or a set gathered from many pages, not one page. Search finds pages one at a time; a knowledge graph stores the links themselves.
 
-#### [day3#small-graph] 368 courses, 30 programmes and 6 colleges, joined by 1,201 edges
+#### [day3#small-graph] 368 courses, 30 programmes and 6 colleges, joined by 1,201 links
 
-*Lab 3.4, step 1*
+*The course graph*
 
 1. **course** PHY 401
 2. **requires** its direct prerequisites
 3. **requires** theirs, on down the chain to UNI 105
 
-- Nodes and edges come from the course pages and plans, already extracted (`data/graph/`)
-- Edge kinds: `requires` (course to prerequisite), `includes` (programme to course), `in` (programme to college)
+- **Nodes** are the things; edges are the links between them, taken from the pages and plans
+- Three kinds: `requires` (course to prerequisite), `includes` (programme to course), `in` (programme to college)
 - Each college node carries a rule: the GPA its transfer rule requires
 - NetworkX in memory; Neo4j or a SQL table of edges at scale
 
-#### [day3#graph-queries-as-tools] Expose graph queries as tools, so the agent asks for a walk, not a page
+#### [day3#graph-queries-as-tools] Expose graph queries as tools, so the agent asks for a chain, not a page
 
-*Lab 3.4, step 2*
+*Graph tools*
 
 ```python
 # file: Lab 3.4 · three tools
@@ -463,9 +471,9 @@ def programmes_including(code: str) -> list[str]:
     """Programmes whose study plan includes the course."""
 ```
 
-#### [day3#graph-results] With the graph, ten of ten; with search only, three, at fourteen times the tokens
+#### [day3#graph-results] Ten questions about links: what does the graph change?
 
-*Measured in Lab 3.4, stand-in*
+*With and without the graph · stand-in run*
 
 | Question kind | Search only | With the graph |
 | --- | --- | --- |
@@ -522,4 +530,4 @@ Build a small graph of courses, prerequisites, programmes and each college's tra
 
 *Next*
 
-Tomorrow: statistical questions over the enrolment warehouse, free text-to-SQL against governed metrics, what a question costs and how fast a change becomes searchable, and twenty failures attributed to the component that caused them.
+Tomorrow: statistical questions over the enrolment warehouse, two ways to let a model ask it, what a question costs and how fast a change becomes searchable, and twenty failures traced to the part that caused them.

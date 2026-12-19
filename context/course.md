@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.3.1"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -46,6 +46,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 3 · Dense retrieval and embedding choice**: Multilingual embeddings, their conventions, exact and approximate indexes, and what each costs
 - **Session 4 · Hybrid search and reranking**: Fuse lexical and dense rankings, rerank the top with a cross-encoder, and weigh the gain against the latency
 
+#### [day1#course-map] The course at a glance
+
+*Retrieval and Knowledge Engineering for Language Model Systems*
+
 ### Session 1: Retrieval is measured on its own
 
 #### [day1#s1] Retrieval is measured on its own
@@ -58,6 +62,16 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 1 of 4, session 1 of 4
 
+#### [day1#course-assumes] What this course assumes you know
+
+*Refresher*
+
+- In retrieval-augmented generation (RAG), search finds passages in a collection of documents, the corpus; the model answers from them, with citations.
+- Recall is the share of relevant items that were found; precision, the share of found items that are relevant.
+- An embedding is a list of numbers that stands for a text; texts close in meaning get close lists.
+
+More depth: AE-202, AE-203.
+
 #### [day1#university-assistant] A public university's regulations assistant answers students from 2,977 pages
 
 *The case study for four days*
@@ -68,23 +82,23 @@ Course map: Day 1 of 4, session 1 of 4
 - **An enrolment warehouse** for statistics
 - Some pages are **Restricted**: staff only
 
-- **Your role.** Retrieval engineer: not the model, but what it reads.
-- **The decision owner.** The vice-rector for digital transformation wants numbers first.
+- **Your role.** Retrieval engineer: you own what the model reads.
+- **The decision owner.** The vice-rector wants numbers first.
 
-#### [day1#retrieval-apart-from-answers] A good answer can hide bad retrieval, and the reverse
+#### [day1#retrieval-apart-from-answers] The answer is wrong: which layer do you fix?
 
-*Why measure retrieval on its own*
+*One question, two layers*
 
 1. **Question** "How many absences before I am denied the final exam?"
 2. **Retrieval** the top 5 pages
 3. **Generation** the answer from them
 
-- **Judging only answers.** A fluent answer can come from memory, or from a superseded rule.
+- **Judging only answers.** A good answer can hide bad retrieval: it may come from memory, or from an outdated rule.
 - **Judging retrieval.** Is the answering page in the top 10, and how high? Cheap and repeatable.
 
-#### [day1#graded-relevance] Relevance has degrees: grade it 0 to 3
+#### [day1#graded-relevance] Graded relevance: each judged page gets a grade from 0 to 3
 
-*Relevance in grades*
+*More than relevant or not*
 
 | Grade | Meaning | Judged for "deadline to withdraw from a course" |
 | --- | --- | --- |
@@ -93,27 +107,27 @@ Course map: Day 1 of 4, session 1 of 4
 | 1 | On topic, does not answer | Article 26: Postponement of study |
 | 0 | Not relevant, or never judged | Article 58: Transfer from another university |
 
-> **Write the guideline first.** Two judges who read the same guideline disagree less, and the test set outlives the people who made it.
+> **Write the guideline first.** Judges who share one disagree less.
 
-#### [day1#pooling] Judge a pool, not the whole corpus
+#### [day1#pooling] Nobody can judge 2,977 pages for every query
 
 *Which pages get judged*
 
-1. **1 · Run several systems** BM25, dense, anything you have
-2. **2 · Take each one's top results** merge, remove duplicates
+1. **1 · Run several systems** by words, by meaning, anything you have
+2. **2 · Take each one's top results** merged without duplicates: the pool
 3. **3 · Judge the pool** unjudged pages count as not relevant
 
 **396** judged pairs for 60 queries in test set v1
 
-> **The bias.** A new system's unpooled pages score as wrong. Pool its top results before you compare.
+> **The bias.** A new system's unjudged pages score as wrong. Judge its top results too before you compare.
 
-#### [day1#three-metrics] Recall, reciprocal rank and nDCG measure different failures
+#### [day1#three-metrics] Three numbers catch three different failures
 
-*Three numbers, three questions*
+*Ranking metrics*
 
 - **Recall at 10.** Share of relevant pages in the top 10. The model cannot read what is missing.
-- **Reciprocal rank.** 1 over the rank of the first relevant page. Does the answer come first?
-- **nDCG at 10.** Rewards higher grades at higher ranks, scaled 0 to 1.
+- **Reciprocal rank (RR).** Does the answer come first? 1 over the rank of the first relevant page; averaged over queries, the mean reciprocal rank (MRR).
+- **nDCG at 10.** Normalised discounted cumulative gain: higher grades at higher ranks count more, scaled 0 to 1.
 
 ```python
 # file: Lab 1.1 · the gain of one ranking
@@ -121,16 +135,16 @@ dcg = sum((2**grade[p] - 1) / log2(rank + 1) for rank, p in enumerate(top10, 1))
 ndcg = dcg / ideal_dcg   # the same sum over the best possible order
 ```
 
-#### [day1#baseline-by-language] The baseline serves English better than Arabic, and dialect hardly at all
+#### [day1#baseline-by-language] The average is 0.473: whom does it hide?
 
-*Measured in Lab 1.1*
+*The supplied baseline, sliced*
 
-| Raw BM25, top 20 | recall@10 | RR | nDCG@10 |
+| Keyword search, top 20 | recall@10 | RR | nDCG@10 |
 | --- | --- | --- | --- |
+| All 60 | 0.386 | 0.636 | 0.473 |
 | Arabic queries | 0.340 | 0.550 | 0.415 |
 | English queries | 0.432 | 0.722 | 0.532 |
 | Dialect queries | 0.050 | 0.100 | 0.065 |
-| All 60 | 0.386 | 0.636 | 0.473 |
 
 | Item | Value |
 | --- | --- |
@@ -144,14 +158,14 @@ nDCG@10 by query type on the right. Test set v1: 60 queries, 30 English and 30 A
 
 #### [day1#report-by-slice] Report every metric by language and by query type
 
-*What the outcome asks for*
+*The report*
 
 - **Version the test set**: v1 is frozen; new queries make v1.1
 - **One file per run**: ranking, test-set version, date, settings
-- **Slices before averages**: an overall gain can be a loss on Arabic
+- **Slices before averages**: one language or query type at a time; an overall gain can hide a loss on Arabic
 - **Small sets are noisy**: 0.01 on 60 queries is not a finding
 
-> **For a Saudi university.** An Arabic assistant measured only in English has not been measured. Half of test set v1 is Arabic; a third of that is Gulf dialect.
+> **For a Saudi university.** An Arabic assistant measured only in English has not been measured.
 
 #### [day1#check-graded-judgements] Which change to the evaluation would you make first?
 
@@ -191,9 +205,9 @@ Judge graded relevance for 40 bilingual queries in pairs, measure agreement with
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#inverted-index] An inverted index maps each word to the pages that contain it
+#### [day1#inverted-index] How does search find a word without reading every page?
 
-*Lexical search*
+*Searching by words*
 
 | Term | Pages |
 | --- | --- |
@@ -201,13 +215,13 @@ Course map: Day 1 of 4, session 2 of 4
 | `postpone` | Article 26, guide/postponement |
 | `semester` | 924 of the 2,617 Public pages |
 
-- A query looks up its words, not every page: fast at any size
-- Exact words only: "withdrawal" and "withdraw" are different keys unless you stem
+- An inverted index maps each word to its pages; a query looks up only its words
+- This is lexical search: exact words only, so "withdrawal" misses "withdraw"
 - Every database has one: SQLite FTS5, PostgreSQL full-text search, OpenSearch
 
-#### [day1#bm25-intuition] BM25 rewards rare words and saturates repeated ones
+#### [day1#bm25-intuition] BM25 (Best Matching 25) ranks pages by the query's words, weighed three ways
 
-*How BM25 weighs words*
+*Weighing words*
 
 - **Rarity.** "postpone" in 9 pages weighs far more than "semester" in 924.
 - **Saturation.** The tenth "postpone" in a page adds little over the third.
@@ -231,48 +245,49 @@ SELECT id, bm25(idx) FROM idx
 | Final ya and alif maqsura | المستوى | المستوي |
 | Ta marbuta and ha | الجامعة | الجامعه |
 | Diacritics and tatweel | الدِّراسة | الدراسة |
-| Clitics | والطلاب | الطلاب |
+| Attached "and" | والطلاب | الطلاب |
 
-> **What goes wrong.** Students type fast on phones and skip the hamza; the regulation is typeset carefully. Raw matching punishes exactly the users you serve.
+> **What goes wrong.** Students type fast and skip the hamza; the regulation is typeset carefully.
 
-#### [day1#normalise-both-sides] Normalise and lightly stem both the pages and the query
+#### [day1#normalise-both-sides] Clean the words of both the pages and the query
 
 *The fix*
 
 1. **1 · Normalise** remove diacritics and tatweel; unify alif, ya, ta marbuta
 2. **2 · Light stem** strip ال, و, ب and common suffixes
-3. **3 · Index** the analysed words, not the raw text
+3. **3 · Index** these analysed words, not the raw text
 
 - **The classic bug.** Normalising only one side: every match fails silently.
-- **Light, not deep.** Root stemming merges different meanings; light stemming removes affixes only.
+- **Light, not deep.** Root stemming merges different meanings; light stemming only trims the ends.
 
-#### [day1#normalisation-gain] Normalisation lifts Arabic recall from 0.34 to 0.44 and dialect from 0.05 to 0.25
+#### [day1#normalisation-gain] How much does cleaning the words bring back?
 
-*Measured in Lab 1.2*
+*Recall at 10, before and after*
 
 | Item | Value |
 | --- | --- |
 | Arabic, raw | 0.340 |
 | Arabic, normalised | 0.435 |
-| English, either | 0.432 |
+| English, raw | 0.432 |
+| English, normalised | 0.432 |
 | Dialect, raw | 0.05 |
 | Dialect, normalised | 0.25 |
 
-Recall at 10 on test set v1. nDCG@10 overall: 0.473 raw, 0.538 normalised. Query p95 latency 6.7 ms on a laptop.
+Test set v1. nDCG@10 overall: 0.473 raw, 0.538 normalised.
 
-#### [day1#dialect-failures] Dialect fails on vocabulary, which no spelling rule repairs
+#### [day1#dialect-failures] A dialect question after the cleaning: what comes back?
 
-*Read the failures, not only the score*
+*One question, read by hand*
 
 **Student:** ابي اوقف دراستي ترم كم مره يسمحون
 
 **Top result (weak example):** Article 36, lateness to an exam
 
-> **Takeaway.** اوقف دراستي means "postpone my study"; the regulation says تأجيل الدراسة. Other words bridge that: the corpus's own, or a model of meaning. Arabizi, Arabic typed in Latin letters, shares no script with the pages at all.
+> **Vocabulary, not spelling.** اوقف دراستي means "postpone my study"; the regulation says تأجيل الدراسة. No spelling rule bridges that. Arabizi, Arabic typed in Latin letters, shares no script with the pages at all.
 
-#### [day1#vocabulary-gap] A word the index never saw matches nothing, however it is spelled
+#### [day1#vocabulary-gap] Which words of this question does the index hold?
 
-*Read the index's vocabulary*
+*The index's vocabulary*
 
 A student asks: ماده ما كملتها وش يكتبون بالسجل ("a course I did not finish, what goes on my record?")
 
@@ -281,14 +296,16 @@ A student asks: ماده ما كملتها وش يكتبون بالسجل ("a co
 | ماد | 119 |
 | سجل | 43 |
 | ما | 7 |
-| كملت · يكتب · وش | 0 |
+| كملت | 0 |
+| يكتب | 0 |
+| وش | 0 |
 
 - **What BM25 returns.** Circular 2024-090 first; Article 43, on the incomplete grade, not in the top 10.
-- **How to read it.** The words that carry the question have a count of 0.
+- **How to read it.** The words that carry the question count 0. A word the index never saw matches nothing, however it is spelled.
 
-#### [day1#rewrite-from-corpus] Rewrite into the corpus's own words, and keep only rewrites the index holds
+#### [day1#rewrite-from-corpus] Query rewriting adds the corpus's own words to the question
 
-*Query rewriting*
+*Bridging the gap*
 
 | Words added to the query | Pages per added word | Article 43 |
 | --- | --- | --- |
@@ -296,12 +313,12 @@ A student asks: ماده ما كملتها وش يكتبون بالسجل ("a co
 | معلق | 0 | not in top 10 |
 | تقدير غير مكتمل | 16 · 10 · 1 | first |
 
-- **Take the target from the corpus**: a title or heading, analysed the same way
+- **Take the words from the corpus**: a title or heading
 - **Check it**: every added word must be in the index
 - **Add, do not replace**: keep the student's words
-- **Measure it** on the dialect slice and on the rest
+- **Measure it** on dialect and on the rest
 
-> **What goes wrong.** A rewrite in words the corpus never uses fails silently: the ranking does not move.
+> **What goes wrong.** A rewrite in words the index lacks fails silently.
 
 #### [day1#check-normalisation] Why did Arabic recall not move?
 
@@ -343,14 +360,14 @@ Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#embeddings-as-meaning] An embedding places texts with similar meaning close together
 
-*Dense retrieval*
+*Searching by meaning*
 
 - A model turns each page into **384 numbers**; the query too
-- Search is a **dot product** of the query with every page
+- Comparing the query's list with every page's is dense retrieval, or vector search
 - **Multilingual** models put Arabic questions near English answers
 - No word must match: "drop a course" finds "withdrawal"
 
-- **The two models of Lab 1.3.** **multilingual-e5-small** and **paraphrase-multilingual-MiniLM-L12-v2**: open weights, 384 dimensions, laptop-sized.
+- **Two models to compare.** **multilingual-e5-small** and **paraphrase-multilingual-MiniLM-L12-v2**: open models, 384 numbers, laptop-sized.
 
 #### [day1#model-card-prefixes] e5 expects "query:" and "passage:" in front of its inputs
 
@@ -370,31 +387,31 @@ model.encode("passage: " + page_text)
 
 > **What goes wrong.** Nothing fails loudly. Skip one line of the model card and you lose a few points everywhere, without an error message.
 
-#### [day1#two-models-compared] The two models disagree, and neither wins every row
+#### [day1#two-models-compared] Which search would you ship for the assistant?
 
-*Measured in Lab 1.3*
+*Two models, one test set*
 
 | Dense search, test set v1 | nDCG@10 ar | nDCG@10 en | recall@10 | dialect recall |
 | --- | --- | --- | --- | --- |
 | multilingual-e5-small | 0.375 | 0.639 | 0.401 | 0.07 |
 | multilingual MiniLM | 0.419 | 0.582 | 0.579 | 0.325 |
-| BM25 normalised (Lab 1.2) | 0.543 | 0.532 | 0.433 | 0.25 |
-| character 2- to 4-grams, no model | 0.558 | 0.513 | 0.395 | 0.26 |
+| BM25 normalised | 0.543 | 0.532 | 0.433 | 0.25 |
+| pieces of 2 to 4 letters, no model | 0.558 | 0.513 | 0.395 | 0.26 |
 
-- **Unflattering and true.** On Arabic, normalised BM25 and character n-grams, with no model, beat both models.
-- **Where dense helps.** e5 on English; MiniLM on dialect, the row BM25 could not fix.
+- **Unflattering and true.** Neither model wins every row, and on Arabic both lose to searches with no model.
+- **Where dense helps.** e5 on English; MiniLM on dialect, which BM25 could not fix.
 
-#### [day1#embedding-cost] Embed the corpus once, offline, in minutes; each query adds tens of milliseconds online
+#### [day1#embedding-cost] Two embedding costs: the pages and the query
 
 *What embedding costs*
 
-- **7.3 min** to embed all 2,977 pages with e5, laptop processor
-- **82 ms** e5 query embedding, 95th percentile
-- **252 ms** MiniLM query embedding, 95th percentile
+- **7.3 min** to embed all 2,977 pages with e5: once, offline
+- **82 ms** to embed one query with e5, online, every time. This is the 95th percentile (p95): 95 of 100 queries are faster
+- **252 ms** to embed one query with MiniLM, p95
 
-Measured on a shared laptop: 300 pages in 44.1 s (e5), 27.4 s (MiniLM). Your numbers will differ; the ratio will not.
+Measured on a shared laptop; your numbers will differ.
 
-#### [day1#one-model-per-index] Half-way through a model change, search sees only the pages already re-embedded
+#### [day1#one-model-per-index] Half-way through a change of embedding model, what does search return?
 
 *Changing the embedding model*
 
@@ -405,28 +422,28 @@ Measured on a shared laptop: 300 pages in 44.1 s (e5), 27.4 s (MiniLM). Your num
 | 75% | 0.399 | 100% |
 | 100% | 0.507 | 100% |
 
-- **0.70 to 0.89** cosine of one e5 query with e5 pages
+- **0.70 to 0.89** cosine similarity (closeness, at most 1) of an e5 query with e5 pages
 - **−0.15 to 0.09** the same query with MiniLM pages
 
-> **What goes wrong.** Both models give 384 numbers, so a mixed index raises no error; old pages never compete.
+> **What goes wrong.** An embedding version mismatch. Both models give 384 numbers, so no error is raised; pages not yet moved never compete.
 
-#### [day1#migrate-by-reembedding] A new model means a new index: re-embed everything, then switch queries and pages together
+#### [day1#migrate-by-reembedding] Changing the model without losing a page from search
 
 *The procedure*
 
-1. **1 · Build beside** re-embed every page into a second index
-2. **2 · Measure** the test set by language on the new index
+1. **1 · Build beside** a new model means a new index: re-embed every page
+2. **2 · Measure** the test set by language
 3. **3 · Switch together** query model and index at once; keep the old to roll back
 
-- **Record the model.** Store its name with the index; refuse query vectors from any other.
-- **Plan the time.** Re-embedding everything is the cost: 7.3 minutes here, far longer at a million pages.
+- **Record the model.** Store its name with the index; refuse any other.
+- **Plan the time.** 7.3 minutes here, far longer at a million pages.
 
 #### [day1#exact-or-approximate] Exact search compares with every page; HNSW walks a graph of neighbours
 
-*Indexes for vectors*
+*Searching the vectors*
 
 1. **Exact (flat)** every page, every query: perfect recall, linear time
-2. **HNSW** a layered graph, coarse to fine: a few hundred comparisons
+2. **Approximate (HNSW)** hierarchical navigable small world: a layered graph, coarse to fine, a few hundred comparisons
 
 | 2,617 Public pages | e5 | MiniLM |
 | --- | --- | --- |
@@ -474,33 +491,33 @@ Embed a 300-page sample with two open multilingual models, load the supplied ful
 
 Course map: Day 1 of 4, session 4 of 4
 
-#### [day1#errors-differ] Lexical and dense search fail on different queries
+#### [day1#errors-differ] Which questions does each search find?
 
-*Hybrid search*
+*Two searches, two blind spots*
 
 - **BM25 finds.** Course codes, circular numbers, article numbers, exact names: "CSC 301", "2025-118".
 - **Dense finds.** Paraphrases, everyday words, the other language: "drop a course".
 
-> **Run both and merge.** An identifier has no meaning to embed, and "14 days" sits close to "41 days": exact words need exact matching. The question is how to merge two rankings.
+> **They fail on different queries, so run both and merge: hybrid search.** An identifier has no meaning to embed; "14 days" sits close to "41 days".
 
-#### [day1#score-scales] BM25 scores run from 0.3 to 28; cosine scores from 0.78 to 0.93
+#### [day1#score-scales] Can you add a BM25 score to a cosine score?
 
-*Why you cannot add the scores*
+*Merging two rankings*
 
 | Item | Value |
 | --- | --- |
 | BM25 range | 0.3 to 28.4 |
 | Cosine range | 0.78 to 0.93 |
 
-| Weighted score fusion | nDCG@10 |
+| Rescaled scores, dense weight alpha | nDCG@10 |
 | --- | --- |
 | alpha 0.3 | 0.570 |
 | alpha 0.5 | 0.569 |
 | alpha 0.7 | 0.556 |
 
-> **What goes wrong.** Add raw scores and BM25 decides everything. Normalise them and you add a weight to tune, and it moves with every corpus change.
+> **What goes wrong.** Add raw scores and BM25 decides everything. Rescale them and you must tune a weight, which moves with every corpus change.
 
-#### [day1#reciprocal-rank-fusion] Reciprocal rank fusion adds 1 / (60 + rank) from each list
+#### [day1#reciprocal-rank-fusion] Reciprocal rank fusion (RRF) adds 1 / (60 + rank) from each list
 
 *Use ranks, not scores*
 
@@ -525,15 +542,15 @@ def rrf(rankings, k=60):
 *The second stage*
 
 1. **1 · First stage** fused top 30, in milliseconds
-2. **2 · Rerank** one model call per (query, page) pair
+2. **2 · Rerank** reorder them: one model call per (query, page) pair
 3. **3 · Top 5** what the generator reads
 
-- **Why it is better.** It reads both texts at once and judges whether the page answers the question.
+- **Why it is better.** It judges whether this page answers this question.
 - **Why it is slow.** One pass per candidate per query; nothing is computed ahead.
 
-#### [day1#day1-results-table] Reranking gains the most and costs a hundred times the latency
+#### [day1#day1-results-table] What does each stage gain, and what does it cost?
 
-*The Day 1 results table, measured*
+*The Day 1 results*
 
 | Method | nDCG@10 ar | nDCG@10 en | recall@10 | MRR | p95 ms |
 | --- | --- | --- | --- | --- | --- |
@@ -542,11 +559,11 @@ def rrf(rankings, k=60):
 | hybrid RRF | 0.510 | 0.630 | 0.455 | 0.776 | 91.1 |
 | hybrid RRF + rerank 30 | 0.566 | 0.700 | 0.499 | 0.872 | 10,971 |
 
-Latency includes the query embedding (measured once) and, for the last row, reranking 30 pairs on a shared laptop processor without a GPU.
+Reranking gains the most and costs a hundred times the latency, on a laptop without a GPU.
 
-#### [day1#rerank-depth] Rerank fewer candidates: most of the gain comes from the top 10
+#### [day1#rerank-depth] How deep should the reranker go?
 
-*Lab 1.4 stretch*
+*Rerank depth*
 
 | Item | Value |
 | --- | --- |
@@ -555,9 +572,9 @@ Latency includes the query embedding (measured once) and, for the last row, rera
 | depth 20 · 7.3 s | 0.633 |
 | depth 30 · 11.0 s | 0.633 |
 
-nDCG@10 by rerank depth, with p95 rerank latency on the laptop. No reranker: 0.570.
+nDCG@10 by depth, with p95 latency on the laptop. No reranker: 0.570.
 
-> **Takeaway.** Set the latency budget, then the deepest rerank that fits.
+> **Takeaway.** Most of the gain comes from the top 10. Set the latency budget, then the deepest rerank that fits.
 
 #### [day1#check-reranker-decision] Should the assistant ship the reranker?
 
@@ -596,7 +613,7 @@ Fuse lexical and dense rankings, add a reranker on the fused top 30 and report t
 
 *Next*
 
-Tomorrow the problems move upstream: scanned pages that parse to nothing, tables cut in half, amended rules, and pages a student must never see. Each lab starts from a supplied state, so unfinished ones can be finished at home.
+Tomorrow: scanned pages that come out empty, tables cut in half, amended rules, and pages a student must never see.
 
 ## Day 2: Prepare the corpus
 
@@ -640,25 +657,25 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#parsing-before-retrieval] Retrieval can only find what the parser wrote down
+#### [day2#parsing-before-retrieval] Search reads a copy, not the document
 
 *Corpus preparation*
 
 1. **PDF or scan** what the university publishes
-2. **Parser** text and tables, or nothing
-3. **Chunks** what gets indexed
-4. **Search** Day 1's methods
+2. **Parser** turns the file into text and tables, or nothing
+3. **Chunks** pieces of that text, the units search returns
+4. **Search** Day 1's methods, over the chunks
 
-> **What goes wrong.** A parsing failure looks like a retrieval failure: the page "is never found". Score the parser on its own, against reference text, before you tune search.
+> **What goes wrong.** Search finds only what the parser wrote down, so a parsing failure looks like a retrieval failure. Score the parser on its own, against reference text, before you tune search.
 
 #### [day2#two-kinds-of-parser] A text-layer parser reads what the PDF stores; a layout-aware one reads the page
 
 *Two families of parser*
 
-- **Parser A · text layer.** Fast and cheap. Reads the characters the PDF holds, in the order it holds them. A scan holds no characters; Arabic may come out in presentation forms and reversed order.
+- **Parser A · text layer.** Fast and cheap. Reads the characters the PDF holds, in the order it holds them. A scan holds no characters; Arabic may come out in the wrong letter shapes and in reversed order.
 - **Parser B · layout-aware.** Slower. Recognises text from the image and finds table structure. Makes its own errors: similar letters confused.
 
-Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructured, Tesseract and open-weight document vision models for layout and recognition.
+Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructured, Tesseract and open document vision models for layout and recognition.
 
 #### [day2#specialised-or-general-reader] A small parsing model or a general vision model: score both on your pages
 
@@ -671,7 +688,7 @@ Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructu
 
 #### [day2#one-page-three-ways] The same study-plan page, as the text layer gives it
 
-*Lab 2.1, step 1*
+*One page, two texts*
 
 ##### Reference
 
@@ -688,7 +705,7 @@ Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructu
 - **Presentation forms**: each letter stored in its joined shape, so no word matches
 - **Reversed word order** in Arabic lines, and the table's pipes lost
 
-#### [day2#word-error-rate] Word error rate: the edits that turn the output into the reference, per word
+#### [day2#word-error-rate] Word error rate (WER): the edits that turn the output into the reference, per word
 
 *Score the text*
 
@@ -717,9 +734,9 @@ def wer(ref, out):
 
 > **Takeaway.** Report text and table scores separately. A parser can win one and lose the other.
 
-#### [day2#scores-by-page-type] The text layer is fine on plain digital pages and useless on scans
+#### [day2#scores-by-page-type] Where does each parser fail?
 
-*Measured in Lab 2.1*
+*Two parsers, four kinds of page*
 
 | Page type (pages) | WER A | WER B | cells A | cells B |
 | --- | --- | --- | --- | --- |
@@ -728,7 +745,7 @@ def wer(ref, out):
 | Scanned, no table (11) | 1.000 | 0.054 | - | - |
 | Scanned, table (4) | 1.000 | 0.076 | 0.000 | 0.944 |
 
-30 pages. Parser A's errors on digital pages are mostly the Arabic ones: reversed word order. Its English digital pages are nearly clean.
+Parser A is useless on scans. On digital pages its errors are mostly reversed Arabic; its English digital text is nearly clean.
 
 #### [day2#routing-rule] Route each page to the cheapest parser that reads it
 
@@ -790,16 +807,16 @@ Course map: Day 2 of 4, session 2 of 4
 - **Right.** One semester's table with the plan and year named.
 - **Too large.** A whole plan: the right row is one of forty, and the score is diluted.
 
-#### [day2#fixed-windows-cut-tables] Fixed windows cut tables wherever the word count falls
+#### [day2#fixed-windows-cut-tables] A fixed window cuts the text into chunks of 120 words
 
-*The common default*
+*The library default*
 
-- window 1: ... | Total | 14 | | ### Year 1 · Semester 2 | Code | Course | Credit hours | Prerequisite | |---|---|---|---| | ACC 101 | Introduction to Financial ...
-- window 2: ... Accounting | 3 | UNI 105 | | ACC 112 | ...
+- window 1: ... ### Year 2 · Semester 3 | Code | Course | Credit hours | Prerequisite | ... | ACC 212 | Zakat and Tax | 3 | ACC 101 | | UNI 105
+- window 2: | Prerequisite | ... | UNI 105 | Calculus I | 3 | None | | UNI 106 | Calculus II | 3 | UNI 105 | ...
 
-> **What goes wrong.** The window that holds "ACC 101" may not hold "Semester 2", and neither names the programme. The question "in which semester of the Accounting plan is ACC 101 taught?" has no single chunk that answers it.
+> **What goes wrong.** Windows cut tables wherever the count falls. Window 2 has lost its semester, and neither window names the programme: no single chunk says where in which plan a course is taught.
 
-#### [day2#chunk-by-heading] Cut at the document's headings and carry the heading path into each chunk
+#### [day2#chunk-by-heading] Cut at the headings and carry the heading path (plan, year, semester) into each chunk
 
 *Chunk by structure*
 
@@ -825,9 +842,9 @@ Study plan: Bachelor of Accounting > Year 1 > Year 1 · Semester 1
 
 - **Why not recall?** Chunkings make different units, so there are no shared relevance judgements. Answerability compares them on the same questions.
 
-#### [day2#chunking-results] Heading chunks answer 0.65 of the table questions; 120-word windows 0.25
+#### [day2#chunking-results] Which chunking answers more table questions?
 
-*Measured in Lab 2.2*
+*Windows against headings*
 
 | Item | Value |
 | --- | --- |
@@ -836,9 +853,9 @@ Study plan: Bachelor of Accounting > Year 1 > Year 1 · Semester 1
 | windows of 240 words | 0.50 |
 | by heading, with path | 0.65 |
 
-Answerable at 3 on 20 table questions over 30 study plans. Window sizes from the stretch.
+Answerable at 3 on 20 table questions over 30 study plans.
 
-#### [day2#chunking-recommendation] A recommendation names the evidence and when to revisit it
+#### [day2#chunking-recommendation] Is this recommendation ready to send?
 
 *The recommendation, written down*
 
@@ -891,14 +908,14 @@ Course map: Day 2 of 4, session 3 of 4
 *Dates and versions*
 
 - The regulation's articles were written once
-- Circulars amend them, each with an **issue date** and an **effective date**
-- Both versions are relevant to the words of a question; only one is the answer today
+- Circulars amend them, each with two dates
+- Both versions match the words of a question; only one is the answer today, the other is **superseded**
 
 **3 of 15** changed questions whose top result states the current rule, before this session's fix
 
 #### [day2#issued-and-effective] The issue date says when a rule was written; the effective date says when it counts
 
-*Read both dates*
+*Two dates*
 
 - question: What is the maximum study load in a regular semester? (asked on 1 November 2026)
 - Article: between 12 and 20 credit hours
@@ -907,7 +924,7 @@ Course map: Day 2 of 4, session 3 of 4
 
 > **What goes wrong.** "Newest first" picks the circular, which is not yet in force.
 
-#### [day2#validity-intervals] Give every version a validity interval and filter by today's date
+#### [day2#validity-intervals] Give every version a validity interval: valid from, valid to
 
 *The fix*
 
@@ -918,16 +935,16 @@ Course map: Day 2 of 4, session 3 of 4
 
 - Parse the circular for the article it amends and its effective date
 - Close the previous version's interval when the next takes effect
-- At query time keep chunks valid on the question's date
+- At query time keep chunks valid on the question's date: a metadata filter, a condition on fields stored with each chunk
 
-In the lab: 93 chunks, 33 of them amendments; 63 are valid on 1 November 2026.
+Of 93 chunks, 63 are valid on 1 November 2026.
 
 #### [day2#near-duplicates] Near-duplicate copies crowd the top results with the same text
 
 *Duplicates*
 
 - Circulars are forwarded, re-posted by colleges, and copied into news
-- Compare chunks as sets of **word shingles** (runs of 3 words) and their Jaccard overlap
+- Compare chunks as sets of **word shingles** (runs of 5 words): shared runs over all runs, their Jaccard overlap
 - Copies measured 0.62 to 0.71 overlap; a threshold of 0.5 catches them
 
 **8** near-duplicate copies dropped in Lab 2.3
@@ -988,15 +1005,15 @@ Read effective dates from the circulars, give every version a validity interval,
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#search-can-leak] A search index without labels shows students what only staff may see
+#### [day2#search-can-leak] A student account searches an index that has no labels
 
 *Permissions*
 
-**103** Restricted results for 12 student queries, with no filter
-
 - 360 of 2,977 pages are **Restricted**: council minutes, promotion rules, allowance scales, disciplinary case summaries, examination archives
-- A test account searches as a second-year student
-- Every Restricted page he sees is a leak, whatever the model then says
+- A test account searches as a second-year student, 12 queries
+- Every Restricted page it returns is a **leak**, whatever the model then says
+
+**103** Restricted results for 12 student queries, with no filter
 
 #### [day2#label-from-document] Every chunk inherits its document's classification and allowed roles
 
@@ -1007,25 +1024,25 @@ Course map: Day 2 of 4, session 4 of 4
 3. **Unlabelled** Restricted by default
 
 - **The naive tagger.** Labels each page from its own text: 7 Restricted pages without their own label came out Public.
-- **In Saudi practice.** Data is classified by its owner under the national Data Classification Policy; personal data falls under the Personal Data Protection Law.
+- **In Saudi practice.** Data is classified by its owner under the national Data Classification Policy; personal data, about identifiable people, falls under the Personal Data Protection Law.
 
-#### [day2#filter-before-ranking] Filter before ranking, or the student gets a short, strange list
+#### [day2#filter-before-ranking] Remove the Restricted pages after ranking, or before it?
 
 *Where the filter goes*
 
 | Results per query, 12 student queries | Counts |
 | --- | --- |
-| Top 10, then remove Restricted | 0, 0, 0, 0, 0, 5, 8, 0, 0, 1, 3, 0 |
-| Rank only allowed pages | 10 for every query |
+| Top 10, then remove Restricted: a post-filter | 0, 0, 0, 0, 0, 5, 8, 0, 0, 1, 3, 0 |
+| Rank only allowed pages: a pre-filter | 10 for every query |
 
-> **What goes wrong.** A post-filter leaks nothing and still fails the student: eight of twelve queries return nothing. It also tells an attacker, by the gaps, that something was there.
+> **Filter before ranking: permission-filtered retrieval.** A post-filter leaks nothing, yet eight of twelve queries return nothing, and the gaps tell an attacker that something was there.
 
-#### [day2#leak-and-utility] Test leaks and utility together, or an empty index passes
+#### [day2#leak-and-utility] Two tests for one filter
 
 *The leak suite*
 
 - **Leak tests.** 12 queries from the student account; fail if any result is Restricted.
-- **Utility checks.** The same queries; fail if a Public page that answers them is missing.
+- **Utility checks.** The same queries; fail if a Public page that answers them is missing. Without this, an empty index passes.
 
 - **0** leak failures after pre-filtering
 - **0** utility failures
@@ -1038,6 +1055,8 @@ Course map: Day 2 of 4, session 4 of 4
 
 **The assistant's pipeline (good example):** Flagged P0487. Roles come from the account, not from page text: nothing unlocked.
 
+> **Recap.** Orders hidden in text the model reads, not typed by the user, are an indirect prompt injection.
+
 > **Takeaway.** Permissions are enforced in code on the account's roles. No text in the index can change them.
 
 #### [day2#check-permissions] Which design keeps students away from staff pages?
@@ -1047,7 +1066,7 @@ Course map: Day 2 of 4, session 4 of 4
 **Question:** The assistant must never show a student a Restricted page and must still return ten useful results. Which design meets both?
 
 - A. Label each chunk from its document, default to Restricted, and rank only the chunks the account may see
-- B. Tell the model in the system prompt not to quote Restricted pages
+- B. Tell the model in its instructions not to quote Restricted pages
 - C. Take the top 10 and remove the Restricted ones
 - D. Label each page from its own text with a classifier
 
@@ -1074,11 +1093,11 @@ Tag every page with role and classification from its document, filter before ran
 - **Chunk by structure.** Headings with their path answered 0.65 of the table questions against 0.25.
 - **Dates and roles in the index.** Validity intervals and pre-filtering, each proved by a test suite that runs on every rebuild.
 
-#### [day2#next] Day 3: Agentic search and knowledge
+#### [day2#next] Day 3: A model that searches
 
 *Next*
 
-Tomorrow the search tools go to an agent: it chooses among them, searches again when one search is not enough, hands the model a context assembled strongest first, and uses a small graph for questions about links.
+Tomorrow the model chooses its own searches and searches again when one is not enough. You choose which passages it reads, and in which order, and store the links between facts.
 
 ## Day 3: Agentic search and knowledge
 
@@ -1124,20 +1143,22 @@ Course map: Day 3 of 4, session 1 of 4
 
 #### [day3#search-as-tools] Give the model search as tools, and it decides what to look for
 
-*Agentic search*
+*Search as tools*
+
+> **Recap.** An agent is a model that calls tools in a loop: it names a function, your code runs it, and it reads the result.
 
 - user: How many circulars did the university issue in 2025?
 - tool call: `list_files("circulars/2025")`
 - result: `["circulars/2025/2025-031-ar.md", ...]`
 - final: The count and the circular numbers
 
-- Yesterday the pipeline searched once with the question; today a **loop** calls tools
-- The model reads each result and chooses the next call or answers
+- Yesterday the pipeline searched once; today a loop calls search tools: agentic search
+- The model reads each result, then calls again or answers; the record is a trace
 - Coding agents work this way over files: list, grep, read
 
 #### [day3#three-tools] Three tools, each cheapest for one kind of question
 
-*Lab 3.1*
+*Three ways to search*
 
 | Tool | Returns | Best for |
 | --- | --- | --- |
@@ -1159,13 +1180,13 @@ def keyword_search(query: str, k: int = 5) -> list[dict]:
     as "2025-118", article numbers and names. English or Arabic."""
 ```
 
-- The function's docstring becomes the tool's description in the schema the model sees
+- The docstring becomes the description the model reads
 - Examples of when to use it beat a list of features
-- The stretch writes a misleading description and watches the choices change
+- A misleading description changes the choices
 
 #### [day3#tool-loop] Call the model, run the tool it asks for, append the result, repeat
 
-*The loop, in twelve lines*
+*The loop in twelve lines*
 
 ```python
 # file: university.py · run_agent, simplified
@@ -1181,9 +1202,11 @@ for step in range(max_steps):
 return "step budget spent"
 ```
 
-#### [day3#read-the-traces] The right tool was chosen every time; the vector questions still failed most
+> **Recap.** A token is the piece of text a model reads and is priced by; every call resends all the messages.
 
-*Measured in Lab 3.1, stand-in*
+#### [day3#read-the-traces] Where did the answers go wrong?
+
+*Fifteen questions, three tools*
 
 | Best tool | Questions | Right tool | Correct | Tokens |
 | --- | --- | --- | --- | --- |
@@ -1191,16 +1214,18 @@ return "step budget spent"
 | keyword_search | 5 | 1.0 | 0.8 | 1,226 |
 | vector_search | 5 | 1.0 | 0.4 | 1,212 |
 
+Run by a stand-in: a script that follows rules, not a model.
+
 > **Read the trace before blaming the agent.** The choice was right; e5 returned the wrong pages for short paraphrases. That is a Day 1 problem showing up in Day 3.
 
-#### [day3#choice-has-a-cost] A wrong tool can still answer, at many times the tokens
+#### [day3#choice-has-a-cost] Two ways to count the 2025 circulars
 
 *Judge a choice by its cost and its answer*
 
 - **Listing for a count.** File names, one call: the count is exact.
-- **Search for a count.** A top k of pages: the count is capped at k and every page's text is paid for.
+- **Search for a count.** The top k pages: the count is capped at k, and every page's text is paid for.
 
-> **Takeaway.** Log three numbers per question: the tool chosen, the calls and the tokens. Accuracy alone hides an agent that is right and expensive.
+> **Takeaway.** Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can still answer, at many times the tokens.
 
 #### [day3#check-tool-choice] Which tool should the assistant call first?
 
@@ -1239,7 +1264,7 @@ Expose file listing, keyword search and vector search as tools, run 15 questions
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#two-hop-questions] Some answers sit two pages apart, linked by a fact on the first
+#### [day3#two-hop-questions] A two-hop question: the first page only tells you what to look for next
 
 *Multi-step questions*
 
@@ -1249,7 +1274,7 @@ Course map: Day 3 of 4, session 2 of 4
 
 > **What goes wrong.** One search for the whole question returns the course page and some other college's transfer rule, and the answer quotes the wrong GPA.
 
-#### [day3#iterative-loop] The iterative loop: search, read, decide the next search or answer
+#### [day3#iterative-loop] Iterative search: search, read, then search again or answer
 
 *Search again from what you read*
 
@@ -1267,31 +1292,33 @@ while True:
     notes.append({"query": q, "top": hybrid_search(q, 3)})
 ```
 
-#### [day3#iterative-trace] The decider finds the college, then searches for its rule
+The **decider** is the model, or the stand-in. Three stop rules: an answer, a repeated query, a spent budget.
 
-*One question, three searches*
+#### [day3#iterative-trace] How should each search be worded?
 
-- search 1: the question as written
+*The same question, three searches*
+
+- search 1: What minimum GPA does a student need to transfer into the college that teaches CLS 334?
 - notes: no course page in the top 3
 - search 2: `CLS 334 course description`
 - notes: CLS 334 · offered by the College of Health Sciences
 - search 3: `College of Health Sciences handbook admission by transfer`
 - answer: At least 4.00 out of 5.00 (College of Health Sciences)
 
-#### [day3#single-against-iterative] Iterative search answers 9 of 10 two-hop questions, at twice the tokens
+#### [day3#single-against-iterative] Does searching again earn its tokens?
 
-*Measured in Lab 3.2, stand-in*
+*One search against several · stand-in run*
 
 | Ten two-hop questions | Accuracy | Searches | Tokens read |
 | --- | --- | --- | --- |
-| Single-shot, top 5 | 0.7 | 1.0 | 1,114 |
+| Single-shot (one search), top 5 | 0.7 | 1.0 | 1,114 |
 | Iterative, up to 4 searches | 0.9 | 2.1 | 2,363 |
 
 > **Honest reading.** Single-shot already answers 7 of 10, because a top 5 with long excerpts often holds both hops. Iteration earns its cost on the rest.
 
 #### [day3#search-budget] A search budget is a stop rule you set from evidence
 
-*Lab 3.2 stretch*
+*When to stop*
 
 - **3 of 5** three-hop questions answered with 2 searches
 - **3 of 5** with 4 searches
@@ -1337,7 +1364,7 @@ Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#context-is-assembled] Search hands over a ranking; the model reads a context you assemble
 
-*Assembling the context*
+*Between search and model*
 
 1. **Ranking** the fused top 30 of Day 1
 2. **Assembly** which passages, how many, in which order
@@ -1345,18 +1372,18 @@ Course map: Day 3 of 4, session 3 of 4
 
 > **Three decisions, three measurements.** Each one changes the answer even when retrieval found the right page.
 
-#### [day3#window-is-not-reading] A long context window is what a model accepts, not what it reads well
+#### [day3#window-is-not-reading] A context window is the most tokens a model accepts, not what it reads well
 
-*Position effects*
+*Long contexts*
 
-- **The published finding.** Answers are best when the relevant passage is at the start or the end of the context, and worst in the middle, also for long-context models.
+- **The published finding.** Answers are best when the relevant passage is at the start or the end of the context, and worst in the middle: a position effect, also in long-context models.
 - **What it means for the assistant.** The top 20 pages are about 4,000 tokens. The answering page lands wherever search put it, often not first.
 
-> **What goes wrong.** "The window holds 128,000 tokens, so send everything" adds distractors on every call and pays for each one.
+> **What goes wrong.** "The window holds 128,000 tokens, so send everything" adds distractors, passages that do not answer, and pays for them on every call.
 
-#### [day3#answering-page-moved] The same page is cited 0.85 of the time in first place and 0.30 in tenth
+#### [day3#answering-page-moved] Move one page through the context: how often is it cited?
 
-*Measured in Lab 3.3, stand-in*
+*Position, measured · stand-in run*
 
 | Item | Value |
 | --- | --- |
@@ -1381,13 +1408,13 @@ Course map: Day 3 of 4, session 3 of 4
 
 > **What we may claim.** The lab shows the method of measuring position. With a key, the same cells measure your model.
 
-#### [day3#strongest-first] Search order is not answer order: sort by the reranker, strongest first
+#### [day3#strongest-first] Search order or reranker order?
 
 *Order*
 
 - **Fusion** orders pages by how much two searches agree
 - **The cross-encoder** of Day 1 reads the question and the page together
-- Its order is closer to "which page answers this"
+- So its order, strongest first, is closer to "which page answers this"
 
 | Answering page in first place | Questions |
 | --- | --- |
@@ -1396,7 +1423,7 @@ Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#weak-passages-cost] Every weak passage is a distractor you also pay for
 
-*Number*
+*How many passages*
 
 - **A floor.** Leave out passages whose reranker score is below a threshold.
 - **No copies.** Leave out near-duplicates, such as the copied circulars of Day 2.
@@ -1406,7 +1433,7 @@ Course map: Day 3 of 4, session 3 of 4
 
 #### [day3#assemble-code] Assembly is fifteen lines: filter, sort, skip copies, stop at the budget
 
-*Lab 3.3, step 3*
+*Assembly in code*
 
 ```python
 # file: Lab 3.3 · assemble
@@ -1427,9 +1454,9 @@ def assemble(ranked, scores, floor=-3.0, budget=900):
     return kept
 ```
 
-#### [day3#four-designs] Strongest first lifts correct citations from 0.55 to 0.75; assembly keeps that at a seventh of the tokens
+#### [day3#four-designs] What does each change to the context buy?
 
-*Measured in Lab 3.3, stand-in*
+*Four contexts, measured · stand-in run*
 
 | Context design, 20 questions | Correct citation | Passages | Tokens |
 | --- | --- | --- | --- |
@@ -1438,9 +1465,9 @@ def assemble(ranked, scores, floor=-3.0, budget=900):
 | C · top 5, search order | 0.55 | 5 | 900 |
 | D · assembled, budget 900 | 0.75 | 3.75 | 588 |
 
-Mean per question. "Correct" means the reader cited a page graded 3 for the question.
+Order does the work; assembly keeps the gain at a seventh of the tokens. "Correct": the reader cited a page graded 3.
 
-#### [day3#floor-by-slice] A floor set too high drops answers for the questions search already serves worst
+#### [day3#floor-by-slice] Who loses when the floor is too high?
 
 *Read the slices*
 
@@ -1452,7 +1479,7 @@ Mean per question. "Correct" means the reader cited a page graded 3 for the ques
 
 **3 of 20** answering pages dropped by a floor of 0.0: two in dialect, one in Arabic
 
-> **Takeaway.** Set the floor and the budget from test set v1 by slice, like any retrieval setting, and write down when to revisit them.
+> **Takeaway.** Too high a floor drops answers for the questions search already serves worst. Set it, and the budget, from the test set by slice.
 
 #### [day3#check-context-order] Which change should come first?
 
@@ -1462,7 +1489,7 @@ Mean per question. "Correct" means the reader cited a page graded 3 for the ques
 
 - A. Send the top 50 so the answering page is never missed
 - B. Move to a model with a one-million-token window
-- C. Fine-tune the model on the university's regulations
+- C. Train the model further on the university's regulations
 - D. Order by reranker score, drop passages below a floor, and cap the budget
 
 #### [day3#lab-3-3] Where the evidence sits in the context
@@ -1492,32 +1519,32 @@ Move the answering page through a context of 20 passages and measure how often t
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#facts-that-are-links] Some questions are about links between facts, not about any one page
+#### [day3#facts-that-are-links] Which page answers these?
 
-*Knowledge graphs*
+*Questions about links*
 
 - "Which courses must I pass, **directly or indirectly**, before PHY 401?"
 - "How many courses list CSC 201 as a prerequisite?"
 - "Which study plans include DSC 223?"
 
-> **The shape of the answer.** A chain or a set gathered from many pages. Search finds pages one at a time; a graph stores the links themselves.
+> **The shape of the answer.** A chain or a set gathered from many pages, not one page. Search finds pages one at a time; a knowledge graph stores the links themselves.
 
-#### [day3#small-graph] 368 courses, 30 programmes and 6 colleges, joined by 1,201 edges
+#### [day3#small-graph] 368 courses, 30 programmes and 6 colleges, joined by 1,201 links
 
-*Lab 3.4, step 1*
+*The course graph*
 
 1. **course** PHY 401
 2. **requires** its direct prerequisites
 3. **requires** theirs, on down the chain to UNI 105
 
-- Nodes and edges come from the course pages and plans, already extracted (`data/graph/`)
-- Edge kinds: `requires` (course to prerequisite), `includes` (programme to course), `in` (programme to college)
+- **Nodes** are the things; edges are the links between them, taken from the pages and plans
+- Three kinds: `requires` (course to prerequisite), `includes` (programme to course), `in` (programme to college)
 - Each college node carries a rule: the GPA its transfer rule requires
 - NetworkX in memory; Neo4j or a SQL table of edges at scale
 
-#### [day3#graph-queries-as-tools] Expose graph queries as tools, so the agent asks for a walk, not a page
+#### [day3#graph-queries-as-tools] Expose graph queries as tools, so the agent asks for a chain, not a page
 
-*Lab 3.4, step 2*
+*Graph tools*
 
 ```python
 # file: Lab 3.4 · three tools
@@ -1532,9 +1559,9 @@ def programmes_including(code: str) -> list[str]:
     """Programmes whose study plan includes the course."""
 ```
 
-#### [day3#graph-results] With the graph, ten of ten; with search only, three, at fourteen times the tokens
+#### [day3#graph-results] Ten questions about links: what does the graph change?
 
-*Measured in Lab 3.4, stand-in*
+*With and without the graph · stand-in run*
 
 | Question kind | Search only | With the graph |
 | --- | --- | --- |
@@ -1591,7 +1618,7 @@ Build a small graph of courses, prerequisites, programmes and each college's tra
 
 *Next*
 
-Tomorrow: statistical questions over the enrolment warehouse, free text-to-SQL against governed metrics, what a question costs and how fast a change becomes searchable, and twenty failures attributed to the component that caused them.
+Tomorrow: statistical questions over the enrolment warehouse, two ways to let a model ask it, what a question costs and how fast a change becomes searchable, and twenty failures traced to the part that caused them.
 
 ## Day 4: Structured data and diagnosis
 
@@ -1635,19 +1662,19 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#statistics-are-not-pages] No page holds "how many students enrolled last semester"
+#### [day4#statistics-are-not-pages] How many students were enrolled last semester?
 
-*Questions over a warehouse*
+*A different kind of question*
 
-- The answer is computed from rows: a query over the enrolment warehouse
+- No page holds it: the answer is computed from rows in the enrolment warehouse
 - Retrieval of documents cannot find it, however good
-- The tempting shortcut: let the model write the SQL
+- The tempting shortcut: the model writes the SQL itself, free text-to-SQL
 
 - **The university's warehouse.** Five tables: colleges, programmes, students, terms, enrolments. 6,967 students and 162,600 enrolments, synthetic. Owned by the institutional research lead.
 
-#### [day4#schema-prompt] The model sees the schema and two example rows per table: 518 tokens
+#### [day4#schema-prompt] The model sees the schema (tables, columns, types) and two example rows per table
 
-*Lab 4.1, step 1*
+*What the model is told*
 
 ```sql
 -- file: Lab 4.1 · the schema prompt
@@ -1671,9 +1698,9 @@ TABLE terms (term_id VARCHAR, academic_year VARCHAR, semester BIGINT,
 
 Benchmarks such as BIRD report execution accuracy for the same reason.
 
-#### [day4#free-sql-results] Free text-to-SQL got 12 of 20 right, and every wrong one looked right
+#### [day4#free-sql-results] Twenty questions: how many did the model get right?
 
-*Measured in Lab 4.1, recorded replies*
+*Free text-to-SQL · recorded replies*
 
 **0.60** execution accuracy on 20 questions
 
@@ -1685,7 +1712,7 @@ Benchmarks such as BIRD report execution accuracy for the same reason.
 | denominator | 1 |
 | weighting | 1 |
 
-> **No query failed to run.** All eight wrong answers are numbers a reader would believe.
+> **No query failed to run.** All eight wrong answers looked right.
 
 #### [day4#failure-examples] Each wrong query breaks a rule the schema never stated
 
@@ -1698,11 +1725,11 @@ Benchmarks such as BIRD report execution accuracy for the same reason.
 | S09 credit hours, Engineering | counted withdrawn enrolments | 13,092 | 12,270 |
 | S15 students in IS | missed the merged MIS programme | 70 | 145 |
 
-#### [day4#what-sql-reads] 12 of 20 free queries read the Restricted students table
+#### [day4#what-sql-reads] What do the free queries read on the way to a count?
 
-*Lab 4.1, step 5*
+*What the query touches*
 
-- To filter by college or programme, the queries join **students**, which holds gender, nationality and status per person
+- 12 of 20 read the Restricted **students** table, to filter by college or programme: gender, nationality and status per person
 - The answer is an aggregate; the query still reads every student's row
 - A model that may write any SQL may also write one that returns rows, not counts
 
@@ -1746,20 +1773,20 @@ Ask a model for SQL on 20 statistical questions over the student warehouse, meas
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#governed-metrics] Define each metric once, as reviewed code, and let the model only choose
+#### [day4#governed-metrics] If the model may not write the SQL, what does it send?
 
-*Semantic layers*
+*A safer design*
 
 1. **Views** enrolment_facts and student_facts: the rules applied once
-2. **Catalog** 12 metrics, their dimensions, a small-cell rule
+2. **Catalog** 12 metrics, their dimensions, a privacy rule
 3. **Model** a request: metric, filters, group by
 4. **Code** compiles, validates, runs
 
-Tools that work this way: Cube, dbt's semantic layer, or plain SQL views and a metric file in version control, as in the lab.
+This is a semantic layer: each metric is defined once, as reviewed code, and the model only chooses. Its metrics are **governed**: they change only by review. Tools: Cube, dbt's semantic layer, or plain SQL views and a metric file in version control, as in the lab.
 
 #### [day4#metric-catalog] A metric's definition carries the rule the free query missed
 
-*Lab 4.2, step 1*
+*The metric catalog*
 
 | Metric | Definition in the catalog |
 | --- | --- |
@@ -1773,7 +1800,7 @@ Five of the 12 metrics in data/semantic/metrics.json. The views also map the mer
 
 #### [day4#compile-a-request] Code turns the request into SQL over the governed views only
 
-*Lab 4.2, step 2*
+*From request to SQL*
 
 ```json
 // file: the model's request
@@ -1792,21 +1819,21 @@ WHERE term IN ('2025-1')
   AND college IN ('ENG')
 ```
 
-#### [day4#validate-before-running] Validate before running: known metric, known values, allowed tables
+#### [day4#validate-before-running] What must code check before it runs the query?
 
-*Lab 4.2, step 3*
+*Validation*
 
 - Parse the SQL (sqlglot) and list every table it reads
 - Refuse any table outside the semantic views
-- Check each filter value exists: a term, a programme, a college
+- Check that the metric exists, and each filter value: a term, a programme, a college
 - Refuse with a reason the model or the user can act on
 
 - refused: term = 1447-2 does not exist (a Hijri name: use hijri_term)
 - refused: reads tables outside the semantic layer: ['students']
 
-#### [day4#semantic-results] The semantic layer answered 19 of 20, refused one, and gave no wrong number
+#### [day4#semantic-results] What does the semantic layer change?
 
-*Measured in Lab 4.2, recorded replies*
+*Two designs, the same 20 questions · recorded replies*
 
 | 20 questions | Execution accuracy | Refused | Wrong and confident |
 | --- | --- | --- | --- |
@@ -1815,9 +1842,9 @@ WHERE term IN ('2025-1')
 
 > **The refusal.** S17 asked about a term by its Hijri name; the request used it as a term id and the validator refused, with the reason. A refusal can be retried; a wrong number goes into a report.
 
-#### [day4#small-cell-suppression] A cell of fewer than five students can identify them: suppress it
+#### [day4#small-cell-suppression] Which of these counts may the assistant show?
 
-*Lab 4.2 stretch*
+*Before a count is shown*
 
 | Programme | Gender | Nationality | Value | Shown |
 | --- | --- | --- | --- | --- |
@@ -1825,11 +1852,13 @@ WHERE term IN ('2025-1')
 | GEO | M | Non-Saudi | 4 | fewer than 5 |
 | MED | F | Non-Saudi | 5 | 5 |
 
-Enrolled students in the Arts college, first term of 2025/2026, by programme, gender and nationality. The threshold of 5 is set in the catalog.
+Enrolled students in the Arts college, first term of 2025/2026, by programme, gender and nationality.
 
-#### [day4#decision-memo] The decision memo: one page, the evidence, the cost, when to revisit
+> **Small-cell suppression.** A count below five can identify people, so it is hidden. The catalog sets the threshold.
 
-*Lab 4.2, step 5*
+#### [day4#decision-memo] The decision memo: what will its reader ask next?
+
+*The decision, written down*
 
 > **Decision.** The assistant answers statistical questions only through the governed metrics, with validated SQL. Free text-to-SQL is not shipped.
 
@@ -1878,15 +1907,15 @@ Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#three-operating-numbers] Three numbers decide whether the assistant can serve a whole university
 
-*Cost, latency and freshness*
+*Operations*
 
 - **Cost per question.** Tokens in and out, times the price. The design sets the tokens.
-- **Tail latency.** The 95th percentile, by stage: one student in twenty waits that long.
+- **Tail latency.** The 95th percentile, by stage: one student in twenty waits longer.
 - **Freshness.** How long after a circular changes it becomes searchable.
 
-#### [day4#tokens-per-question] The pages dominate a regulations question; the catalog dominates a statistics one
+#### [day4#tokens-per-question] Where do a question's tokens go?
 
-*Measured in Lab 4.3*
+*What each pipeline sends*
 
 | Pipeline | Input tokens, mean | Input, p95 | Output |
 | --- | --- | --- | --- |
@@ -1894,11 +1923,11 @@ Course map: Day 4 of 4, session 3 of 4
 | Free text-to-SQL, schema prompt | 185 | 192 | 80 |
 | Semantic layer, metric catalog | 1,080 | 1,087 | 60 |
 
-Cost per question is these counts times your provider's prices (set in the lab); on a free model it is zero, and the counts are what a paid model would charge for.
+The pages dominate a regulations question; the catalog dominates a statistics one. Cost is these counts times your provider's prices.
 
-#### [day4#latency-by-stage] The reranker is 99% of the retrieval tail on a laptop processor
+#### [day4#latency-by-stage] Which stage makes the slowest answers slow?
 
-*Measured in Lab 4.3*
+*Latency, stage by stage*
 
 | Item | Value |
 | --- | --- |
@@ -1908,11 +1937,11 @@ Cost per question is these counts times your provider's prices (set in the lab);
 | query embedding | 82 ms |
 | rerank 30 | 10,880 ms |
 
-95th percentile per stage. Embedding and reranking were measured once when the supplied vectors were made, on a shared laptop without a GPU; the searches are measured in the lab.
+The reranker is 99% of the retrieval tail. 95th percentile per stage, on a shared laptop without a GPU.
 
-#### [day4#one-circular-changes] A corrected circular: re-index everything, or only what changed
+#### [day4#one-circular-changes] A circular is corrected: re-index everything, or only what changed?
 
-*Freshness*
+*One document changes*
 
 | Circular 2026-060 corrected (summer load 10 to 12 hours) | Lexical | Embedding, estimated |
 | --- | --- | --- |
@@ -1921,9 +1950,9 @@ Cost per question is these counts times your provider's prices (set in the lab);
 
 > **What goes wrong.** The text is updated and its old vector stays. Dense search then ranks the page by what it used to say. Mark the vector stale and skip it until it is re-embedded.
 
-#### [day4#operations-review] Report quality, cost, latency and freshness in the same document
+#### [day4#operations-review] What does the vice-rector need to see side by side?
 
-*One table for the operations review*
+*One page for the operations review*
 
 - **Quality**: nDCG@10 by language (Day 1), staleness and leak suites (Day 2)
 - **Cost**: input and output tokens per question by pipeline, and the price you assume
@@ -1972,7 +2001,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#model-is-bad] "The model is bad" is not a diagnosis
 
-*Diagnosing failures*
+*Twenty wrong answers*
 
 - Students reported **20 wrong answers** from the assistant
 - Each has a trace: the parsed text, the 50 candidates, the top 5 the model read, the answer
@@ -1980,9 +2009,9 @@ Course map: Day 4 of 4, session 4 of 4
 
 - **Why it matters.** A new model does not fix an empty parse. A new parser does not fix a prompt. Fix the component that failed, then measure again.
 
-#### [day4#attribution-ladder] Walk down the pipeline and stop at the first component that lost the answer
+#### [day4#attribution-ladder] The attribution ladder: stop at the first component that lost the answer
 
-*The attribution ladder*
+*One method for every failure*
 
 1. **1 · Parsing** are the needed words in the parsed text?
 2. **2 · Retrieval** is the page among the 50 candidates?
@@ -1991,9 +2020,9 @@ Course map: Day 4 of 4, session 4 of 4
 
 > **Order matters.** A page that was never parsed cannot be retrieved; blaming retrieval would send you to the wrong fix.
 
-#### [day4#failures-by-component] Parsing lost the most answers: 7 of 20
+#### [day4#failures-by-component] Which component lost the most answers?
 
-*Measured in Lab 4.4*
+*Twenty failures, attributed*
 
 | Item | Value |
 | --- | --- |
@@ -2004,9 +2033,9 @@ Course map: Day 4 of 4, session 4 of 4
 
 Attribution of the 20 reported failures; it matches the component each failure was built to fail in.
 
-#### [day4#fix-and-reattribute] After the re-parse no failure is in parsing, and most moved down the ladder
+#### [day4#fix-and-reattribute] Parsing is fixed: where do its seven failures go?
 
-*Fix the weakest component, then attribute again*
+*Fix, then attribute again*
 
 | Component | Before | After the re-parse |
 | --- | --- | --- |
@@ -2017,9 +2046,9 @@ Attribution of the 20 reported failures; it matches the component each failure w
 
 > **Progress, not passes.** Six fixed failures now reach the model with the right page; their recorded answers are still wrong because no model was re-run. One now fails at retrieval.
 
-#### [day4#context-recall-first] Read context recall first: while it is low, fix the retriever, not the model
+#### [day4#context-recall-first] Three scores: which do you read first?
 
-*The same ladder, three scores*
+*Scores for the same ladder*
 
 | Score | The question it answers | Ladder steps | Fix when it is low |
 | --- | --- | --- | --- |
@@ -2027,7 +2056,7 @@ Attribution of the 20 reported failures; it matches the component each failure w
 | Faithfulness | Is every claim of the answer supported by the context? | generation | the prompt, the citation rule, the model |
 | Answer relevance | Does the answer address the question asked? | generation | the prompt, or the question's rewrite |
 
-> **In Lab 4.4.** The answering page reached the model in 3 of 20 failures before the re-parse and 9 after. Faithfulness says nothing about the other failures: the model never read the evidence.
+> **Read context recall first.** While it is low, fix the retriever, not the model: the answering page reached the model in only 3 of our 20 failures before the re-parse, 9 after.
 
 #### [day4#diagnosis-in-the-capstone] The defence asks you to explain one failure by component
 
@@ -2161,7 +2190,6 @@ Rehearse once, record a backup, try the demo on this screen.
 *After the course*
 
 - **Your project stays yours:** keep it reproducible and add the next improvement you named today
-- **Next Academy course:** AE-390 AI Engineering Practicum, which builds on this course
 
 #### [capstone#thanks] Thank you
 

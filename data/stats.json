@@ -2,25 +2,25 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T15:00:52Z",
-    "version": "2027.3.1",
-    "commit": "41f131a"
+    "at": "2026-12-19T20:39:52Z",
+    "version": "2027.4.0",
+    "commit": "7c46e6f"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
-    "slides": 178,
-    "words": 12414,
-    "notes": 155,
-    "notes_ratio": 0.87,
+    "slides": 180,
+    "words": 12460,
+    "notes": 158,
+    "notes_ratio": 0.88,
     "activities": 19,
-    "styles": 44,
+    "styles": 45,
     "slide_minutes": null,
     "components": {
       "cards": 71,
       "pills": 0,
-      "callouts": 64,
+      "callouts": 68,
       "tables": 34,
       "code": 15,
       "tokens": 0,
@@ -42,7 +42,7 @@
       "columns": 74,
       "images": 0,
       "drawings": 16,
-      "fragments": 0
+      "fragments": 567
     },
     "minutes": 800
   },
@@ -52,12 +52,12 @@
       "kind": "day",
       "label": "Day 1",
       "title": "Measure and search",
-      "slides": 44,
-      "words": 3197,
-      "notes": 39,
+      "slides": 46,
+      "words": 3198,
+      "notes": 41,
       "notes_ratio": 0.89,
       "activities": 4,
-      "styles": 16,
+      "styles": 17,
       "slide_minutes": null,
       "components": {
         "cards": 26,
@@ -84,7 +84,7 @@
         "columns": 26,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 193
       },
       "minutes": 200,
       "sessions": [
@@ -92,10 +92,10 @@
           "n": 1,
           "label": "Session 1",
           "title": "Retrieval is measured on its own",
-          "slides": 10,
-          "words": 780,
-          "notes": 9,
-          "notes_ratio": 0.9,
+          "slides": 11,
+          "words": 844,
+          "notes": 10,
+          "notes_ratio": 0.91,
           "activities": 1,
           "styles": 5,
           "slide_minutes": null,
@@ -124,7 +124,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 52
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -134,11 +134,11 @@
           "label": "Session 2",
           "title": "Lexical search and Arabic text",
           "slides": 11,
-          "words": 819,
+          "words": 786,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
-          "styles": 5,
+          "styles": 6,
           "slide_minutes": null,
           "components": {
             "cards": 7,
@@ -165,7 +165,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 49
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -175,7 +175,7 @@
           "label": "Session 3",
           "title": "Dense retrieval and embedding choice",
           "slides": 10,
-          "words": 738,
+          "words": 737,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -206,7 +206,7 @@
             "columns": 8,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 51
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -216,7 +216,7 @@
           "label": "Session 4",
           "title": "Hybrid search and reranking",
           "slides": 11,
-          "words": 733,
+          "words": 691,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -247,7 +247,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 41
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -260,7 +260,7 @@
       "label": "Day 2",
       "title": "Prepare the corpus",
       "slides": 41,
-      "words": 3042,
+      "words": 3071,
       "notes": 36,
       "notes_ratio": 0.88,
       "activities": 5,
@@ -269,7 +269,7 @@
       "components": {
         "cards": 16,
         "pills": 0,
-        "callouts": 14,
+        "callouts": 15,
         "tables": 4,
         "code": 3,
         "tokens": 0,
@@ -291,7 +291,7 @@
         "columns": 20,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 110
       },
       "minutes": 200,
       "sessions": [
@@ -300,7 +300,7 @@
           "label": "Session 1",
           "title": "Parsing is a separate problem",
           "slides": 11,
-          "words": 864,
+          "words": 875,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -331,7 +331,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 47
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -341,7 +341,7 @@
           "label": "Session 2",
           "title": "Chunking by structure",
           "slides": 9,
-          "words": 670,
+          "words": 671,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -372,7 +372,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 22
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -382,7 +382,7 @@
           "label": "Session 3",
           "title": "Dates, versions and duplicates",
           "slides": 8,
-          "words": 572,
+          "words": 576,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -413,7 +413,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 18
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -423,7 +423,7 @@
           "label": "Session 4",
           "title": "Permissions in the index",
           "slides": 10,
-          "words": 682,
+          "words": 695,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -432,7 +432,7 @@
           "components": {
             "cards": 7,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 4,
             "tables": 1,
             "code": 0,
             "tokens": 0,
@@ -454,7 +454,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 23
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -467,7 +467,7 @@
       "label": "Day 3",
       "title": "Agentic search and knowledge",
       "slides": 42,
-      "words": 2956,
+      "words": 3015,
       "notes": 37,
       "notes_ratio": 0.88,
       "activities": 5,
@@ -476,7 +476,7 @@
       "components": {
         "cards": 12,
         "pills": 0,
-        "callouts": 17,
+        "callouts": 19,
         "tables": 8,
         "code": 5,
         "tokens": 0,
@@ -498,7 +498,7 @@
         "columns": 14,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 118
       },
       "minutes": 200,
       "sessions": [
@@ -507,7 +507,7 @@
           "label": "Session 1",
           "title": "Search as tools for an agent",
           "slides": 9,
-          "words": 645,
+          "words": 687,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -516,7 +516,7 @@
           "components": {
             "cards": 2,
             "pills": 0,
-            "callouts": 4,
+            "callouts": 6,
             "tables": 2,
             "code": 2,
             "tokens": 0,
@@ -538,7 +538,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 27
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Multi-step questions",
           "slides": 8,
-          "words": 504,
+          "words": 529,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -579,7 +579,7 @@
             "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 17
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -589,7 +589,7 @@
           "label": "Session 3",
           "title": "Assembling the context",
           "slides": 12,
-          "words": 896,
+          "words": 891,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -620,7 +620,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 47
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "Knowledge graphs for linked facts",
           "slides": 10,
-          "words": 672,
+          "words": 669,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -661,7 +661,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 27
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -674,7 +674,7 @@
       "label": "Day 4",
       "title": "Structured data and diagnosis",
       "slides": 41,
-      "words": 2932,
+      "words": 2901,
       "notes": 36,
       "notes_ratio": 0.88,
       "activities": 5,
@@ -683,7 +683,7 @@
       "components": {
         "cards": 11,
         "pills": 0,
-        "callouts": 16,
+        "callouts": 17,
         "tables": 8,
         "code": 3,
         "tokens": 0,
@@ -705,7 +705,7 @@
         "columns": 12,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 139
       },
       "minutes": 200,
       "sessions": [
@@ -745,7 +745,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 37
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -755,7 +755,7 @@
           "label": "Session 2",
           "title": "Semantic layers and validated SQL",
           "slides": 10,
-          "words": 704,
+          "words": 726,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -764,7 +764,7 @@
           "components": {
             "cards": 0,
             "pills": 0,
-            "callouts": 3,
+            "callouts": 4,
             "tables": 3,
             "code": 2,
             "tokens": 0,
@@ -786,7 +786,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 32
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -796,7 +796,7 @@
           "label": "Session 3",
           "title": "Cost, latency and freshness",
           "slides": 8,
-          "words": 571,
+          "words": 536,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -827,7 +827,7 @@
             "columns": 2,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 34
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -837,7 +837,7 @@
           "label": "Session 4",
           "title": "Diagnosing failures by component",
           "slides": 11,
-          "words": 746,
+          "words": 728,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -868,7 +868,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 36
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -881,9 +881,9 @@
       "label": "Capstone",
       "title": "Capstone project presentations",
       "slides": 10,
-      "words": 287,
-      "notes": 7,
-      "notes_ratio": 0.7,
+      "words": 275,
+      "notes": 8,
+      "notes_ratio": 0.8,
       "activities": 0,
       "styles": 5,
       "slide_minutes": null,
@@ -912,7 +912,7 @@
         "columns": 2,
         "images": 0,
         "drawings": 0,
-        "fragments": 0
+        "fragments": 7
       },
       "minutes": null,
       "sessions": []
@@ -924,6 +924,7 @@
       "text": "Prepare a retrieval test set with graded relevance judgements and compute standard ranking metrics for each language, given 60 Arabic and English queries over the corpus",
       "level": "Applied",
       "slides": [
+        "day1#course-assumes",
         "day1#university-assistant",
         "day1#retrieval-apart-from-answers",
         "day1#graded-relevance",

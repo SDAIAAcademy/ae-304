@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -53,19 +53,19 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 4 of 4, session 1 of 4
 
-#### [day4#statistics-are-not-pages] No page holds "how many students enrolled last semester"
+#### [day4#statistics-are-not-pages] How many students were enrolled last semester?
 
-*Questions over a warehouse*
+*A different kind of question*
 
-- The answer is computed from rows: a query over the enrolment warehouse
+- No page holds it: the answer is computed from rows in the enrolment warehouse
 - Retrieval of documents cannot find it, however good
-- The tempting shortcut: let the model write the SQL
+- The tempting shortcut: the model writes the SQL itself, free text-to-SQL
 
 - **The university's warehouse.** Five tables: colleges, programmes, students, terms, enrolments. 6,967 students and 162,600 enrolments, synthetic. Owned by the institutional research lead.
 
-#### [day4#schema-prompt] The model sees the schema and two example rows per table: 518 tokens
+#### [day4#schema-prompt] The model sees the schema (tables, columns, types) and two example rows per table
 
-*Lab 4.1, step 1*
+*What the model is told*
 
 ```sql
 -- file: Lab 4.1 · the schema prompt
@@ -89,9 +89,9 @@ TABLE terms (term_id VARCHAR, academic_year VARCHAR, semester BIGINT,
 
 Benchmarks such as BIRD report execution accuracy for the same reason.
 
-#### [day4#free-sql-results] Free text-to-SQL got 12 of 20 right, and every wrong one looked right
+#### [day4#free-sql-results] Twenty questions: how many did the model get right?
 
-*Measured in Lab 4.1, recorded replies*
+*Free text-to-SQL · recorded replies*
 
 **0.60** execution accuracy on 20 questions
 
@@ -103,7 +103,7 @@ Benchmarks such as BIRD report execution accuracy for the same reason.
 | denominator | 1 |
 | weighting | 1 |
 
-> **No query failed to run.** All eight wrong answers are numbers a reader would believe.
+> **No query failed to run.** All eight wrong answers looked right.
 
 #### [day4#failure-examples] Each wrong query breaks a rule the schema never stated
 
@@ -116,11 +116,11 @@ Benchmarks such as BIRD report execution accuracy for the same reason.
 | S09 credit hours, Engineering | counted withdrawn enrolments | 13,092 | 12,270 |
 | S15 students in IS | missed the merged MIS programme | 70 | 145 |
 
-#### [day4#what-sql-reads] 12 of 20 free queries read the Restricted students table
+#### [day4#what-sql-reads] What do the free queries read on the way to a count?
 
-*Lab 4.1, step 5*
+*What the query touches*
 
-- To filter by college or programme, the queries join **students**, which holds gender, nationality and status per person
+- 12 of 20 read the Restricted **students** table, to filter by college or programme: gender, nationality and status per person
 - The answer is an aggregate; the query still reads every student's row
 - A model that may write any SQL may also write one that returns rows, not counts
 
@@ -164,20 +164,20 @@ Ask a model for SQL on 20 statistical questions over the student warehouse, meas
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#governed-metrics] Define each metric once, as reviewed code, and let the model only choose
+#### [day4#governed-metrics] If the model may not write the SQL, what does it send?
 
-*Semantic layers*
+*A safer design*
 
 1. **Views** enrolment_facts and student_facts: the rules applied once
-2. **Catalog** 12 metrics, their dimensions, a small-cell rule
+2. **Catalog** 12 metrics, their dimensions, a privacy rule
 3. **Model** a request: metric, filters, group by
 4. **Code** compiles, validates, runs
 
-Tools that work this way: Cube, dbt's semantic layer, or plain SQL views and a metric file in version control, as in the lab.
+This is a semantic layer: each metric is defined once, as reviewed code, and the model only chooses. Its metrics are **governed**: they change only by review. Tools: Cube, dbt's semantic layer, or plain SQL views and a metric file in version control, as in the lab.
 
 #### [day4#metric-catalog] A metric's definition carries the rule the free query missed
 
-*Lab 4.2, step 1*
+*The metric catalog*
 
 | Metric | Definition in the catalog |
 | --- | --- |
@@ -191,7 +191,7 @@ Five of the 12 metrics in data/semantic/metrics.json. The views also map the mer
 
 #### [day4#compile-a-request] Code turns the request into SQL over the governed views only
 
-*Lab 4.2, step 2*
+*From request to SQL*
 
 ```json
 // file: the model's request
@@ -210,21 +210,21 @@ WHERE term IN ('2025-1')
   AND college IN ('ENG')
 ```
 
-#### [day4#validate-before-running] Validate before running: known metric, known values, allowed tables
+#### [day4#validate-before-running] What must code check before it runs the query?
 
-*Lab 4.2, step 3*
+*Validation*
 
 - Parse the SQL (sqlglot) and list every table it reads
 - Refuse any table outside the semantic views
-- Check each filter value exists: a term, a programme, a college
+- Check that the metric exists, and each filter value: a term, a programme, a college
 - Refuse with a reason the model or the user can act on
 
 - refused: term = 1447-2 does not exist (a Hijri name: use hijri_term)
 - refused: reads tables outside the semantic layer: ['students']
 
-#### [day4#semantic-results] The semantic layer answered 19 of 20, refused one, and gave no wrong number
+#### [day4#semantic-results] What does the semantic layer change?
 
-*Measured in Lab 4.2, recorded replies*
+*Two designs, the same 20 questions · recorded replies*
 
 | 20 questions | Execution accuracy | Refused | Wrong and confident |
 | --- | --- | --- | --- |
@@ -233,9 +233,9 @@ WHERE term IN ('2025-1')
 
 > **The refusal.** S17 asked about a term by its Hijri name; the request used it as a term id and the validator refused, with the reason. A refusal can be retried; a wrong number goes into a report.
 
-#### [day4#small-cell-suppression] A cell of fewer than five students can identify them: suppress it
+#### [day4#small-cell-suppression] Which of these counts may the assistant show?
 
-*Lab 4.2 stretch*
+*Before a count is shown*
 
 | Programme | Gender | Nationality | Value | Shown |
 | --- | --- | --- | --- | --- |
@@ -243,11 +243,13 @@ WHERE term IN ('2025-1')
 | GEO | M | Non-Saudi | 4 | fewer than 5 |
 | MED | F | Non-Saudi | 5 | 5 |
 
-Enrolled students in the Arts college, first term of 2025/2026, by programme, gender and nationality. The threshold of 5 is set in the catalog.
+Enrolled students in the Arts college, first term of 2025/2026, by programme, gender and nationality.
 
-#### [day4#decision-memo] The decision memo: one page, the evidence, the cost, when to revisit
+> **Small-cell suppression.** A count below five can identify people, so it is hidden. The catalog sets the threshold.
 
-*Lab 4.2, step 5*
+#### [day4#decision-memo] The decision memo: what will its reader ask next?
+
+*The decision, written down*
 
 > **Decision.** The assistant answers statistical questions only through the governed metrics, with validated SQL. Free text-to-SQL is not shipped.
 
@@ -296,15 +298,15 @@ Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#three-operating-numbers] Three numbers decide whether the assistant can serve a whole university
 
-*Cost, latency and freshness*
+*Operations*
 
 - **Cost per question.** Tokens in and out, times the price. The design sets the tokens.
-- **Tail latency.** The 95th percentile, by stage: one student in twenty waits that long.
+- **Tail latency.** The 95th percentile, by stage: one student in twenty waits longer.
 - **Freshness.** How long after a circular changes it becomes searchable.
 
-#### [day4#tokens-per-question] The pages dominate a regulations question; the catalog dominates a statistics one
+#### [day4#tokens-per-question] Where do a question's tokens go?
 
-*Measured in Lab 4.3*
+*What each pipeline sends*
 
 | Pipeline | Input tokens, mean | Input, p95 | Output |
 | --- | --- | --- | --- |
@@ -312,11 +314,11 @@ Course map: Day 4 of 4, session 3 of 4
 | Free text-to-SQL, schema prompt | 185 | 192 | 80 |
 | Semantic layer, metric catalog | 1,080 | 1,087 | 60 |
 
-Cost per question is these counts times your provider's prices (set in the lab); on a free model it is zero, and the counts are what a paid model would charge for.
+The pages dominate a regulations question; the catalog dominates a statistics one. Cost is these counts times your provider's prices.
 
-#### [day4#latency-by-stage] The reranker is 99% of the retrieval tail on a laptop processor
+#### [day4#latency-by-stage] Which stage makes the slowest answers slow?
 
-*Measured in Lab 4.3*
+*Latency, stage by stage*
 
 | Item | Value |
 | --- | --- |
@@ -326,11 +328,11 @@ Cost per question is these counts times your provider's prices (set in the lab);
 | query embedding | 82 ms |
 | rerank 30 | 10,880 ms |
 
-95th percentile per stage. Embedding and reranking were measured once when the supplied vectors were made, on a shared laptop without a GPU; the searches are measured in the lab.
+The reranker is 99% of the retrieval tail. 95th percentile per stage, on a shared laptop without a GPU.
 
-#### [day4#one-circular-changes] A corrected circular: re-index everything, or only what changed
+#### [day4#one-circular-changes] A circular is corrected: re-index everything, or only what changed?
 
-*Freshness*
+*One document changes*
 
 | Circular 2026-060 corrected (summer load 10 to 12 hours) | Lexical | Embedding, estimated |
 | --- | --- | --- |
@@ -339,9 +341,9 @@ Cost per question is these counts times your provider's prices (set in the lab);
 
 > **What goes wrong.** The text is updated and its old vector stays. Dense search then ranks the page by what it used to say. Mark the vector stale and skip it until it is re-embedded.
 
-#### [day4#operations-review] Report quality, cost, latency and freshness in the same document
+#### [day4#operations-review] What does the vice-rector need to see side by side?
 
-*One table for the operations review*
+*One page for the operations review*
 
 - **Quality**: nDCG@10 by language (Day 1), staleness and leak suites (Day 2)
 - **Cost**: input and output tokens per question by pipeline, and the price you assume
@@ -390,7 +392,7 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#model-is-bad] "The model is bad" is not a diagnosis
 
-*Diagnosing failures*
+*Twenty wrong answers*
 
 - Students reported **20 wrong answers** from the assistant
 - Each has a trace: the parsed text, the 50 candidates, the top 5 the model read, the answer
@@ -398,9 +400,9 @@ Course map: Day 4 of 4, session 4 of 4
 
 - **Why it matters.** A new model does not fix an empty parse. A new parser does not fix a prompt. Fix the component that failed, then measure again.
 
-#### [day4#attribution-ladder] Walk down the pipeline and stop at the first component that lost the answer
+#### [day4#attribution-ladder] The attribution ladder: stop at the first component that lost the answer
 
-*The attribution ladder*
+*One method for every failure*
 
 1. **1 · Parsing** are the needed words in the parsed text?
 2. **2 · Retrieval** is the page among the 50 candidates?
@@ -409,9 +411,9 @@ Course map: Day 4 of 4, session 4 of 4
 
 > **Order matters.** A page that was never parsed cannot be retrieved; blaming retrieval would send you to the wrong fix.
 
-#### [day4#failures-by-component] Parsing lost the most answers: 7 of 20
+#### [day4#failures-by-component] Which component lost the most answers?
 
-*Measured in Lab 4.4*
+*Twenty failures, attributed*
 
 | Item | Value |
 | --- | --- |
@@ -422,9 +424,9 @@ Course map: Day 4 of 4, session 4 of 4
 
 Attribution of the 20 reported failures; it matches the component each failure was built to fail in.
 
-#### [day4#fix-and-reattribute] After the re-parse no failure is in parsing, and most moved down the ladder
+#### [day4#fix-and-reattribute] Parsing is fixed: where do its seven failures go?
 
-*Fix the weakest component, then attribute again*
+*Fix, then attribute again*
 
 | Component | Before | After the re-parse |
 | --- | --- | --- |
@@ -435,9 +437,9 @@ Attribution of the 20 reported failures; it matches the component each failure w
 
 > **Progress, not passes.** Six fixed failures now reach the model with the right page; their recorded answers are still wrong because no model was re-run. One now fails at retrieval.
 
-#### [day4#context-recall-first] Read context recall first: while it is low, fix the retriever, not the model
+#### [day4#context-recall-first] Three scores: which do you read first?
 
-*The same ladder, three scores*
+*Scores for the same ladder*
 
 | Score | The question it answers | Ladder steps | Fix when it is low |
 | --- | --- | --- | --- |
@@ -445,7 +447,7 @@ Attribution of the 20 reported failures; it matches the component each failure w
 | Faithfulness | Is every claim of the answer supported by the context? | generation | the prompt, the citation rule, the model |
 | Answer relevance | Does the answer address the question asked? | generation | the prompt, or the question's rewrite |
 
-> **In Lab 4.4.** The answering page reached the model in 3 of 20 failures before the re-parse and 9 after. Faithfulness says nothing about the other failures: the model never read the evidence.
+> **Read context recall first.** While it is low, fix the retriever, not the model: the answering page reached the model in only 3 of our 20 failures before the re-parse, 9 after.
 
 #### [day4#diagnosis-in-the-capstone] The defence asks you to explain one failure by component
 

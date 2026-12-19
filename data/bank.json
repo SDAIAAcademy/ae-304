@@ -6,7 +6,7 @@
     "code": "AE-304",
     "title": "Retrieval and Knowledge Engineering for Language Model Systems",
     "lang": "en",
-    "version": "2027.3.1"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -254,7 +254,7 @@
       "prompt": "The assistant must never show a student a Restricted page and must still return ten useful results. Which design meets both?",
       "options": [
         "Label each chunk from its document, default to Restricted, and rank only the chunks the account may see",
-        "Tell the model in the system prompt not to quote Restricted pages",
+        "Tell the model in its instructions not to quote Restricted pages",
         "Take the top 10 and remove the Restricted ones",
         "Label each page from its own text with a classifier"
       ],
@@ -374,7 +374,7 @@
       "options": [
         "Send the top 50 so the answering page is never missed",
         "Move to a model with a one-million-token window",
-        "Fine-tune the model on the university's regulations",
+        "Train the model further on the university's regulations",
         "Order by reranker score, drop passages below a floor, and cap the budget"
       ],
       "correct": [
@@ -579,21 +579,21 @@
     {
       "id": "re-lo1-pool-bias",
       "type": "single",
-      "prompt": "Test set v1 was judged by pooling the top 10 of BM25 only. A new dense search is scored on it, and 30% of the pages in its top 10 were never returned by BM25, so they have no judgement. What does its nDCG@10 most likely show?",
+      "prompt": "Test set v1 was judged by pooling the top 10 of the keyword search only. A new search by meaning is scored on it, and 30% of the pages in its top 10 were never returned by the keyword search, so they have no judgement. What does its nDCG@10 most likely show?",
       "options": [
         "A fair score, since both searches are scored on the same 60 queries and the same judgements",
         "A score that is too low, since its unjudged pages count as not relevant",
-        "A score that is too high, since dense search matches more of the query's words than BM25",
+        "A score that is too high, since the new search matches more of the query's words than the old one",
         "No score at all, since nDCG@10 cannot be computed while any page in a top 10 is unjudged"
       ],
       "correct": [
         1
       ],
-      "explanation": "Unjudged pages count as grade 0, so a search that finds pages outside the pool is penalised for them until they are judged. Shared queries do not make it fair when only one system's pages were judged; dense search matches meaning, not more words; and nDCG is computed anyway, with the unjudged pages as zeros.",
+      "explanation": "Unjudged pages count as grade 0, so a search that finds pages outside the pool is penalised for them until they are judged. Shared queries do not make it fair when only one system's pages were judged; the new search matches meaning, not more words; and nDCG is computed anyway, with the unjudged pages as zeros.",
       "misconceptions": [
         "Thinks shared queries make the comparison fair, ignoring which pages were judged",
         "",
-        "Confuses dense retrieval with word matching",
+        "Confuses search by meaning with word matching",
         "Believes every retrieved page must be judged before any metric is computed"
       ],
       "lo": [
@@ -701,7 +701,7 @@
       "type": "single",
       "prompt": "After Arabic normalisation is added to indexing, the query \"الأولى\" still finds nothing that the page spelled \"الاولى\" holds. What is wrong?",
       "options": [
-        "BM25 cannot rank Arabic words, so a dense search is needed for these spellings",
+        "BM25 cannot rank Arabic words, so a search by meaning is needed for these spellings",
         "The query was not passed through the same normaliser as the pages",
         "The index needs a root stemmer, since the two spellings come from one root",
         "The page is too long, so BM25's length normalisation hides the match"
@@ -1511,7 +1511,7 @@
         "Keep the HNSW index, since losing some neighbours is the normal cost of approximate search",
         "Switch to exact search, since it fits the time budget and loses none of the nearest pages",
         "Replace the embedding model, since the missing pages show that it ranks some pages poorly",
-        "Rerank the HNSW top 10 with a cross-encoder, so that the missing pages are recovered"
+        "Reorder the HNSW top 10 with a second model, so that the missing pages are recovered"
       ],
       "correct": [
         1
@@ -1521,7 +1521,7 @@
         "Accepts the recall loss of approximate search even when exact search fits the budget",
         "",
         "Blames the embedding model for pages that exact search with the same model finds",
-        "Thinks a reranker adds pages; it only reorders the 10 pages the index returned"
+        "Thinks reordering adds pages; it only moves the 10 pages the index returned"
       ],
       "lo": [
         "LO2"

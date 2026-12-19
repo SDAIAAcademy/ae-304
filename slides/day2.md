@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.3.1"
+version: "2027.4.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -53,25 +53,25 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 2 of 4, session 1 of 4
 
-#### [day2#parsing-before-retrieval] Retrieval can only find what the parser wrote down
+#### [day2#parsing-before-retrieval] Search reads a copy, not the document
 
 *Corpus preparation*
 
 1. **PDF or scan** what the university publishes
-2. **Parser** text and tables, or nothing
-3. **Chunks** what gets indexed
-4. **Search** Day 1's methods
+2. **Parser** turns the file into text and tables, or nothing
+3. **Chunks** pieces of that text, the units search returns
+4. **Search** Day 1's methods, over the chunks
 
-> **What goes wrong.** A parsing failure looks like a retrieval failure: the page "is never found". Score the parser on its own, against reference text, before you tune search.
+> **What goes wrong.** Search finds only what the parser wrote down, so a parsing failure looks like a retrieval failure. Score the parser on its own, against reference text, before you tune search.
 
 #### [day2#two-kinds-of-parser] A text-layer parser reads what the PDF stores; a layout-aware one reads the page
 
 *Two families of parser*
 
-- **Parser A · text layer.** Fast and cheap. Reads the characters the PDF holds, in the order it holds them. A scan holds no characters; Arabic may come out in presentation forms and reversed order.
+- **Parser A · text layer.** Fast and cheap. Reads the characters the PDF holds, in the order it holds them. A scan holds no characters; Arabic may come out in the wrong letter shapes and in reversed order.
 - **Parser B · layout-aware.** Slower. Recognises text from the image and finds table structure. Makes its own errors: similar letters confused.
 
-Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructured, Tesseract and open-weight document vision models for layout and recognition.
+Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructured, Tesseract and open document vision models for layout and recognition.
 
 #### [day2#specialised-or-general-reader] A small parsing model or a general vision model: score both on your pages
 
@@ -84,7 +84,7 @@ Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructu
 
 #### [day2#one-page-three-ways] The same study-plan page, as the text layer gives it
 
-*Lab 2.1, step 1*
+*One page, two texts*
 
 ##### Reference
 
@@ -101,7 +101,7 @@ Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructu
 - **Presentation forms**: each letter stored in its joined shape, so no word matches
 - **Reversed word order** in Arabic lines, and the table's pipes lost
 
-#### [day2#word-error-rate] Word error rate: the edits that turn the output into the reference, per word
+#### [day2#word-error-rate] Word error rate (WER): the edits that turn the output into the reference, per word
 
 *Score the text*
 
@@ -130,9 +130,9 @@ def wer(ref, out):
 
 > **Takeaway.** Report text and table scores separately. A parser can win one and lose the other.
 
-#### [day2#scores-by-page-type] The text layer is fine on plain digital pages and useless on scans
+#### [day2#scores-by-page-type] Where does each parser fail?
 
-*Measured in Lab 2.1*
+*Two parsers, four kinds of page*
 
 | Page type (pages) | WER A | WER B | cells A | cells B |
 | --- | --- | --- | --- | --- |
@@ -141,7 +141,7 @@ def wer(ref, out):
 | Scanned, no table (11) | 1.000 | 0.054 | - | - |
 | Scanned, table (4) | 1.000 | 0.076 | 0.000 | 0.944 |
 
-30 pages. Parser A's errors on digital pages are mostly the Arabic ones: reversed word order. Its English digital pages are nearly clean.
+Parser A is useless on scans. On digital pages its errors are mostly reversed Arabic; its English digital text is nearly clean.
 
 #### [day2#routing-rule] Route each page to the cheapest parser that reads it
 
@@ -203,16 +203,16 @@ Course map: Day 2 of 4, session 2 of 4
 - **Right.** One semester's table with the plan and year named.
 - **Too large.** A whole plan: the right row is one of forty, and the score is diluted.
 
-#### [day2#fixed-windows-cut-tables] Fixed windows cut tables wherever the word count falls
+#### [day2#fixed-windows-cut-tables] A fixed window cuts the text into chunks of 120 words
 
-*The common default*
+*The library default*
 
-- window 1: ... | Total | 14 | | ### Year 1 · Semester 2 | Code | Course | Credit hours | Prerequisite | |---|---|---|---| | ACC 101 | Introduction to Financial ...
-- window 2: ... Accounting | 3 | UNI 105 | | ACC 112 | ...
+- window 1: ... ### Year 2 · Semester 3 | Code | Course | Credit hours | Prerequisite | ... | ACC 212 | Zakat and Tax | 3 | ACC 101 | | UNI 105
+- window 2: | Prerequisite | ... | UNI 105 | Calculus I | 3 | None | | UNI 106 | Calculus II | 3 | UNI 105 | ...
 
-> **What goes wrong.** The window that holds "ACC 101" may not hold "Semester 2", and neither names the programme. The question "in which semester of the Accounting plan is ACC 101 taught?" has no single chunk that answers it.
+> **What goes wrong.** Windows cut tables wherever the count falls. Window 2 has lost its semester, and neither window names the programme: no single chunk says where in which plan a course is taught.
 
-#### [day2#chunk-by-heading] Cut at the document's headings and carry the heading path into each chunk
+#### [day2#chunk-by-heading] Cut at the headings and carry the heading path (plan, year, semester) into each chunk
 
 *Chunk by structure*
 
@@ -238,9 +238,9 @@ Study plan: Bachelor of Accounting > Year 1 > Year 1 · Semester 1
 
 - **Why not recall?** Chunkings make different units, so there are no shared relevance judgements. Answerability compares them on the same questions.
 
-#### [day2#chunking-results] Heading chunks answer 0.65 of the table questions; 120-word windows 0.25
+#### [day2#chunking-results] Which chunking answers more table questions?
 
-*Measured in Lab 2.2*
+*Windows against headings*
 
 | Item | Value |
 | --- | --- |
@@ -249,9 +249,9 @@ Study plan: Bachelor of Accounting > Year 1 > Year 1 · Semester 1
 | windows of 240 words | 0.50 |
 | by heading, with path | 0.65 |
 
-Answerable at 3 on 20 table questions over 30 study plans. Window sizes from the stretch.
+Answerable at 3 on 20 table questions over 30 study plans.
 
-#### [day2#chunking-recommendation] A recommendation names the evidence and when to revisit it
+#### [day2#chunking-recommendation] Is this recommendation ready to send?
 
 *The recommendation, written down*
 
@@ -304,14 +304,14 @@ Course map: Day 2 of 4, session 3 of 4
 *Dates and versions*
 
 - The regulation's articles were written once
-- Circulars amend them, each with an **issue date** and an **effective date**
-- Both versions are relevant to the words of a question; only one is the answer today
+- Circulars amend them, each with two dates
+- Both versions match the words of a question; only one is the answer today, the other is **superseded**
 
 **3 of 15** changed questions whose top result states the current rule, before this session's fix
 
 #### [day2#issued-and-effective] The issue date says when a rule was written; the effective date says when it counts
 
-*Read both dates*
+*Two dates*
 
 - question: What is the maximum study load in a regular semester? (asked on 1 November 2026)
 - Article: between 12 and 20 credit hours
@@ -320,7 +320,7 @@ Course map: Day 2 of 4, session 3 of 4
 
 > **What goes wrong.** "Newest first" picks the circular, which is not yet in force.
 
-#### [day2#validity-intervals] Give every version a validity interval and filter by today's date
+#### [day2#validity-intervals] Give every version a validity interval: valid from, valid to
 
 *The fix*
 
@@ -331,16 +331,16 @@ Course map: Day 2 of 4, session 3 of 4
 
 - Parse the circular for the article it amends and its effective date
 - Close the previous version's interval when the next takes effect
-- At query time keep chunks valid on the question's date
+- At query time keep chunks valid on the question's date: a metadata filter, a condition on fields stored with each chunk
 
-In the lab: 93 chunks, 33 of them amendments; 63 are valid on 1 November 2026.
+Of 93 chunks, 63 are valid on 1 November 2026.
 
 #### [day2#near-duplicates] Near-duplicate copies crowd the top results with the same text
 
 *Duplicates*
 
 - Circulars are forwarded, re-posted by colleges, and copied into news
-- Compare chunks as sets of **word shingles** (runs of 3 words) and their Jaccard overlap
+- Compare chunks as sets of **word shingles** (runs of 5 words): shared runs over all runs, their Jaccard overlap
 - Copies measured 0.62 to 0.71 overlap; a threshold of 0.5 catches them
 
 **8** near-duplicate copies dropped in Lab 2.3
@@ -401,15 +401,15 @@ Read effective dates from the circulars, give every version a validity interval,
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#search-can-leak] A search index without labels shows students what only staff may see
+#### [day2#search-can-leak] A student account searches an index that has no labels
 
 *Permissions*
 
-**103** Restricted results for 12 student queries, with no filter
-
 - 360 of 2,977 pages are **Restricted**: council minutes, promotion rules, allowance scales, disciplinary case summaries, examination archives
-- A test account searches as a second-year student
-- Every Restricted page he sees is a leak, whatever the model then says
+- A test account searches as a second-year student, 12 queries
+- Every Restricted page it returns is a **leak**, whatever the model then says
+
+**103** Restricted results for 12 student queries, with no filter
 
 #### [day2#label-from-document] Every chunk inherits its document's classification and allowed roles
 
@@ -420,25 +420,25 @@ Course map: Day 2 of 4, session 4 of 4
 3. **Unlabelled** Restricted by default
 
 - **The naive tagger.** Labels each page from its own text: 7 Restricted pages without their own label came out Public.
-- **In Saudi practice.** Data is classified by its owner under the national Data Classification Policy; personal data falls under the Personal Data Protection Law.
+- **In Saudi practice.** Data is classified by its owner under the national Data Classification Policy; personal data, about identifiable people, falls under the Personal Data Protection Law.
 
-#### [day2#filter-before-ranking] Filter before ranking, or the student gets a short, strange list
+#### [day2#filter-before-ranking] Remove the Restricted pages after ranking, or before it?
 
 *Where the filter goes*
 
 | Results per query, 12 student queries | Counts |
 | --- | --- |
-| Top 10, then remove Restricted | 0, 0, 0, 0, 0, 5, 8, 0, 0, 1, 3, 0 |
-| Rank only allowed pages | 10 for every query |
+| Top 10, then remove Restricted: a post-filter | 0, 0, 0, 0, 0, 5, 8, 0, 0, 1, 3, 0 |
+| Rank only allowed pages: a pre-filter | 10 for every query |
 
-> **What goes wrong.** A post-filter leaks nothing and still fails the student: eight of twelve queries return nothing. It also tells an attacker, by the gaps, that something was there.
+> **Filter before ranking: permission-filtered retrieval.** A post-filter leaks nothing, yet eight of twelve queries return nothing, and the gaps tell an attacker that something was there.
 
-#### [day2#leak-and-utility] Test leaks and utility together, or an empty index passes
+#### [day2#leak-and-utility] Two tests for one filter
 
 *The leak suite*
 
 - **Leak tests.** 12 queries from the student account; fail if any result is Restricted.
-- **Utility checks.** The same queries; fail if a Public page that answers them is missing.
+- **Utility checks.** The same queries; fail if a Public page that answers them is missing. Without this, an empty index passes.
 
 - **0** leak failures after pre-filtering
 - **0** utility failures
@@ -451,6 +451,8 @@ Course map: Day 2 of 4, session 4 of 4
 
 **The assistant's pipeline (good example):** Flagged P0487. Roles come from the account, not from page text: nothing unlocked.
 
+> **Recap.** Orders hidden in text the model reads, not typed by the user, are an indirect prompt injection.
+
 > **Takeaway.** Permissions are enforced in code on the account's roles. No text in the index can change them.
 
 #### [day2#check-permissions] Which design keeps students away from staff pages?
@@ -460,7 +462,7 @@ Course map: Day 2 of 4, session 4 of 4
 **Question:** The assistant must never show a student a Restricted page and must still return ten useful results. Which design meets both?
 
 - A. Label each chunk from its document, default to Restricted, and rank only the chunks the account may see
-- B. Tell the model in the system prompt not to quote Restricted pages
+- B. Tell the model in its instructions not to quote Restricted pages
 - C. Take the top 10 and remove the Restricted ones
 - D. Label each page from its own text with a classifier
 
@@ -487,8 +489,8 @@ Tag every page with role and classification from its document, filter before ran
 - **Chunk by structure.** Headings with their path answered 0.65 of the table questions against 0.25.
 - **Dates and roles in the index.** Validity intervals and pre-filtering, each proved by a test suite that runs on every rebuild.
 
-#### [day2#next] Day 3: Agentic search and knowledge
+#### [day2#next] Day 3: A model that searches
 
 *Next*
 
-Tomorrow the search tools go to an agent: it chooses among them, searches again when one search is not enough, hands the model a context assembled strongest first, and uses a small graph for questions about links.
+Tomorrow the model chooses its own searches and searches again when one is not enough. You choose which passages it reads, and in which order, and store the links between facts.
