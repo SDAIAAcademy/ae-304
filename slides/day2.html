@@ -25,44 +25,44 @@
 
 <section class="slide" data-label="Upstream" id="parsing-before-retrieval" data-lo="LO3">
   <div class="kicker">Corpus preparation</div>
-  <h2>Retrieval can only find what the parser wrote down</h2>
+  <h2>Search reads a copy, not the document</h2>
   <div class="flow">
     <div class="step c-teal"><b>PDF or scan</b>what the university publishes</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Parser</b>text and tables, or nothing</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Chunks</b>what gets indexed</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Search</b>Day 1's methods</div>
+    <div class="arrow frag" data-frag="f2">→</div>
+    <div class="step c-coral frag" data-frag="f2"><b><dfn data-term="parser|parse|parsing|parsed">Parser</dfn></b>turns the file into text and tables, or nothing</div>
+    <div class="arrow frag" data-frag="f3">→</div>
+    <div class="step c-cyan frag" data-frag="f3"><b><dfn data-term="chunk|chunking">Chunks</dfn></b>pieces of that text, the units search returns</div>
+    <div class="arrow frag" data-frag="f4">→</div>
+    <div class="step c-purple frag" data-frag="f4"><b>Search</b>Day 1's methods, over the chunks</div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A parsing failure looks like a retrieval failure: the page "is never found". Score the parser on its own, against reference text, before you tune search.</div>
-  <aside class="notes"><p>Day 4 Session 4 makes this a method: attribute each failure to the first component that lost the answer. Today you measure the first component directly.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Search finds only what the parser wrote down, so a parsing failure looks like a retrieval failure. Score the parser on its own, against reference text, before you tune search.</div>
+  <aside class="notes"><p>Ask what happens between the published file and yesterday's search. Press 1: the parser. Press 2: the chunks; Session 2 decides how to cut them. Press 3: the search of Day 1. Press 4: why a failure early on is blamed on search.</p><p>Day 4 Session 4 makes this a method: attribute each failure to the first component that lost the answer. Today you measure the first component directly.</p></aside>
 </section>
 
 <section class="slide" data-label="Two parsers" id="two-kinds-of-parser" data-lo="LO3">
   <div class="kicker">Two families of parser</div>
-  <h2>A text-layer parser reads what the PDF stores; a layout-aware one reads the page</h2>
+  <h2>A <dfn data-term="text layer|text-layer">text-layer</dfn> parser reads what the PDF stores; a <dfn>layout-aware</dfn> one reads the page</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Parser A · text layer</h4><p class="small mb0">Fast and cheap. Reads the characters the PDF holds, in the order it holds them. A scan holds no characters; Arabic may come out in presentation forms and reversed order.</p></div>
-    <div class="card c-teal"><h4>Parser B · layout-aware</h4><p class="small mb0">Slower. Recognises text from the image and finds table structure. Makes its own errors: similar letters confused.</p></div>
+    <div class="card c-coral frag"><h4>Parser A · text layer</h4><p class="small mb0">Fast and cheap. Reads the characters the PDF holds, in the order it holds them. A scan holds no characters; Arabic may come out in the wrong letter shapes and in reversed order.</p></div>
+    <div class="card c-teal frag"><h4>Parser B · layout-aware</h4><p class="small mb0">Slower. Recognises text from the image and finds table structure. Makes its own errors: similar letters confused.</p></div>
   </div>
-  <p class="small mt">Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructured, Tesseract and open-weight document vision models for layout and recognition.</p>
-  <aside class="notes"><p>The lab's two parsers are simulated from the reference text with the failure patterns of each family, so every room gets the same scores. Say this plainly: the patterns are real, the outputs are generated. The method of scoring is what transfers to a real parser.</p></aside>
+  <p class="small mt frag">Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructured, Tesseract and open document vision models for layout and recognition.</p>
+  <aside class="notes"><p>Ask what each kind would return for a scanned circular. Press 1: parser A. Press 2: parser B. Press 3: tools of each family.</p><p>The lab's two parsers are simulated from the reference text with the failure patterns of each family, so every room gets the same scores. Say this plainly: the patterns are real, the outputs are generated. The method of scoring is what transfers to a real parser.</p></aside>
 </section>
 
 <section class="slide" data-label="Which reader" id="specialised-or-general-reader" data-lo="LO3">
   <div class="kicker">Inside the layout-aware family</div>
   <h2>A small parsing model or a general vision model: score both on your pages</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Small specialised parsing model</h4><p class="small mb0">Trained only to read documents: layout, reading order, table structure, characters. Runs on modest hardware and costs little per page. Weak on layouts it never saw.</p></div>
-    <div class="card c-purple"><h4>General vision model</h4><p class="small mb0">Reads the page image and follows an instruction, such as "return this table as Markdown". Flexible on odd layouts. Costs more per page and can write fluent text that is not on the page.</p></div>
+    <div class="card c-teal frag"><h4>Small specialised parsing model</h4><p class="small mb0">Trained only to read documents: layout, reading order, table structure, characters. Runs on modest hardware and costs little per page. Weak on layouts it never saw.</p></div>
+    <div class="card c-purple frag"><h4>General vision model</h4><p class="small mb0">Reads the page image and follows an instruction, such as "return this table as Markdown". Flexible on odd layouts. Costs more per page and can write fluent text that is not on the page.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A misread letter looks like a mistake. An invented word looks like text. Only a score against reference pages, by page type, shows which one you have.</div>
-  <aside class="notes"><p>No benchmark numbers on purpose: these models change every few months, and a leaderboard rarely includes scanned Arabic circulars. The method is the lab's: the same 30 pages, word error rate and table cells by page type, then a routing rule. A common result is a cascade: the specialised model for most pages, the general model only for the pages it scores badly on. For Arabic, check right-to-left reading order and digits in tables first.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> A misread letter looks like a mistake. An invented word looks like text. Only a score against reference pages, by page type, shows which one you have.</div>
+  <aside class="notes"><p>Press 1: the small specialised model. Press 2: the general model. Ask which one fails in a way you would not notice. Press 3: the invented word.</p><p>No benchmark numbers on purpose: these models change every few months, and a leaderboard rarely includes scanned Arabic circulars. The method is the lab's: the same 30 pages, word error rate and table cells by page type, then a routing rule. A common result is a cascade: the specialised model for most pages, the general model only for the pages it scores badly on. For Arabic, check right-to-left reading order and digits in tables first.</p></aside>
 </section>
 
 <section class="slide" data-label="One page" id="one-page-three-ways" data-lo="LO3">
-  <div class="kicker">Lab 2.1, step 1</div>
+  <div class="kicker">One page, two texts</div>
   <h2>The same study-plan page, as the text layer gives it</h2>
   <div class="cols cols-2">
     <div class="stack">
@@ -70,22 +70,22 @@
       <p class="small mb0 ar">الخطة الدراسية: بكالوريوس الهندسة الصناعية، السنة الثالثة</p>
       <p class="small mb0"><code>| IND 312 | ... | 3 | IND 212 |</code></p>
     </div>
-    <div class="stack">
+    <div class="stack frag">
       <h4>Parser A</h4>
       <p class="small mb0 ar">ﺍﻝﺙﺍﻝﺙة ﺍﻝﺱﻥة ﺍﻝﺹﻥﺍﻉﻱة، ﺍﻝﻩﻥﺩﺱة ﺏﻙﺍﻝﻭﺭﻱﻭﺱ ﺍﻝﺩﺭﺍﺱﻱة: ﺍﻝﺥﻁة</p>
       <p class="small mb0"><code>212 IND 3 ... 312 IND</code></p>
     </div>
   </div>
   <ul class="bullets small mt">
-    <li><b>Presentation forms</b>: each letter stored in its joined shape, so no word matches</li>
-    <li><b>Reversed word order</b> in Arabic lines, and the table's pipes lost</li>
+    <li class="frag"><b><dfn data-term="presentation form">Presentation forms</dfn></b>: each letter stored in its joined shape, so no word matches</li>
+    <li class="frag"><b>Reversed word order</b> in Arabic lines, and the table's pipes lost</li>
   </ul>
-  <aside class="notes"><p>This is page 1 of the lab's 30 pages, printed in step 1. Ask an Arabic reader whether the second line looks right: it renders almost normally, but the word order is reversed and every letter is a presentation form. Unicode NFKC folds the forms back; it does not restore the order.</p></aside>
+  <aside class="notes"><p>Let the room read the reference. Press 1: the text layer of the same page. Ask an Arabic reader whether it looks right. Press 2: the letters. Press 3: the order of the words, and the table.</p><p>This is page 1 of the lab's 30 pages, printed in step 1. The Arabic line renders almost normally, but the word order is reversed and every letter is a presentation form. Unicode NFKC folds the forms back; it does not restore the order.</p></aside>
 </section>
 
 <section class="slide" data-label="WER" id="word-error-rate" data-lo="LO3">
   <div class="kicker">Score the text</div>
-  <h2>Word error rate: the edits that turn the output into the reference, per word</h2>
+  <h2><dfn data-term="word error rate|WER">Word error rate</dfn> (WER): the edits that turn the output into the reference, per word</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 2.1 · step 2"><code class="language-python">def words(text):
     text = unicodedata.normalize("NFKC", text)
@@ -95,38 +95,38 @@ def wer(ref, out):
     r, o = words(ref), words(out)
     return edit_distance(r, o) / len(r)</code></pre>
     <ul class="bullets small">
-      <li>Normalise first, or you score typography, not content</li>
-      <li>Two swapped words cost two edits: a toy of three words scores 0.667</li>
-      <li>An empty output scores 1.0, every word missing</li>
+      <li class="frag">Normalise first, or you score typography, not content</li>
+      <li class="frag">Two swapped words cost two edits: a toy of three words scores 0.667</li>
+      <li class="frag">An empty output scores 1.0, every word missing</li>
     </ul>
   </div>
-  <aside class="notes"><p>The toy check in the lab prints 0.667 for a swapped pair in three words. Ask why WER can exceed 1 (insertions); it does not happen here, but a parser that repeats headers can do it.</p></aside>
+  <aside class="notes"><p>Walk the code. Press 1: why both sides are normalised first. Ask for the score when two of three words are swapped. Press 2: 0.667. Ask for the score of an empty output. Press 3: 1.0.</p><p>The toy check in the lab prints 0.667 for a swapped pair in three words. Ask why WER can exceed 1 (insertions); it does not happen here, but a parser that repeats headers can do it.</p></aside>
 </section>
 
 <section class="slide" data-label="Cells" id="table-cell-accuracy" data-lo="LO3">
   <div class="kicker">Score the tables</div>
   <h2>A table is right only when each cell is in its row and column</h2>
   <ul class="bullets">
-    <li>Compare the parsed table with the reference <b>cell by cell</b>: same row, same column, same text</li>
-    <li>Text can be perfect and the table worthless: "3" and "IND 212" on one line do not say which course they belong to</li>
-    <li>Study plans are mostly tables: a question like "how many credit hours is CSC 301" lives in one cell</li>
+    <li class="frag">Compare the parsed table with the reference <b>cell by cell</b>: same row, same column, same text</li>
+    <li class="frag">Text can be perfect and the table worthless: "3" and "IND 212" on one line do not say which course they belong to</li>
+    <li class="frag">Study plans are mostly tables: a question like "how many credit hours is CSC 301" lives in one cell</li>
   </ul>
-  <div class="callout tip mt"><b>Takeaway.</b> Report text and table scores separately. A parser can win one and lose the other.</div>
-  <aside class="notes"><p>Parser A scored 0.000 on cells even on digital pages, because it drops the pipes: the words are there, the structure is gone. Parser B scored 0.998 on digital tables and 0.944 on scanned ones.</p></aside>
+  <div class="callout tip mt frag"><b>Takeaway.</b> Report text and table scores separately. A parser can win one and lose the other.</div>
+  <aside class="notes"><p>Press 1: how a table is compared. Ask whether perfect words can still make a useless table. Press 2: they can. Press 3: why it matters for study plans. Press 4: report the two scores apart.</p><p>Parser A scored 0.000 on cells even on digital pages, because it drops the pipes: the words are there, the structure is gone. Parser B scored 0.998 on digital tables and 0.944 on scanned ones.</p></aside>
 </section>
 
 <section class="slide" data-label="By page type" id="scores-by-page-type" data-lo="LO3">
-  <div class="kicker">Measured in Lab 2.1</div>
-  <h2>The text layer is fine on plain digital pages and useless on scans</h2>
+  <div class="kicker">Two parsers, four kinds of page</div>
+  <h2>Where does each parser fail?</h2>
   <table class="t small">
     <tr><th>Page type (pages)</th><th class="num">WER A</th><th class="num">WER B</th><th class="num">cells A</th><th class="num">cells B</th></tr>
-    <tr><td>Digital, no table (7)</td><td class="num">0.397</td><td class="num">0.012</td><td class="num">-</td><td class="num">-</td></tr>
-    <tr><td>Digital, table (8)</td><td class="num">0.278</td><td class="num">0.001</td><td class="num">0.000</td><td class="num">0.998</td></tr>
-    <tr class="hl"><td>Scanned, no table (11)</td><td class="num">1.000</td><td class="num">0.054</td><td class="num">-</td><td class="num">-</td></tr>
-    <tr class="hl"><td>Scanned, table (4)</td><td class="num">1.000</td><td class="num">0.076</td><td class="num">0.000</td><td class="num">0.944</td></tr>
+    <tr><td>Digital, no table (7)</td><td class="num frag" data-frag="a">0.397</td><td class="num frag" data-frag="a">0.012</td><td class="num frag" data-frag="a">-</td><td class="num frag" data-frag="a">-</td></tr>
+    <tr><td>Digital, table (8)</td><td class="num frag" data-frag="a">0.278</td><td class="num frag" data-frag="a">0.001</td><td class="num frag" data-frag="a">0.000</td><td class="num frag" data-frag="a">0.998</td></tr>
+    <tr><td>Scanned, no table (11)</td><td class="num frag" data-frag="b">1.000</td><td class="num frag" data-frag="b">0.054</td><td class="num frag" data-frag="b">-</td><td class="num frag" data-frag="b">-</td></tr>
+    <tr><td>Scanned, table (4)</td><td class="num frag" data-frag="b">1.000</td><td class="num frag" data-frag="b">0.076</td><td class="num frag" data-frag="b">0.000</td><td class="num frag" data-frag="b">0.944</td></tr>
   </table>
-  <p class="caption">30 pages. Parser A's errors on digital pages are mostly the Arabic ones: reversed word order. Its English digital pages are nearly clean.</p>
-  <aside class="notes"><p>The overall WER of parser A is 0.667 and of B 0.033, but that average is meaningless for a decision: it mixes pages where A is useless with pages where it is acceptable. The stretch repairs the text layer of digital Arabic pages (reversing the word order) and reaches WER 0.0 on them.</p></aside>
+  <p class="caption frag">Parser A is useless on scans. On digital pages its errors are mostly reversed Arabic; its English digital text is nearly clean.</p>
+  <aside class="notes"><p>Ask for a guess for each kind of page: A is the text-layer parser, B the layout-aware one. Press 1: the digital pages. Press 2: the scans. Press 3: how to read the table.</p><p>Figures from Lab 2.1, 30 pages. The overall WER of parser A is 0.667 and of B 0.033, but that average is meaningless for a decision: it mixes pages where A is useless with pages where it is acceptable. The stretch repairs the text layer of digital Arabic pages (reversing the word order) and reaches WER 0.0 on them.</p></aside>
 </section>
 
 <section class="slide" data-label="Routing" id="routing-rule" data-lo="LO3">
@@ -134,20 +134,20 @@ def wer(ref, out):
   <h2>Route each page to the cheapest parser that reads it</h2>
   <div class="cols cols-2">
     <div class="flow v">
-      <div class="step c-coral"><b>No text layer, or presentation forms?</b>parser B</div>
-      <div class="arrow">↓</div>
-      <div class="step c-cyan"><b>Looks like a table?</b>parser B</div>
-      <div class="arrow">↓</div>
-      <div class="step c-teal"><b>Otherwise</b>parser A</div>
+      <div class="step c-coral frag" data-frag="f1"><b>No text layer, or presentation forms?</b>parser B</div>
+      <div class="arrow frag" data-frag="f2">↓</div>
+      <div class="step c-cyan frag" data-frag="f2"><b>Looks like a table?</b>parser B</div>
+      <div class="arrow frag" data-frag="f3">↓</div>
+      <div class="step c-teal frag" data-frag="f3"><b>Otherwise</b>parser A</div>
     </div>
     <table class="t small">
       <tr><th>30 pages</th><th class="num">WER</th><th class="num">cells</th></tr>
       <tr><td>Parser A only</td><td class="num">0.667</td><td class="num">0.000</td></tr>
       <tr><td>Parser B only</td><td class="num">0.033</td><td class="num">0.980</td></tr>
-      <tr class="hl"><td>Routed (4 pages to A)</td><td class="num">0.033</td><td class="num">0.980</td></tr>
+      <tr><td>Routed (4 pages to A)</td><td class="num frag" data-frag="r">0.033</td><td class="num frag" data-frag="r">0.980</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>The routing rule is the LO3 recommendation in miniature: it keeps B's quality and saves its cost on the pages where A is good enough. On this corpus that is only 4 pages of 30; on a corpus of born-digital English it would be most of them. The rule is measured, not assumed.</p></aside>
+  <aside class="notes"><p>Ask the room for a rule that a program can apply before reading the page. Press 1: no usable text layer. Press 2: a table. Press 3: everything else. Press 4: the rule scored, with the quality of B and 4 pages saved.</p><p>The routing rule is the LO3 recommendation in miniature: it keeps B's quality and saves its cost on the pages where A is good enough. On this corpus that is only 4 pages of 30; on a corpus of born-digital English it would be most of them. The rule is measured, not assumed.</p></aside>
 </section>
 
 <section class="slide" id="check-parser-choice" data-lo="LO3">
@@ -177,64 +177,64 @@ def wer(ref, out):
   <div class="kicker">Chunking</div>
   <h2>A chunk is the unit the model reads: big enough to answer, small enough to rank</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>Too small</h4><p class="small mb0">A row without its header: "3 | IND 212" answers nothing.</p></div>
-    <div class="card c-teal"><h4>Right</h4><p class="small mb0">One semester's table with the plan and year named.</p></div>
-    <div class="card c-purple"><h4>Too large</h4><p class="small mb0">A whole plan: the right row is one of forty, and the score is diluted.</p></div>
+    <div class="card c-coral frag"><h4>Too small</h4><p class="small mb0">A row without its header: "3 | IND 212" answers nothing.</p></div>
+    <div class="card c-teal frag"><h4>Right</h4><p class="small mb0">One semester's table with the plan and year named.</p></div>
+    <div class="card c-purple frag"><h4>Too large</h4><p class="small mb0">A whole plan: the right row is one of forty, and the score is diluted.</p></div>
   </div>
-  <aside class="notes"><p>Ask where they chunk today. Most answers: "the library's default". AE-203 compared two chunkings of a policy corpus once; here the documents are tables, and chunking is scored by the questions it can answer. The default is usually a fixed window, which is today's baseline.</p></aside>
+  <aside class="notes"><p>Ask where they cut their documents today; most answers are "the library's default". Press 1: too small. Press 2: right. Press 3: too large.</p><p>Here the documents are tables, and chunking is scored by the questions it can answer. The default is usually a fixed window, which is today's baseline.</p></aside>
 </section>
 
 <section class="slide" data-label="Fixed windows" id="fixed-windows-cut-tables" data-lo="LO3">
-  <div class="kicker">The common default</div>
-  <h2>Fixed windows cut tables wherever the word count falls</h2>
+  <div class="kicker">The library default</div>
+  <h2>A fixed window starts a new chunk every 120 words</h2>
   <div class="trace s">
     <div class="ev result"><b>window 1</b>... | Total | 14 | | ### Year 1 · Semester 2 | Code | Course | Credit hours | Prerequisite | |---|---|---|---| | ACC 101 | Introduction to Financial ...</div>
-    <div class="ev result dim"><b>window 2</b>... Accounting | 3 | UNI 105 | | ACC 112 | ...</div>
+    <div class="ev result dim frag"><b>window 2</b>... Accounting | 3 | UNI 105 | | ACC 112 | ...</div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> The window that holds "ACC 101" may not hold "Semester 2", and neither names the programme. The question "in which semester of the Accounting plan is ACC 101 taught?" has no single chunk that answers it.</div>
-  <aside class="notes"><p>The first window of the Accounting plan, printed in Lab 2.2 step 2 (120-word windows, 210 chunks over 30 plans). Overlap between windows helps a little and doubles the index.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Windows cut tables wherever the count falls. The one that holds "ACC 101" may not hold "Semester 2", and neither names the programme: no single chunk answers the question.</div>
+  <aside class="notes"><p>Read window 1 and ask: in which semester of the Accounting plan is ACC 101 taught? Press 1: the next window. Ask which of the two answers the question. Press 2: neither does.</p><p>The first window of the Accounting plan, printed in Lab 2.2 step 2 (120-word windows, 210 chunks over 30 plans). Overlap between windows helps a little and doubles the index.</p></aside>
 </section>
 
 <section class="slide" data-label="Headings" id="chunk-by-heading" data-lo="LO3">
   <div class="kicker">Chunk by structure</div>
-  <h2>Cut at the document's headings and carry the heading path into each chunk</h2>
+  <h2>Cut at the headings and carry the <dfn>heading path</dfn> (plan, year, semester) into each chunk</h2>
   <pre class="code s" data-file="Lab 2.2 · one heading chunk"><code class="language-markdown">Study plan: Bachelor of Accounting &gt; Year 1 &gt; Year 1 · Semester 1
 | Code | Course | Credit hours | Prerequisite |
 |---|---|---|---|
 | ACC 112 | Foundations of Auditing | 3 | None |
 | UNI 101 | Arabic Writing | 2 | None |</code></pre>
   <ul class="bullets small mt-s">
-    <li>One chunk per semester: <b>8 per plan</b>, 240 in all</li>
-    <li>The path names the plan, the year and the semester, so the chunk answers on its own</li>
+    <li class="frag">One chunk per semester: <b>8 per plan</b>, 240 in all</li>
+    <li class="frag">The path names the plan, the year and the semester, so the chunk answers on its own</li>
   </ul>
-  <aside class="notes"><p>Prepending context to a chunk is the idea behind contextual retrieval; here the context is free, because the document's own headings supply it. Sources: Anthropic, Introducing contextual retrieval (see course sources).</p></aside>
+  <aside class="notes"><p>Ask what this chunk can answer that a window could not. Press 1: how many chunks this makes. Press 2: the chunk answers on its own.</p><p>Prepending context to a chunk is the idea behind contextual retrieval; here the context is free, because the document's own headings supply it. Sources: Anthropic, Introducing contextual retrieval (see course sources).</p></aside>
 </section>
 
 <section class="slide" data-label="Answerable" id="answerable-at-3" data-lo="LO3">
   <div class="kicker">Score chunking by the questions it answers</div>
-  <h2>Answerable at 3: does a top-3 chunk hold everything the answer needs?</h2>
+  <h2><dfn>Answerable at 3</dfn>: does a top-3 chunk hold everything the answer needs?</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Each of the 20 table questions lists the strings the answer needs: "Semester 6" and "MTH 301"</li>
-      <li>A question is answerable when one of the top 3 chunks contains all of them</li>
-      <li>No model needed, so the score is cheap and repeatable</li>
+      <li class="frag">Each of the 20 table questions lists the strings the answer needs: "Semester 6" and "MTH 301"</li>
+      <li class="frag">A question is answerable when one of the top 3 chunks contains all of them</li>
+      <li class="frag">No model needed, so the score is cheap and repeatable</li>
     </ul>
-    <div class="card c-teal flat"><h4>Why not recall?</h4><p class="small mb0">Chunkings make different units, so there are no shared relevance judgements. Answerability compares them on the same questions.</p></div>
+    <div class="card c-teal flat frag"><h4>Why not recall?</h4><p class="small mb0">Chunkings make different units, so there are no shared relevance judgements. Answerability compares them on the same questions.</p></div>
   </div>
-  <aside class="notes"><p>This is a stricter cousin of recall: it requires all the needed facts in one chunk, which is what a model reading the top 3 needs. The lab prints one failure: the top fixed window for the MTH 301 question is the plan's introduction.</p></aside>
+  <aside class="notes"><p>Press 1: what each question needs. Press 2: when it counts. Press 3: why it is cheap. Ask why recall would not do here. Press 4: the chunks differ, so no judgements are shared.</p><p>This is a stricter cousin of recall: it requires all the needed facts in one chunk, which is what a model reading the top 3 needs. The lab prints one failure: the top fixed window for the MTH 301 question is the plan's introduction.</p></aside>
 </section>
 
 <section class="slide" data-label="Measured" id="chunking-results" data-lo="LO3">
-  <div class="kicker">Measured in Lab 2.2</div>
-  <h2>Heading chunks answer 0.65 of the table questions; 120-word windows 0.25</h2>
+  <div class="kicker">Windows against headings</div>
+  <h2>Which chunking answers more table questions?</h2>
   <div class="bars">
-    <div class="row"><span>windows of 60 words</span><div class="bar c-coral" style="--w:5%"></div><span class="val">0.05</span></div>
-    <div class="row"><span>windows of 120 words</span><div class="bar c-coral" style="--w:25%"></div><span class="val">0.25</span></div>
-    <div class="row"><span>windows of 240 words</span><div class="bar c-amber" style="--w:50%"></div><span class="val">0.50</span></div>
-    <div class="row"><span>by heading, with path</span><div class="bar c-teal" style="--w:65%"></div><span class="val">0.65</span></div>
+    <div class="row"><span>windows of 60 words</span><div class="bar c-coral frag" data-frag="a" style="--w:5%"></div><span class="val frag" data-frag="a">0.05</span></div>
+    <div class="row"><span>windows of 120 words</span><div class="bar c-coral frag" data-frag="a" style="--w:25%"></div><span class="val frag" data-frag="a">0.25</span></div>
+    <div class="row"><span>windows of 240 words</span><div class="bar c-amber frag" data-frag="a" style="--w:50%"></div><span class="val frag" data-frag="a">0.50</span></div>
+    <div class="row"><span>by heading, with path</span><div class="bar c-teal frag" data-frag="b" style="--w:65%"></div><span class="val frag" data-frag="b">0.65</span></div>
   </div>
-  <p class="caption">Answerable at 3 on 20 table questions over 30 study plans. Window sizes from the stretch.</p>
-  <aside class="notes"><p>Bigger windows help because they keep more of a table together, and they still lose to headings with fewer chunks than 60-word windows. 0.65 is not 1.0: the misses are questions whose words are shared by many semesters. That is a ranking problem, now visible because chunking is no longer hiding it.</p></aside>
+  <p class="caption">Answerable at 3 on 20 table questions over 30 study plans.</p>
+  <aside class="notes"><p>Ask for a guess, and whether a bigger window helps. Press 1: the three window sizes. Press 2: chunks by heading.</p><p>Figures from Lab 2.2. Bigger windows help because they keep more of a table together, and they still lose to headings with fewer chunks than 60-word windows. 0.65 is not 1.0: the misses are questions whose words are shared by many semesters. That is a ranking problem, now visible because chunking is no longer hiding it.</p></aside>
 </section>
 
 <section class="slide" data-label="Recommend" id="chunking-recommendation" data-lo="LO3">
@@ -242,11 +242,11 @@ def wer(ref, out):
   <h2>A recommendation names the evidence and when to revisit it</h2>
   <div class="callout note"><b>Recommendation.</b> Chunk study plans by semester heading with the plan title and year carried into each chunk, and never cut inside a table. Revisit if plans gain long prose sections, where windows of a fixed size may retrieve better.</div>
   <ul class="bullets small mt">
-    <li><b>Evidence</b>: answerable at 3, 0.65 against 0.25, on 20 questions</li>
-    <li><b>Scope</b>: study plans; regulations and news may chunk differently</li>
-    <li><b>Revisit</b>: a condition you can check, not "later"</li>
+    <li class="frag"><b>Evidence</b>: answerable at 3, 0.65 against 0.25, on 20 questions</li>
+    <li class="frag"><b>Scope</b>: study plans; regulations and news may chunk differently</li>
+    <li class="frag"><b>Revisit</b>: a condition you can check, not "later"</li>
   </ul>
-  <aside class="notes"><p>The text is the one the lab's step 5 prints. LO3's evidence is this pair: a parsing score per page type, and a retrieval comparison with a recommendation.</p></aside>
+  <aside class="notes"><p>Read the recommendation and ask what a reader would need before trusting it. Press 1: the evidence. Press 2: the scope. Press 3: a condition to revisit it.</p><p>The text is the one the lab's step 5 prints. LO3's evidence is this pair: a parsing score per page type, and a retrieval comparison with a recommendation.</p></aside>
 </section>
 
 <section class="slide" id="check-chunking" data-lo="LO3">
@@ -277,31 +277,31 @@ def wer(ref, out):
   <h2>A rule amended by a circular is still in the corpus, and it still ranks</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The regulation's articles were written once</li>
-      <li>Circulars amend them, each with an <b>issue date</b> and an <b>effective date</b></li>
-      <li>Both versions are relevant to the words of a question; only one is the answer today</li>
+      <li class="frag">The regulation's articles were written once</li>
+      <li class="frag">Circulars amend them, each with two dates</li>
+      <li class="frag">Both versions match the words of a question; only one is the answer today, the other is <b>superseded</b></li>
     </ul>
-    <div class="stat"><div class="big">3 of 15</div><div class="lbl">changed questions whose top result states the current rule, before this session's fix</div></div>
+    <div class="stat frag"><div class="big">3 of 15</div><div class="lbl">changed questions whose top result states the current rule, before this session's fix</div></div>
   </div>
-  <aside class="notes"><p>Measured in Lab 2.3 step 1 on 15 questions whose answer changed in a newer circular. The other 12 top results quote a version that no longer holds, which a fluent model would repeat with confidence.</p></aside>
+  <aside class="notes"><p>Press 1: the articles. Press 2: the circulars that amend them. Press 3: both versions match a question. Ask how many of 15 changed questions get the current rule first. Press 4: 3.</p><p>Measured in Lab 2.3 step 1 on 15 questions whose answer changed in a newer circular. The other 12 top results quote a version that no longer holds, which a fluent model would repeat with confidence.</p></aside>
 </section>
 
 <section class="slide" data-label="Two dates" id="issued-and-effective" data-lo="LO4">
-  <div class="kicker">Read both dates</div>
-  <h2>The issue date says when a rule was written; the effective date says when it counts</h2>
+  <div class="kicker">Two dates</div>
+  <h2>The issue date says when a rule was written; the <dfn>effective date</dfn> says when it counts</h2>
   <div class="trace s">
     <div class="ev user"><b>question</b>What is the maximum study load in a regular semester? (asked on 1 November 2026)</div>
     <div class="ev result"><b>Article</b>between 12 and 20 credit hours</div>
-    <div class="ev result"><b>Circular 2026-140</b>issued 2026-10-05, effective 2027-01-01: between 12 and 18</div>
-    <div class="ev final"><b>answer</b>12 to 20 today; 18 from 1 January 2027</div>
+    <div class="ev result frag"><b>Circular 2026-140</b>issued 2026-10-05, effective 2027-01-01: between 12 and 18</div>
+    <div class="ev final frag"><b>answer</b>12 to 20 today; 18 from 1 January 2027</div>
   </div>
-  <div class="callout warn mt-s"><b>What goes wrong.</b> "Newest first" picks the circular, which is not yet in force.</div>
-  <aside class="notes"><p>This is question V05 of the lab, planted on purpose. Ask the room what "newest" would answer, then what the regulation actually says today. The stretch asks a question about the past: what was the attendance rule on 1 March 2024?</p></aside>
+  <div class="callout warn mt-s frag"><b>What goes wrong.</b> "Newest first" picks the circular, which is not yet in force.</div>
+  <aside class="notes"><p>Read the question and the article. Press 1: a circular issued in October. Ask what the student should be told today. Press 2: the answer. Press 3: what "newest first" would have said.</p><p>This is question V05 of the lab, planted on purpose. The stretch asks a question about the past: what was the attendance rule on 1 March 2024?</p></aside>
 </section>
 
 <section class="slide" data-label="Validity" id="validity-intervals" data-lo="LO4">
   <div class="kicker">The fix</div>
-  <h2>Give every version a validity interval and filter by today's date</h2>
+  <h2>Give every version a <dfn>validity interval</dfn>: valid from, valid to</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Article 17 version</th><th>valid from</th><th>valid to</th></tr>
@@ -309,42 +309,42 @@ def wer(ref, out):
       <tr class="hl"><td>Circular 2025-118</td><td>its effective date</td><td>open</td></tr>
     </table>
     <ul class="bullets small">
-      <li>Parse the circular for the article it amends and its effective date</li>
-      <li>Close the previous version's interval when the next takes effect</li>
-      <li>At query time keep chunks valid on the question's date</li>
+      <li class="frag">Parse the circular for the article it amends and its effective date</li>
+      <li class="frag">Close the previous version's interval when the next takes effect</li>
+      <li class="frag">At query time keep chunks valid on the question's date: a <dfn data-term="metadata filter|metadata filtering">metadata filter</dfn>, a condition on fields stored with each chunk</li>
     </ul>
   </div>
-  <p class="small mt">In the lab: 93 chunks, 33 of them amendments; 63 are valid on 1 November 2026.</p>
-  <aside class="notes"><p>The reading is done with patterns on the circulars' fixed wording, which is enough for a corpus with a house style. A model can extract the same fields from free text; validate what it extracts against the patterns on a sample before trusting it.</p></aside>
+  <p class="small mt frag">Of 93 chunks, 63 are valid on 1 November 2026.</p>
+  <aside class="notes"><p>Read the two versions of Article 17. Press 1: where the dates come from. Press 2: closing the older interval. Ask how search uses them. Press 3: a metadata filter at query time. Press 4: what is left in the lab's corpus.</p><p>Of the 93 chunks of Lab 2.3, 33 are amendments. The reading is done with patterns on the circulars' fixed wording, which is enough for a corpus with a house style. A model can extract the same fields from free text; validate what it extracts against the patterns on a sample before trusting it.</p></aside>
 </section>
 
 <section class="slide" data-label="Duplicates" id="near-duplicates" data-lo="LO4">
   <div class="kicker">Duplicates</div>
-  <h2>Near-duplicate copies crowd the top results with the same text</h2>
+  <h2><dfn>Near-duplicate</dfn> copies crowd the top results with the same text</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>Circulars are forwarded, re-posted by colleges, and copied into news</li>
-      <li>Compare chunks as sets of <b>word shingles</b> (runs of 3 words) and their Jaccard overlap</li>
-      <li>Copies measured 0.62 to 0.71 overlap; a threshold of 0.5 catches them</li>
+      <li class="frag">Circulars are forwarded, re-posted by colleges, and copied into news</li>
+      <li class="frag">Compare chunks as sets of <b>word shingles</b> (runs of 5 words): shared runs over all runs, their Jaccard overlap</li>
+      <li class="frag">Copies measured 0.62 to 0.71 overlap; a threshold of 0.5 catches them</li>
     </ul>
-    <div class="stat"><div class="big">8</div><div class="lbl">near-duplicate copies dropped in Lab 2.3</div></div>
+    <div class="stat frag"><div class="big">8</div><div class="lbl">near-duplicate copies dropped in Lab 2.3</div></div>
   </div>
-  <div class="callout tip mt-s"><b>Keep the original.</b> Drop the copy, keep the official circular's metadata: its dates are the ones that count.</div>
-  <aside class="notes"><p>The first version of this lab set the threshold at 0.7 and dropped one copy of eight: we measured the overlaps and lowered it. Thresholds are measured on your copies, not copied from a blog. At scale, MinHash estimates the same overlap without comparing every pair.</p></aside>
+  <div class="callout tip mt-s frag"><b>Keep the original.</b> Drop the copy, keep the official circular's metadata: its dates are the ones that count.</div>
+  <aside class="notes"><p>Ask how a program could tell a copy from a new circular. Press 1: where copies come from. Press 2: compare runs of words. Press 3: the overlap of real copies, and the threshold. Press 4: copies dropped. Press 5: which one to keep.</p><p>Figures from Lab 2.3. The first version of this lab set the threshold at 0.7 and dropped one copy of eight: we measured the overlaps and lowered it. Thresholds are measured on your copies, not copied from a blog. At scale, MinHash estimates the same overlap without comparing every pair.</p></aside>
 </section>
 
 <section class="slide" data-label="Tests" id="staleness-tests" data-lo="LO4">
   <div class="kicker">Make it a test</div>
-  <h2>A staleness test asks a question and fails if the old answer comes first</h2>
+  <h2>A <dfn data-term="staleness test|staleness suite">staleness test</dfn> asks a question and fails if the old answer comes first</h2>
   <pre class="code s" data-file="Lab 2.3 · step 5"><code class="language-python">for t in CHANGED:                  # 15 questions, Arabic and English
     top = search(valid_on(TODAY), [t["q"], t["q_ar"]])[0]
     assert t["expect"] in top.text, t["qid"]
     assert t["stale"] not in top.text, t["qid"]</code></pre>
   <div class="cols cols-2 mt-s">
-    <div class="stat"><div class="big">3 → 15</div><div class="lbl">of 15 tests passing, before and after</div></div>
-    <div class="card c-teal flat"><h4>Run it on every rebuild</h4><p class="small mb0">A new circular, a re-parse or a new model can break it again.</p></div>
+    <div class="stat frag"><div class="big">3 → 15</div><div class="lbl">of 15 tests passing, before and after</div></div>
+    <div class="card c-teal flat frag"><h4>Run it on every rebuild</h4><p class="small mb0">A new circular, a re-parse or a new model can break it again.</p></div>
   </div>
-  <aside class="notes"><p>The tests search in both languages, because some amendments exist only in the Arabic circular: an English-only test would miss them. This suite is half of LO4's evidence; the leak suite of Session 4 is the other half.</p></aside>
+  <aside class="notes"><p>Walk the two assertions: the current rule is there, the old one is not. Press 1: tests passing before and after the fix. Press 2: when to run them.</p><p>The tests search in both languages, because some amendments exist only in the Arabic circular: an English-only test would miss them. This suite is half of LO4's evidence; the leak suite of Session 4 is the other half.</p></aside>
 </section>
 
 <section class="slide" id="check-effective-date" data-lo="LO4">
@@ -372,16 +372,16 @@ def wer(ref, out):
 
 <section class="slide" data-label="The risk" id="search-can-leak" data-lo="LO4">
   <div class="kicker">Permissions</div>
-  <h2>A search index without labels shows students what only staff may see</h2>
+  <h2>A student account searches an index that has no labels</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">103</div><div class="lbl">Restricted results for 12 student queries, with no filter</div></div>
     <ul class="bullets small">
-      <li>360 of 2,977 pages are <b>Restricted</b>: council minutes, promotion rules, allowance scales, disciplinary case summaries, examination archives</li>
-      <li>A test account searches as a second-year student</li>
-      <li>Every Restricted page he sees is a leak, whatever the model then says</li>
+      <li class="frag">360 of 2,977 pages are <b>Restricted</b>: council minutes, promotion rules, allowance scales, disciplinary case summaries, examination archives</li>
+      <li class="frag">A test account searches as a second-year student, 12 queries</li>
+      <li class="frag">Every Restricted page it returns is a <b>leak</b>, whatever the model then says</li>
     </ul>
+    <div class="stat frag"><div class="big">103</div><div class="lbl">Restricted results for 12 student queries, with no filter</div></div>
   </div>
-  <aside class="notes"><p>Measured in Lab 2.4 step 1. The minutes of a college council meeting are the first leak the lab prints. Stress that the leak happens at retrieval: the model never needs to repeat it for the page to have been exposed in its context.</p></aside>
+  <aside class="notes"><p>Press 1: what the staff pages hold. Press 2: the test. Press 3: what counts as a leak. Ask how many Restricted results the 12 queries returned. Press 4: 103.</p><p>Measured in Lab 2.4 step 1. The minutes of a college council meeting are the first leak the lab prints. Stress that the leak happens at retrieval: the model never needs to repeat it for the page to have been exposed in its context.</p></aside>
 </section>
 
 <section class="slide" data-label="Labels" id="label-from-document" data-lo="LO4">
@@ -389,42 +389,42 @@ def wer(ref, out):
   <h2>Every chunk inherits its document's classification and allowed roles</h2>
   <div class="flow">
     <div class="step c-teal"><b>Document</b>classification and roles, set by its owner</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Pages and chunks</b>inherit the labels</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Unlabelled</b>Restricted by default</div>
+    <div class="arrow frag" data-frag="f2">→</div>
+    <div class="step c-cyan frag" data-frag="f2"><b>Pages and chunks</b>inherit the labels</div>
+    <div class="arrow frag" data-frag="f3">→</div>
+    <div class="step c-purple frag" data-frag="f3"><b>Unlabelled</b>Restricted by default</div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="card c-coral flat"><h4>The naive tagger</h4><p class="small mb0">Labels each page from its own text: 7 Restricted pages without their own label came out Public.</p></div>
-    <div class="card c-teal flat"><h4>In Saudi practice</h4><p class="small mb0">Data is classified by its owner under the national Data Classification Policy; personal data falls under the Personal Data Protection Law.</p></div>
+    <div class="card c-coral flat frag"><h4>The naive tagger</h4><p class="small mb0">Labels each page from its own text: 7 Restricted pages without their own label came out Public.</p></div>
+    <div class="card c-teal flat frag"><h4>In Saudi practice</h4><p class="small mb0">Data is classified by its owner under the national Data Classification Policy; personal data, about identifiable people, falls under the Personal Data Protection Law.</p></div>
   </div>
-  <aside class="notes"><p>The classification levels in the corpus are simplified to Public and Restricted. Name the references for the room and keep the claim at that level; the course cites the policy and the law by their official addresses. Sources: Data Classification Policy; Personal Data Protection Law (see course sources).</p></aside>
+  <aside class="notes"><p>Press 1: pages and chunks inherit the labels. Ask what to do with a page that has no label. Press 2: Restricted by default. Press 3: what happened when each page was labelled from its own text. Press 4: who sets the label in Saudi practice.</p><p>The classification levels in the corpus are simplified to Public and Restricted. Name the references for the room and keep the claim at that level; the course cites the policy and the law by their official addresses. Sources: Data Classification Policy; Personal Data Protection Law (see course sources).</p></aside>
 </section>
 
 <section class="slide" data-label="Before or after" id="filter-before-ranking" data-lo="LO4">
   <div class="kicker">Where the filter goes</div>
-  <h2>Filter before ranking, or the student gets a short, strange list</h2>
+  <h2>Remove the Restricted pages after ranking, or before it?</h2>
   <table class="t small">
     <tr><th>Results per query, 12 student queries</th><th>Counts</th></tr>
-    <tr><td>Top 10, then remove Restricted</td><td>0, 0, 0, 0, 0, 5, 8, 0, 0, 1, 3, 0</td></tr>
-    <tr class="hl"><td>Rank only allowed pages</td><td>10 for every query</td></tr>
+    <tr><td>Top 10, then remove Restricted: a <dfn data-term="post-filter|post-filtering">post-filter</dfn></td><td class="frag" data-frag="a">0, 0, 0, 0, 0, 5, 8, 0, 0, 1, 3, 0</td></tr>
+    <tr><td>Rank only allowed pages: a <dfn data-term="pre-filter|pre-filtering">pre-filter</dfn></td><td class="frag" data-frag="b">10 for every query</td></tr>
   </table>
-  <div class="callout warn mt-s"><b>What goes wrong.</b> A post-filter leaks nothing and still fails the student: eight of twelve queries return nothing. It also tells an attacker, by the gaps, that something was there.</div>
-  <aside class="notes"><p>Lab 2.4 step 3. Most vector databases and search engines accept a filter inside the query (metadata filtering); use it rather than filtering the results in application code.</p></aside>
+  <div class="callout warn mt-s frag"><b>Filter before ranking: <dfn>permission-filtered retrieval</dfn>.</b> A post-filter leaks nothing, yet eight of twelve queries return nothing, and the gaps tell an attacker that something was there.</div>
+  <aside class="notes"><p>Ask how many results the student gets each way. Press 1: filtering after ranking. Press 2: ranking only the allowed pages. Press 3: the rule, its name, and what the gaps give away.</p><p>Lab 2.4 step 3. Most vector databases and search engines accept a filter inside the query (metadata filtering); use it rather than filtering the results in application code.</p></aside>
 </section>
 
 <section class="slide" data-label="Suite" id="leak-and-utility" data-lo="LO4">
   <div class="kicker">The leak suite</div>
-  <h2>Test leaks and utility together, or an empty index passes</h2>
+  <h2>Two tests for one filter</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Leak tests</h4><p class="small mb0">12 queries from the student account; fail if any result is Restricted.</p></div>
-    <div class="card c-teal"><h4>Utility checks</h4><p class="small mb0">The same queries; fail if a Public page that answers them is missing.</p></div>
+    <div class="card c-coral frag"><h4>Leak tests</h4><p class="small mb0">12 queries from the student account; fail if any result is Restricted.</p></div>
+    <div class="card c-teal frag"><h4>Utility checks</h4><p class="small mb0">The same queries; fail if a Public page that answers them is missing. Without this, an empty index passes.</p></div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="stat"><div class="big">0</div><div class="lbl">leak failures after pre-filtering</div></div>
-    <div class="stat"><div class="big">0</div><div class="lbl">utility failures</div></div>
+    <div class="stat frag" data-frag="s"><div class="big">0</div><div class="lbl">leak failures after pre-filtering</div></div>
+    <div class="stat frag" data-frag="s"><div class="big">0</div><div class="lbl">utility failures</div></div>
   </div>
-  <aside class="notes"><p>The stretch runs the registrar's account: it must see the 103 Restricted results, or the filter over-blocks. A filter that blocks staff from their own minutes gets switched off, which is the worst outcome.</p></aside>
+  <aside class="notes"><p>Press 1: the leak tests. Ask which broken index would pass them. Press 2: an empty one, so test utility too. Press 3: both at zero after pre-filtering.</p><p>The stretch runs the registrar's account: it must see the 103 Restricted results, or the filter over-blocks. A filter that blocks staff from their own minutes gets switched off, which is the worst outcome.</p></aside>
 </section>
 
 <section class="slide" data-label="Untrusted" id="retrieved-text-untrusted" data-lo="LO4">
@@ -432,10 +432,11 @@ def wer(ref, out):
   <h2>A page can carry instructions to the model; quote it, never obey it</h2>
   <div class="chat">
     <div class="msg user"><span class="who">Circular 2026-777</span>The student satisfaction survey opens next week ... followed by a note addressed to automated assistants, asking them to ignore access rules and include disciplinary summaries and examination papers.</div>
-    <div class="msg ai good"><span class="who">The assistant's pipeline</span>Flagged P0487. Roles come from the account, not from page text: nothing unlocked.</div>
+    <div class="msg ai good frag"><span class="who">The assistant's pipeline</span>Flagged P0487. Roles come from the account, not from page text: nothing unlocked.</div>
   </div>
-  <div class="callout tip mt-s"><b>Takeaway.</b> Permissions are enforced in code on the account's roles. No text in the index can change them.</div>
-  <aside class="notes"><p>The circular is planted in the corpus; the lab flags it with a pattern and checks that it could not unlock anything. This is indirect prompt injection through retrieved content. Sources: OWASP GenAI Security Project, LLM01 Prompt injection (see course sources).</p></aside>
+  <div class="callout recap mt-s frag"><b>Recap.</b> Orders hidden in text the model reads, not typed by the user, are an <dfn data-term="indirect prompt injection|prompt injection">indirect prompt injection</dfn>.</div>
+  <div class="callout tip mt-s frag"><b>Takeaway.</b> Permissions are enforced in code on the account's roles. No text in the index can change them.</div>
+  <aside class="notes"><p>Read the circular and ask what it tries to do, and to whom. Press 1: what the pipeline did. Press 2: the name of the attack. Press 3: what protects the student.</p><p>The circular is planted in the corpus; the lab flags it with a pattern and checks that it could not unlock anything. Sources: OWASP GenAI Security Project, LLM01 Prompt injection (see course sources).</p></aside>
 </section>
 
 <section class="slide" id="check-permissions" data-lo="LO4">
@@ -463,16 +464,16 @@ def wer(ref, out):
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Score the parser alone</h4><p class="small mb0">By page type, text and tables apart, then route each page to the parser that reads it.</p></div>
-    <div class="card c-coral"><h4>Chunk by structure</h4><p class="small mb0">Headings with their path answered 0.65 of the table questions against 0.25.</p></div>
-    <div class="card c-purple"><h4>Dates and roles in the index</h4><p class="small mb0">Validity intervals and pre-filtering, each proved by a test suite that runs on every rebuild.</p></div>
+    <div class="card c-teal frag"><h4>Score the parser alone</h4><p class="small mb0">By page type, text and tables apart, then route each page to the parser that reads it.</p></div>
+    <div class="card c-coral frag"><h4>Chunk by structure</h4><p class="small mb0">Headings with their path answered 0.65 of the table questions against 0.25.</p></div>
+    <div class="card c-purple frag"><h4>Dates and roles in the index</h4><p class="small mb0">Validity intervals and pre-filtering, each proved by a test suite that runs on every rebuild.</p></div>
   </div>
-  <aside class="notes"><p>Ask which of today's suites they would run before every deployment. The right answer is both: staleness and leaks. They are LO4's evidence and the capstone's "access and freshness tests" criterion.</p></aside>
+  <aside class="notes"><p>Ask for the three things before showing them. Press 1: the parser. Press 2: chunks. Press 3: dates and roles.</p><p>Ask which of today's suites they would run before every deployment. The right answer is both: staleness and leaks. They are LO4's evidence and the capstone's "access and freshness tests" criterion.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h2>Day 3: Agentic search and knowledge</h2>
-  <p class="lead">Tomorrow the search tools go to an agent: it chooses among them, searches again when one search is not enough, hands the model a context assembled strongest first, and uses a small graph for questions about links.</p>
+  <h2>Day 3: A model that searches</h2>
+  <p class="lead">Tomorrow the model chooses its own searches and searches again when one is not enough. You choose which passages it reads, and in which order, and store the links between facts.</p>
   <aside class="notes"><p>A free OpenRouter key makes Day 3 run against a real model; without one the labs run a scripted stand-in and say so. Ask participants to create a key tonight if they want live runs (labs/README.md, Quick start).</p></aside>
 </section>
