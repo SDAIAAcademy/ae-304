@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.4.0 (2026-12-19)
+
+- Pacing: content now appears step by step, and the notes say what each press shows and what to ask before it. Headings that gave an answer away are now questions or neutral, and the finding comes last.
+- Terms: 65 terms are defined where the room first meets them and listed in `course.json` under `terms`. Wording that used a term before its slide is changed.
+- Added (day 1): `course-map`, and `course-assumes`, three lines on what the course assumes. Day 3 and the end of day 2 recall an agent, a token and indirect prompt injection in one line each.
+- Kickers name the idea instead of the lab step; the lab reference is in the notes. Notes no longer rely on another course.
+- Corrected: `near-duplicates` (day 2) said word shingles are runs of 3 words; Lab 2.3 uses runs of 5, and the overlap on the slide was measured with 5.
+- Removed: the next-course line on the capstone's `what-next`.
+- Practice: `re-lo1-pool-bias`, `re-lo2-normalise-query` and `re-lo2-exact-or-approximate` no longer use a term from a later session; keys are unchanged.
+
 ## 2027.3.1 (2026-12-15)
 
 - Practice: `re-lo2-exact-or-approximate` (day 1, session 3, slide `exact-or-approximate`), an exam-style question on exact against approximate nearest-neighbour search: recall against latency, and when exact search is fine. The practice pool now has 47 questions.
