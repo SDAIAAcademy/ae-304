@@ -1,34 +1,50 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome the room and introduce yourself. Ask one calibrating question: who has shipped a search feature, and how did they know it was good? Most answers will be "people stopped complaining". Today replaces that with numbers. In AE-203 Building Applications on Language Models the room used a provided retriever, with keyword, vector and hybrid search introduced only as far as a grounded answer needed. This course builds each of them and measures each: a graded test set, Arabic analysis, embeddings, fusion, a reranker and latency. Rhythm: four sessions, each a short talk, a checkpoint and a 25-minute lab.</p></aside>
+  <aside class="notes"><p>Welcome the room and introduce yourself. Ask one calibrating question: who has shipped a search feature, and how did they know it was good? Most answers will be "people stopped complaining". Today replaces that with numbers. This course builds the search side of a language model application piece by piece and measures each piece. Today: a graded test set, Arabic analysis, embeddings, fusion, a reranker and latency. The few ideas it assumes are recapped in one slide; depth is in AE-202 and AE-203. Rhythm: four sessions, each a short talk, a checkpoint and a 25-minute lab.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
 
+<section class="slide" id="course-map" data-auto="map">
+  <aside class="notes"><p>The course map, drawn by the engine from the course plan: four days of four sessions, then the capstone. Walk it one day at a time. Day 1: judge what search returns, then build search by words, search by meaning and the two together. Day 2: what the index is made of: reading the files, cutting them, their dates, and who may see them. Day 3: the model chooses its own searches, and you choose what it reads. Day 4: questions answered from tables, the cost and speed of it all, and a method to find which part failed. Every section slide repeats this map in small, with "You are here".</p></aside>
+</section>
+
 <!-- ======================= SESSION 1 ======================= -->
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" data-label="What this course assumes" id="course-assumes" data-lo="LO1">
+  <div class="kicker">Refresher</div>
+  <h2>What this course assumes you know</h2>
+  <ul class="bullets">
+    <li class="frag">In <dfn data-term="retrieval-augmented generation|RAG">retrieval-augmented generation</dfn> (RAG), search finds passages in a collection of documents, the corpus; the model answers from them, with citations.</li>
+    <li class="frag"><dfn>Recall</dfn> is the share of relevant items that were found; <dfn>precision</dfn>, the share of found items that are relevant.</li>
+    <li class="frag">An <dfn>embedding</dfn> is a list of numbers that stands for a text; texts close in meaning get close lists.</li>
+  </ul>
+  <p class="xsmall muted mt-s">More depth: AE-202, AE-203.</p>
+  <aside class="notes"><p>Two minutes: a refresher, not a lesson. Before each press, name the idea and ask someone to say it in their own words; then show the line.</p><p>Press 1: retrieval-augmented generation; this course is about its first half, the search. Press 2: recall and precision; today's first metric is recall over a ranking. Press 3: embedding; Session 3 searches with them. If the room is unsure of a line, the line is all the course needs; depth is in AE-202 (embeddings, recall and precision) and AE-203 (answers with citations).</p></aside>
+</section>
 
 <section class="slide" data-label="The case" id="university-assistant" data-lo="LO1">
   <div class="kicker">The case study for four days</div>
   <h2>A public university's regulations assistant answers students from 2,977 pages</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Regulations</b> in Arabic and English, amended by circulars</li>
-      <li><b>Course pages and study plans</b>, some scanned</li>
-      <li><b>Service guides</b> and news</li>
-      <li><b>An enrolment warehouse</b> for statistics</li>
-      <li>Some pages are <b>Restricted</b>: staff only</li>
+      <li class="frag" data-frag="a"><b>Regulations</b> in Arabic and English, amended by circulars</li>
+      <li class="frag" data-frag="a"><b>Course pages and study plans</b>, some scanned</li>
+      <li class="frag" data-frag="b"><b>Service guides</b> and news</li>
+      <li class="frag" data-frag="b"><b>An enrolment warehouse</b> for statistics</li>
+      <li class="frag" data-frag="c">Some pages are <b>Restricted</b>: staff only</li>
     </ul>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Your role</h4><p class="small mb0">Retrieval engineer: not the model, but what it reads.</p></div>
-      <div class="card c-coral flat"><h4>The decision owner</h4><p class="small mb0">The vice-rector for digital transformation wants numbers first.</p></div>
+      <div class="card c-teal flat frag" data-frag="d"><h4>Your role</h4><p class="small mb0">Retrieval engineer: you own what the model reads.</p></div>
+      <div class="card c-coral flat frag" data-frag="d"><h4>The decision owner</h4><p class="small mb0">The vice-rector wants numbers first.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>The case organisation, a public university with six colleges, and everyone in it are fictional; the corpus is synthetic and generated with a fixed seed (labs/prepare_data.py), so every room sees the same numbers. Stress the split of responsibility: when the assistant answers wrongly, this course teaches you to say which component lost the answer.</p></aside>
+  <aside class="notes"><p>Press 1: the regulations, the course pages and study plans. Press 2: the guides and news, and the warehouse, which is tables of records, not pages. Press 3: the pages only staff may see. Press 4: your role and who decides.</p><p>The case organisation, a public university with six colleges, and everyone in it are fictional; the corpus is synthetic and generated with a fixed seed (labs/prepare_data.py), so every room sees the same numbers. The decision owner is the vice-rector for digital transformation. Stress the split of responsibility: when the assistant answers wrongly, this course teaches you to say which component lost the answer.</p></aside>
 </section>
 
 <section class="slide" data-label="Two layers" id="retrieval-apart-from-answers" data-lo="LO1">
-  <div class="kicker">Why measure retrieval on its own</div>
-  <h2>A good answer can hide bad retrieval, and the reverse</h2>
+  <div class="kicker">One question, two layers</div>
+  <h2>The answer is wrong: which layer do you fix?</h2>
   <div class="flow">
     <div class="step c-teal"><b>Question</b>"How many absences before I am denied the final exam?"</div>
     <div class="arrow">→</div>
@@ -37,92 +53,92 @@
     <div class="step c-purple"><b>Generation</b>the answer from them</div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="card c-coral flat"><h4>Judging only answers</h4><p class="small mb0">A fluent answer can come from memory, or from a superseded rule.</p></div>
-    <div class="card c-teal flat"><h4>Judging retrieval</h4><p class="small mb0">Is the answering page in the top 10, and how high? Cheap and repeatable.</p></div>
+    <div class="card c-coral flat frag"><h4>Judging only answers</h4><p class="small mb0">A good answer can hide bad retrieval: it may come from memory, or from an outdated rule.</p></div>
+    <div class="card c-teal flat frag"><h4>Judging retrieval</h4><p class="small mb0">Is the answering page in the top 10, and how high? Cheap and repeatable.</p></div>
   </div>
-  <aside class="notes"><p>Ask the room which layer they would fix first if the answers were wrong. The honest answer is "I don't know yet", and that is the point of a retrieval test set. Day 4 closes the loop by attributing failures to parsing, retrieval, ranking or generation.</p></aside>
+  <aside class="notes"><p>Ask which layer the room would fix first, then show the two cards. Press 1: why judging only the answers does not tell you. Press 2: what judging retrieval asks, and that it needs no model.</p><p>The honest answer to the question is "I don't know yet", and that is the point of a retrieval test set. Day 4 closes the loop by attributing failures to parsing, retrieval, ranking or generation.</p></aside>
 </section>
 
 <section class="slide" data-label="Grades" id="graded-relevance" data-lo="LO1">
-  <div class="kicker">Relevance in grades</div>
-  <h2>Relevance has degrees: grade it 0 to 3</h2>
+  <div class="kicker">More than relevant or not</div>
+  <h2><dfn>Graded relevance</dfn>: each judged page gets a grade from 0 to 3</h2>
   <table class="t small">
     <tr><th class="num">Grade</th><th>Meaning</th><th>Judged for "deadline to withdraw from a course"</th></tr>
-    <tr class="hl"><td class="num">3</td><td>The page that answers it</td><td>Article 25: Withdrawal from a course</td></tr>
-    <tr><td class="num">2</td><td>Answers part of it, or needs another page</td><td>Circular 2026-031, which amends Article 25</td></tr>
-    <tr><td class="num">1</td><td>On topic, does not answer</td><td>Article 26: Postponement of study</td></tr>
-    <tr><td class="num">0</td><td>Not relevant, or never judged</td><td>Article 58: Transfer from another university</td></tr>
+    <tr><td class="num">3</td><td>The page that answers it</td><td class="frag" data-frag="a">Article 25: Withdrawal from a course</td></tr>
+    <tr><td class="num">2</td><td>Answers part of it, or needs another page</td><td class="frag" data-frag="b">Circular 2026-031, which amends Article 25</td></tr>
+    <tr><td class="num">1</td><td>On topic, does not answer</td><td class="frag" data-frag="c">Article 26: Postponement of study</td></tr>
+    <tr><td class="num">0</td><td>Not relevant, or never judged</td><td class="frag" data-frag="c">Article 58: Transfer from another university</td></tr>
   </table>
-  <div class="callout tip mt-s"><b>Write the guideline first.</b> Two judges who read the same guideline disagree less, and the test set outlives the people who made it.</div>
-  <aside class="notes"><p>The grades 1 to 3 are real rows of test set v1 for query Q02 (data/testset/v1/qrels.jsonl); Article 58 was ranked second by the baseline and is not judged, so it counts as 0. Point out the grade-2 circular: it changes the deadline, so the full answer needs both pages. Which one is current comes back in Day 2 Session 3 as effective dates.</p></aside>
+  <div class="callout tip mt-s frag"><b>Write the guideline first.</b> Judges who share one disagree less.</div>
+  <aside class="notes"><p>Read the four meanings, then ask the room to name a page of each grade for the query in the last column. Press 1: the grade 3 page. Press 2: the grade 2 circular. Press 3: the grade 1 and grade 0 pages. Press 4: the guideline.</p><p>The grades 1 to 3 are real rows of test set v1 for query Q02 (data/testset/v1/qrels.jsonl); Article 58 was ranked second by the baseline and is not judged, so it counts as 0. Point out the grade-2 circular: it changes the deadline, so the full answer needs both pages. Which one is current comes back in Day 2 Session 3 as effective dates.</p></aside>
 </section>
 
 <section class="slide" data-label="Pooling" id="pooling" data-lo="LO1">
   <div class="kicker">Which pages get judged</div>
-  <h2>Judge a pool, not the whole corpus</h2>
+  <h2>Nobody can judge 2,977 pages for every query</h2>
   <div class="cols cols-2">
     <div class="flow v">
-      <div class="step c-teal"><b>1 · Run several systems</b>BM25, dense, anything you have</div>
-      <div class="arrow">↓</div>
-      <div class="step c-cyan"><b>2 · Take each one's top results</b>merge, remove duplicates</div>
-      <div class="arrow">↓</div>
-      <div class="step c-purple"><b>3 · Judge the pool</b>unjudged pages count as not relevant</div>
+      <div class="step c-teal frag" data-frag="a"><b>1 · Run several systems</b>by words, by meaning, anything you have</div>
+      <div class="arrow frag" data-frag="b">↓</div>
+      <div class="step c-cyan frag" data-frag="b"><b>2 · Take each one's top results</b>merged without duplicates: the <dfn data-term="pool|pooled|pooling|unpooled">pool</dfn></div>
+      <div class="arrow frag" data-frag="c">↓</div>
+      <div class="step c-purple frag" data-frag="c"><b>3 · Judge the pool</b>unjudged pages count as not relevant</div>
     </div>
     <div class="stack">
-      <div class="stat"><div class="big">396</div><div class="lbl">judged pairs for 60 queries in test set v1</div></div>
-      <div class="callout warn small"><b>The bias.</b> A new system's unpooled pages score as wrong. Pool its top results before you compare.</div>
+      <div class="stat frag" data-frag="c"><div class="big">396</div><div class="lbl">judged pairs for 60 queries in test set v1</div></div>
+      <div class="callout warn small frag"><b>The bias.</b> A new system's unjudged pages score as wrong. Judge its top results too before you compare.</div>
     </div>
   </div>
-  <aside class="notes"><p>Pooling is how TREC-style evaluations stay affordable. In the lab each pair judges 20 queries from supplied pools, then compares with the reference grades. The stretch asks for five new queries as test set v1.1: version the test set like code.</p></aside>
+  <aside class="notes"><p>Ask how the room would choose which pages to judge. Press 1: run several systems. Press 2: merge their top results; that is the pool. Press 3: judge only the pool, 396 pairs in our test set. Press 4: the bias this leaves.</p><p>Pooling is how TREC-style evaluations stay affordable. In the lab each pair judges 20 queries from supplied pools, then compares with the reference grades. The stretch asks for five new queries as test set v1.1: version the test set like code.</p></aside>
 </section>
 
 <section class="slide" data-label="Metrics" id="three-metrics" data-lo="LO1">
-  <div class="kicker">Three numbers, three questions</div>
-  <h2>Recall, reciprocal rank and nDCG measure different failures</h2>
+  <div class="kicker">Ranking metrics</div>
+  <h2>Three numbers catch three different failures</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Recall at 10</h4><p class="small mb0">Share of relevant pages in the top 10. The model cannot read what is missing.</p></div>
-    <div class="card c-cyan"><h4>Reciprocal rank</h4><p class="small mb0">1 over the rank of the first relevant page. Does the answer come first?</p></div>
-    <div class="card c-purple"><h4>nDCG at 10</h4><p class="small mb0">Rewards higher grades at higher ranks, scaled 0 to 1.</p></div>
+    <div class="card c-teal frag"><h4>Recall at 10</h4><p class="small mb0">Share of relevant pages in the top 10. The model cannot read what is missing.</p></div>
+    <div class="card c-cyan frag"><h4><dfn data-term="reciprocal rank|RR|MRR">Reciprocal rank</dfn> (RR)</h4><p class="small mb0">Does the answer come first? 1 over the rank of the first relevant page; averaged over queries, MRR.</p></div>
+    <div class="card c-purple frag"><h4><dfn>nDCG</dfn> at 10</h4><p class="small mb0"><span data-noterm>Normalised discounted cumulative gain</span>: higher grades at higher ranks count more, scaled 0 to 1.</p></div>
   </div>
-  <pre class="code s mt" data-file="Lab 1.1 · the gain of one ranking"><code class="language-python">dcg = sum((2**grade[p] - 1) / log2(rank + 1) for rank, p in enumerate(top10, 1))
+  <pre class="code s mt frag" data-file="Lab 1.1 · the gain of one ranking"><code class="language-python">dcg = sum((2**grade[p] - 1) / log2(rank + 1) for rank, p in enumerate(top10, 1))
 ndcg = dcg / ideal_dcg   # the same sum over the best possible order</code></pre>
-  <aside class="notes"><p>Write a toy ranking on the board: relevant pages at ranks 2 and 5 out of two relevant pages. Recall at 10 is 1, RR is 0.5. The lab checks your three functions on a toy ranking before it scores the baseline (the check prints 0.5, 0.5 and 0.574).</p></aside>
+  <aside class="notes"><p>Put the toy ranking below on the board first, and ask what each number should punish. Press 1: recall at 10, what is missing. Press 2: reciprocal rank, whether the answer comes first. Press 3: nDCG, whether the best pages are highest. Press 4: the gain of one ranking in code.</p><p>Write a toy ranking on the board: relevant pages at ranks 2 and 5 out of two relevant pages. Recall at 10 is 1, RR is 0.5. The lab checks your three functions on a toy ranking before it scores the baseline (the check prints 0.5, 0.5 and 0.574).</p></aside>
 </section>
 
 <section class="slide" data-label="Baseline" id="baseline-by-language" data-lo="LO1">
-  <div class="kicker">Measured in Lab 1.1</div>
-  <h2>The baseline serves English better than Arabic, and dialect hardly at all</h2>
+  <div class="kicker">The supplied baseline, sliced</div>
+  <h2>The average is 0.473: whom does it hide?</h2>
   <div class="cols cols-2">
     <table class="t small">
-      <tr><th>Raw BM25, top 20</th><th class="num">recall@10</th><th class="num">RR</th><th class="num">nDCG@10</th></tr>
-      <tr><td>Arabic queries</td><td class="num">0.340</td><td class="num">0.550</td><td class="num">0.415</td></tr>
-      <tr><td>English queries</td><td class="num">0.432</td><td class="num">0.722</td><td class="num">0.532</td></tr>
-      <tr class="hl"><td>Dialect queries</td><td class="num">0.050</td><td class="num">0.100</td><td class="num">0.065</td></tr>
+      <tr><th>Keyword search, top 20</th><th class="num">recall@10</th><th class="num">RR</th><th class="num">nDCG@10</th></tr>
       <tr><td>All 60</td><td class="num">0.386</td><td class="num">0.636</td><td class="num">0.473</td></tr>
+      <tr><td>Arabic queries</td><td class="num frag" data-frag="a">0.340</td><td class="num frag" data-frag="a">0.550</td><td class="num frag" data-frag="a">0.415</td></tr>
+      <tr><td>English queries</td><td class="num frag" data-frag="a">0.432</td><td class="num frag" data-frag="a">0.722</td><td class="num frag" data-frag="a">0.532</td></tr>
+      <tr><td>Dialect queries</td><td class="num frag" data-frag="b">0.050</td><td class="num frag" data-frag="b">0.100</td><td class="num frag" data-frag="b">0.065</td></tr>
     </table>
     <div class="bars">
-      <div class="row"><span>course</span><div class="bar c-teal" style="--w:67%"></div><span class="val">0.674</span></div>
-      <div class="row"><span>regulation</span><div class="bar c-cyan" style="--w:57%"></div><span class="val">0.574</span></div>
-      <div class="row"><span>table</span><div class="bar c-purple" style="--w:48%"></div><span class="val">0.483</span></div>
-      <div class="row"><span>service</span><div class="bar c-amber" style="--w:45%"></div><span class="val">0.451</span></div>
-      <div class="row"><span>dialect</span><div class="bar c-coral" style="--w:7%"></div><span class="val">0.065</span></div>
+      <div class="row"><span>course</span><div class="bar c-teal frag" data-frag="c" style="--w:67%"></div><span class="val frag" data-frag="c">0.674</span></div>
+      <div class="row"><span>regulation</span><div class="bar c-cyan frag" data-frag="c" style="--w:57%"></div><span class="val frag" data-frag="c">0.574</span></div>
+      <div class="row"><span>table</span><div class="bar c-purple frag" data-frag="c" style="--w:48%"></div><span class="val frag" data-frag="c">0.483</span></div>
+      <div class="row"><span>service</span><div class="bar c-amber frag" data-frag="c" style="--w:45%"></div><span class="val frag" data-frag="c">0.451</span></div>
+      <div class="row"><span>dialect</span><div class="bar c-coral frag" data-frag="c" style="--w:7%"></div><span class="val frag" data-frag="c">0.065</span></div>
     </div>
   </div>
   <p class="caption">nDCG@10 by query type on the right. Test set v1: 60 queries, 30 English and 30 Arabic, 10 of them in Gulf dialect.</p>
-  <aside class="notes"><p>One average would have said 0.473 and hidden everything that matters. Ask: if you could fix one row today, which? Dialect is the worst, but it is also 10 of 60 queries; Arabic as a whole is half the traffic. Session 2 fixes part of both.</p></aside>
+  <aside class="notes"><p>Ask which users the average hides. Press 1: Arabic and English; the baseline serves English better. Press 2: dialect, which it hardly serves at all. Press 3: nDCG at 10 by query type.</p><p>Figures from Lab 1.1. Then ask: if you could fix one row today, which? Dialect is the worst, but it is also 10 of 60 queries; Arabic as a whole is half the traffic. Session 2 fixes part of both.</p></aside>
 </section>
 
 <section class="slide" data-label="Report" id="report-by-slice" data-lo="LO1">
-  <div class="kicker">What the outcome asks for</div>
+  <div class="kicker">The report</div>
   <h2>Report every metric by language and by query type</h2>
   <ul class="bullets">
-    <li><b>Version the test set</b>: v1 is frozen; new queries make v1.1</li>
-    <li><b>One file per run</b>: ranking, test-set version, date, settings</li>
-    <li><b>Slices before averages</b>: an overall gain can be a loss on Arabic</li>
-    <li><b>Small sets are noisy</b>: 0.01 on 60 queries is not a finding</li>
+    <li class="frag"><b>Version the test set</b>: v1 is frozen; new queries make v1.1</li>
+    <li class="frag"><b>One file per run</b>: ranking, test-set version, date, settings</li>
+    <li class="frag"><b>Slices before averages</b>: one language or query type at a time; an overall gain can hide a loss on Arabic</li>
+    <li class="frag"><b>Small sets are noisy</b>: 0.01 on 60 queries is not a finding</li>
   </ul>
-  <div class="callout note mt"><b>For a Saudi university.</b> An Arabic assistant measured only in English has not been measured. Half of test set v1 is Arabic; a third of that is Gulf dialect.</div>
-  <aside class="notes"><p>The lab saves artifacts/D1_1/baseline_report.json: this is the format the capstone README reports. Multilingual benchmarks such as MIRACL report results per language for the same reason. Sources: MIRACL (see course sources).</p></aside>
+  <div class="callout note mt frag"><b>For a Saudi university.</b> An Arabic assistant measured only in English has not been measured.</div>
+  <aside class="notes"><p>Ask what the next team needs to repeat your number. Press 1: a versioned test set. Press 2: one file per run. Press 3: slices before averages. Press 4: noise on small sets. Press 5: what this means for an Arabic assistant; half of test set v1 is Arabic, a third of that Gulf dialect.</p><p>The lab saves artifacts/D1_1/baseline_report.json: this is the format the capstone README reports. Multilingual benchmarks such as MIRACL report results per language for the same reason. Sources: MIRACL (see course sources).</p></aside>
 </section>
 
 <section class="slide" id="check-graded-judgements" data-lo="LO1">
@@ -149,37 +165,37 @@ ndcg = dcg / ideal_dcg   # the same sum over the best possible order</code></pre
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" data-label="Inverted index" id="inverted-index" data-lo="LO2">
-  <div class="kicker">Lexical search</div>
-  <h2>An inverted index maps each word to the pages that contain it</h2>
+  <div class="kicker">Searching by words</div>
+  <h2>How does search find a word without reading every page?</h2>
   <div class="cols cols-2">
-    <table class="t small">
+    <table class="t small frag" data-frag="a">
       <tr><th>Term</th><th>Pages</th></tr>
       <tr><td><code>withdraw</code></td><td>Article 25, Circular 2026-031, guide/withdrawal</td></tr>
       <tr><td><code>postpone</code></td><td>Article 26, guide/postponement</td></tr>
       <tr><td><code>semester</code></td><td>924 of the 2,617 Public pages</td></tr>
     </table>
     <ul class="bullets small">
-      <li>A query looks up its words, not every page: fast at any size</li>
-      <li>Exact words only: "withdrawal" and "withdraw" are different keys unless you stem</li>
-      <li>Every database has one: SQLite FTS5, PostgreSQL full-text search, OpenSearch</li>
+      <li class="frag" data-frag="a">An <dfn data-term="inverted index|inverted indexes">inverted index</dfn> maps each word to its pages; a query looks up only its words</li>
+      <li class="frag">This is <dfn data-term="lexical search|lexical">lexical search</dfn>: exact words only, so "withdrawal" misses "withdraw"</li>
+      <li class="frag">Every database has one: SQLite FTS5, PostgreSQL full-text search, OpenSearch</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask for the weakness before showing the bullets: what happens to a student who writes "drop a course"? The index has no idea that "drop" means "withdraw". Hold that thought for Session 3, dense retrieval.</p></aside>
+  <aside class="notes"><p>Ask the heading. Press 1: the table and its name, the inverted index. Then ask for the weakness: what happens to a student who writes "drop a course"? Press 2: exact words only. Press 3: where you already have one.</p><p>The index has no idea that "drop" means "withdraw". Hold that thought for Session 3, dense retrieval.</p></aside>
 </section>
 
 <section class="slide" data-label="BM25" id="bm25-intuition" data-lo="LO2">
-  <div class="kicker">How BM25 weighs words</div>
-  <h2>BM25 rewards rare words and saturates repeated ones</h2>
+  <div class="kicker">Weighing words</div>
+  <h2><dfn>BM25</dfn> (Best Matching 25) ranks pages by the query's words, weighed three ways</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Rarity</h4><p class="small mb0">"postpone" in 9 pages weighs far more than "semester" in 924.</p></div>
-    <div class="card c-cyan"><h4>Saturation</h4><p class="small mb0">The tenth "postpone" in a page adds little over the third.</p></div>
-    <div class="card c-purple"><h4>Length</h4><p class="small mb0">A match in a short page counts more than in a long one.</p></div>
+    <div class="card c-teal frag"><h4>Rarity</h4><p class="small mb0">"postpone" in 9 pages weighs far more than "semester" in 924.</p></div>
+    <div class="card c-cyan frag"><h4>Saturation</h4><p class="small mb0">The tenth "postpone" in a page adds little over the third.</p></div>
+    <div class="card c-purple frag"><h4>Length</h4><p class="small mb0">A match in a short page counts more than in a long one.</p></div>
   </div>
-  <pre class="code s mt" data-file="Lab 1.2 · SQLite FTS5"><code class="language-sql">CREATE VIRTUAL TABLE idx USING fts5(id UNINDEXED, text);
+  <pre class="code s mt frag" data-file="Lab 1.2 · SQLite FTS5"><code class="language-sql">CREATE VIRTUAL TABLE idx USING fts5(id UNINDEXED, text);
 SELECT id, bm25(idx) FROM idx
  WHERE idx MATCH '"withdraw" OR "course" OR "deadline"'
  ORDER BY bm25(idx) LIMIT 10;   -- lower is better in FTS5</code></pre>
-  <aside class="notes"><p>No formula on the slide on purpose; the two parameters (k1 for saturation, b for length) are worth a sentence each if the room asks. Note the FTS5 quirk: bm25() returns more negative numbers for better matches. The lab's helper flips the sign.</p></aside>
+  <aside class="notes"><p>Ask which word of "postpone this semester" should count more, and why. Press 1: rarity. Press 2: saturation. Press 3: length. Press 4: the same thing in SQLite, where BM25 is one function call.</p><p>No formula on the slide on purpose; the two parameters (k1 for saturation, b for length) are worth a sentence each if the room asks. Note the FTS5 quirk: bm25() returns more negative numbers for better matches. The lab's helper flips the sign.</p></aside>
 </section>
 
 <section class="slide" data-label="Arabic spelling" id="arabic-spelling-variants" data-lo="LO2">
@@ -187,99 +203,99 @@ SELECT id, bm25(idx) FROM idx
   <h2>One Arabic word has several spellings, and BM25 sees each as a stranger</h2>
   <table class="t small">
     <tr><th>Variation</th><th>Written</th><th>Also written</th></tr>
-    <tr><td>Hamza on alif</td><td class="ar">الأولى</td><td class="ar">الاولى</td></tr>
-    <tr><td>Final ya and alif maqsura</td><td class="ar">المستوى</td><td class="ar">المستوي</td></tr>
-    <tr><td>Ta marbuta and ha</td><td class="ar">الجامعة</td><td class="ar">الجامعه</td></tr>
-    <tr><td>Diacritics and tatweel</td><td class="ar">الدِّراسة</td><td class="ar">الدراسة</td></tr>
-    <tr><td>Clitics</td><td class="ar">والطلاب</td><td class="ar">الطلاب</td></tr>
+    <tr><td>Hamza on alif</td><td class="ar">الأولى</td><td class="ar frag" data-frag="a">الاولى</td></tr>
+    <tr><td>Final ya and alif maqsura</td><td class="ar">المستوى</td><td class="ar frag" data-frag="b">المستوي</td></tr>
+    <tr><td>Ta marbuta and ha</td><td class="ar">الجامعة</td><td class="ar frag" data-frag="b">الجامعه</td></tr>
+    <tr><td>Diacritics and tatweel</td><td class="ar">الدِّراسة</td><td class="ar frag" data-frag="b">الدراسة</td></tr>
+    <tr><td>Attached "and"</td><td class="ar">والطلاب</td><td class="ar frag" data-frag="b">الطلاب</td></tr>
   </table>
-  <div class="callout warn mt-s"><b>What goes wrong.</b> Students type fast on phones and skip the hamza; the regulation is typeset carefully. Raw matching punishes exactly the users you serve.</div>
-  <aside class="notes"><p>Ask an Arabic speaker in the room how they type "الأولى" on a phone. Then show the normaliser's output in the lab: it prints a normalised phrase so participants can see each rule work.</p></aside>
+  <div class="callout warn mt-s frag"><b>What goes wrong.</b> Students type fast and skip the hamza; the regulation is typeset carefully.</div>
+  <aside class="notes"><p>Ask an Arabic speaker how they type the first word on a phone. Press 1: without the hamza. Press 2: the other four variations. Press 3: who pays for it.</p><p>Raw matching punishes exactly the users the assistant serves. The normaliser of Lab 1.2 prints a normalised phrase so participants can see each rule work.</p></aside>
 </section>
 
 <section class="slide" data-label="Normalise" id="normalise-both-sides" data-lo="LO2">
   <div class="kicker">The fix</div>
-  <h2>Normalise and lightly stem both the pages and the query</h2>
+  <h2>Clean the words of both the pages and the query</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Normalise</b>remove diacritics and tatweel; unify alif, ya, ta marbuta</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Light stem</b>strip <span class="ar">ال</span>, <span class="ar">و</span>, <span class="ar">ب</span> and common suffixes</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Index</b>the analysed words, not the raw text</div>
+    <div class="step c-teal frag" data-frag="f1"><b>1 · <dfn data-term="normalisation|normalise|normalised|normaliser|normalising">Normalise</dfn></b>remove diacritics and tatweel; unify alif, ya, ta marbuta</div>
+    <div class="arrow frag" data-frag="f2">→</div>
+    <div class="step c-cyan frag" data-frag="f2"><b>2 · <dfn data-term="light stemming|light stem|stemming|stem|stemmer">Light stem</dfn></b>strip <span class="ar">ال</span>, <span class="ar">و</span>, <span class="ar">ب</span> and common suffixes</div>
+    <div class="arrow frag" data-frag="f3">→</div>
+    <div class="step c-purple frag" data-frag="f3"><b>3 · Index</b>these analysed words, not the raw text</div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="card c-coral flat"><h4>The classic bug</h4><p class="small mb0">Normalising only one side: every match fails silently.</p></div>
-    <div class="card c-teal flat"><h4>Light, not deep</h4><p class="small mb0">Root stemming merges different meanings; light stemming removes affixes only.</p></div>
+    <div class="card c-coral flat frag"><h4>The classic bug</h4><p class="small mb0">Normalising only one side: every match fails silently.</p></div>
+    <div class="card c-teal flat frag"><h4>Light, not deep</h4><p class="small mb0">Root stemming merges different meanings; light stemming only trims the ends.</p></div>
   </div>
-  <aside class="notes"><p>Tools for production: CAMeL Tools and PyArabic both ship normalisers and morphological analysers. In the lab you write a dozen lines yourself so you know what each rule does; the stretch gives the title its own column and weight.</p></aside>
+  <aside class="notes"><p>Press 1: one spelling for each letter. Press 2: trim the common prefixes and suffixes. Press 3: index the result. Press 4: the classic bug, cleaning only one side. Press 5: why light stemming and not roots.</p><p>Tools for production: CAMeL Tools and PyArabic both ship normalisers and morphological analysers. In the lab you write a dozen lines yourself so you know what each rule does; the stretch gives the title its own column and weight.</p></aside>
 </section>
 
 <section class="slide" data-label="The gain" id="normalisation-gain" data-lo="LO2">
-  <div class="kicker">Measured in Lab 1.2</div>
-  <h2>Normalisation lifts Arabic recall from 0.34 to 0.44 and dialect from 0.05 to 0.25</h2>
+  <div class="kicker">Recall at 10, before and after</div>
+  <h2>How much does cleaning the words bring back?</h2>
   <div class="bars">
     <div class="row"><span>Arabic, raw</span><div class="bar c-coral" style="--w:34%"></div><span class="val">0.340</span></div>
-    <div class="row"><span>Arabic, normalised</span><div class="bar c-teal" style="--w:43.5%"></div><span class="val">0.435</span></div>
-    <div class="row"><span>English, either</span><div class="bar c-cyan" style="--w:43.2%"></div><span class="val">0.432</span></div>
+    <div class="row"><span>Arabic, normalised</span><div class="bar c-teal frag" data-frag="a" style="--w:43.5%"></div><span class="val frag" data-frag="a">0.435</span></div>
+    <div class="row"><span>English, either</span><div class="bar c-cyan frag" data-frag="b" style="--w:43.2%"></div><span class="val frag" data-frag="b">0.432</span></div>
     <div class="row"><span>Dialect, raw</span><div class="bar c-coral" style="--w:5%"></div><span class="val">0.05</span></div>
-    <div class="row"><span>Dialect, normalised</span><div class="bar c-teal" style="--w:25%"></div><span class="val">0.25</span></div>
+    <div class="row"><span>Dialect, normalised</span><div class="bar c-teal frag" data-frag="c" style="--w:25%"></div><span class="val frag" data-frag="c">0.25</span></div>
   </div>
-  <p class="caption">Recall at 10 on test set v1. nDCG@10 overall: 0.473 raw, 0.538 normalised. Query p95 latency 6.7 ms on a laptop.</p>
-  <aside class="notes"><p>The English row does not move, which is the control: the analyser only touches Arabic. The latency is measured in the lab on the participant's machine; ours printed p50 3.0 ms and p95 6.7 ms. Ask: is 0.25 on dialect good enough? No; it is what spelling fixes can do. The rest is vocabulary.</p></aside>
+  <p class="caption frag" data-frag="c">Test set v1. nDCG@10 overall: 0.473 raw, 0.538 normalised.</p>
+  <aside class="notes"><p>Ask for a guess before each result. Press 1: Arabic, from 0.34 to 0.44. Press 2: English, which does not move. Press 3: dialect, from 0.05 to 0.25, and nDCG overall.</p><p>Figures from Lab 1.2. The English row is the control: the analyser only touches Arabic. The latency is measured in the lab on the participant's machine; ours printed a median of 3.0 ms and a 95th percentile of 6.7 ms. Ask: is 0.25 on dialect good enough? No; it is what spelling fixes can do. The rest is vocabulary.</p></aside>
 </section>
 
 <section class="slide" data-label="Dialect" id="dialect-failures" data-lo="LO2">
   <div class="kicker">Read the failures, not only the score</div>
-  <h2>Dialect fails on vocabulary, which no spelling rule repairs</h2>
+  <h2>A dialect question after the cleaning: what comes back?</h2>
   <div class="chat">
     <div class="msg user"><span class="who">Student</span><span class="ar">ابي اوقف دراستي ترم كم مره يسمحون</span></div>
-    <div class="msg ai bad"><span class="who">Top result</span>Article 36, lateness to an exam</div>
+    <div class="msg ai bad frag"><span class="who">Top result</span>Article 36, lateness to an exam</div>
   </div>
-  <div class="callout tip mt-s"><b>Takeaway.</b> <span class="ar">اوقف دراستي</span> means "postpone my study"; the regulation says <span class="ar">تأجيل الدراسة</span>. Other words bridge that: the corpus's own, or a model of meaning. Arabizi, Arabic typed in Latin letters, shares no script with the pages at all.</div>
-  <aside class="notes"><p>A real top result from Lab 1.2 step 5 (query Q57). Translate for non-Arabic speakers: "I want to stop my studies for a term, how many times is it allowed". The next two slides bridge the gap with the corpus's words; Session 3 tries meaning.</p></aside>
+  <div class="callout tip mt-s frag"><b>Vocabulary, not spelling.</b> <span class="ar">اوقف دراستي</span> means "postpone my study"; the regulation says <span class="ar">تأجيل الدراسة</span>. No spelling rule bridges that. Arabizi, Arabic typed in Latin letters, shares no script with the pages at all.</div>
+  <aside class="notes"><p>Let an Arabic speaker read the question aloud and say which article should come first. Press 1: what came first. Press 2: why, and why Arabizi is harder still.</p><p>A real top result from Lab 1.2 step 5 (query Q57). Translate for non-Arabic speakers: "I want to stop my studies for a term, how many times is it allowed". The next two slides bridge the gap with the corpus's words; Session 3 tries meaning.</p></aside>
 </section>
 
-<section class="slide" data-label="Vocabulary gap" id="vocabulary-gap" data-lo="LO2">
-  <div class="kicker">Read the index's vocabulary</div>
-  <h2>A word the index never saw matches nothing, however it is spelled</h2>
+<section class="slide" data-label="Word counts" id="vocabulary-gap" data-lo="LO2">
+  <div class="kicker">The index's vocabulary</div>
+  <h2>Which words of this question does the index hold?</h2>
   <div class="cols cols-2">
     <div>
       <p class="small mb0">A student asks: <span class="ar">ماده ما كملتها وش يكتبون بالسجل</span> ("a course I did not finish, what goes on my record?")</p>
       <table class="t small mt-s">
         <tr><th>Query word, analysed</th><th class="num">Public pages that hold it</th></tr>
-        <tr><td class="ar">ماد</td><td class="num">119</td></tr>
-        <tr><td class="ar">سجل</td><td class="num">43</td></tr>
-        <tr><td class="ar">ما</td><td class="num">7</td></tr>
-        <tr class="hl"><td class="ar">كملت · يكتب · وش</td><td class="num">0</td></tr>
+        <tr><td class="ar">ماد</td><td class="num frag" data-frag="a">119</td></tr>
+        <tr><td class="ar">سجل</td><td class="num frag" data-frag="a">43</td></tr>
+        <tr><td class="ar">ما</td><td class="num frag" data-frag="a">7</td></tr>
+        <tr><td class="ar">كملت · يكتب · وش</td><td class="num frag" data-frag="b">0</td></tr>
       </table>
     </div>
     <div class="stack">
-      <div class="card c-coral flat"><h4>What BM25 returns</h4><p class="small mb0">Circular 2024-090 first; Article 43, on the incomplete grade, not in the top 10.</p></div>
-      <div class="card c-teal flat"><h4>How to read it</h4><p class="small mb0">The words that carry the question have a count of 0.</p></div>
+      <div class="card c-coral flat frag"><h4>What BM25 returns</h4><p class="small mb0">Circular 2024-090 first; Article 43, on the incomplete grade, not in the top 10.</p></div>
+      <div class="card c-teal flat frag"><h4>How to read it</h4><p class="small mb0">The words that carry the question count 0. A word the index never saw matches nothing, however it is spelled.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Ask the room which words carry the meaning: <span class="ar">كملتها</span> ("finished it"). The regulation calls it <span class="ar">تقدير غير مكتمل</span>. The counts are document frequencies in the normalised index of Lab 1.2: the same analyser, the same 2,617 Public pages. This query is not in test set v1. Figures: labs/_tools/rewrite_and_migration.py.</p></aside>
+  <aside class="notes"><p>Ask which words carry the meaning, and which of them a regulation would use. Press 1: the counts of the three words it holds. Press 2: the count of the other three. Press 3: what BM25 returns. Press 4: how to read it.</p><p>The word that carries the meaning is <span class="ar">كملتها</span> ("finished it"). The regulation calls it <span class="ar">تقدير غير مكتمل</span>. The counts are document frequencies in the normalised index of Lab 1.2: the same analyser, the same 2,617 Public pages. This query is not in test set v1. Figures: labs/_tools/rewrite_and_migration.py.</p></aside>
 </section>
 
 <section class="slide" data-label="Rewrite" id="rewrite-from-corpus" data-lo="LO2">
-  <div class="kicker">Query rewriting</div>
-  <h2>Rewrite into the corpus's own words, and keep only rewrites the index holds</h2>
+  <div class="kicker">Bridging the gap</div>
+  <h2><dfn data-term="query rewriting|query rewrite">Query rewriting</dfn> adds the corpus's own words to the question</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Words added to the query</th><th class="num">Pages per added word</th><th>Article 43</th></tr>
-      <tr><td class="ar">ناقص</td><td class="num">0</td><td>not in top 10</td></tr>
-      <tr><td class="ar">معلق</td><td class="num">0</td><td>not in top 10</td></tr>
-      <tr class="hl"><td class="ar">تقدير غير مكتمل</td><td class="num">16 · 10 · 1</td><td>first</td></tr>
+      <tr><td class="ar">ناقص</td><td class="num frag" data-frag="a">0</td><td class="frag" data-frag="a">not in top 10</td></tr>
+      <tr><td class="ar">معلق</td><td class="num frag" data-frag="a">0</td><td class="frag" data-frag="a">not in top 10</td></tr>
+      <tr><td class="ar">تقدير غير مكتمل</td><td class="num frag" data-frag="b">16 · 10 · 1</td><td class="frag" data-frag="b">first</td></tr>
     </table>
     <ul class="bullets small">
-      <li><b>Take the target from the corpus</b>: a title or heading, analysed the same way</li>
-      <li><b>Check it</b>: every added word must be in the index</li>
-      <li><b>Add, do not replace</b>: keep the student's words</li>
-      <li><b>Measure it</b> on the dialect slice and on the rest</li>
+      <li class="frag" data-frag="c"><b>Take the words from the corpus</b>: a title or heading</li>
+      <li class="frag" data-frag="c"><b>Check it</b>: every added word must be in the index</li>
+      <li class="frag" data-frag="d"><b>Add, do not replace</b>: keep the student's words</li>
+      <li class="frag" data-frag="d"><b>Measure it</b> on dialect and on the rest</li>
     </ul>
   </div>
-  <div class="callout warn mt-s"><b>What goes wrong.</b> A rewrite in words the corpus never uses fails silently: the ranking does not move.</div>
-  <aside class="notes"><p>Same query as the previous slide; each row adds words to it and searches the normalised index again. Where rewrites come from: search logs, a person who reads the failures, or a model that proposes them. Whoever proposes them, the index's vocabulary decides which to keep. Lab 1.2 has an optional cell that does this for the test set's dialect failures; keep its result for the debrief. Arabizi (Arabic in Latin letters, "abi a2ajel") needs transliteration or a rewrite into Arabic script before any of this: no page shares its script. Figures: labs/_tools/rewrite_and_migration.py.</p></aside>
+  <div class="callout warn mt-s frag"><b>What goes wrong.</b> A rewrite in words the index lacks fails silently.</div>
+  <aside class="notes"><p>Each row adds words to the same question and searches again. Press 1: two plausible words that no page holds. Press 2: the words of the article's own heading. Press 3: where to take the words, and how to check them. Press 4: add, then measure. Press 5: how a bad rewrite fails.</p><p>Same query as the previous slide; each row adds words to it and searches the normalised index again. Where rewrites come from: search logs, a person who reads the failures, or a model that proposes them. Whoever proposes them, the index's vocabulary decides which to keep. Lab 1.2 has an optional cell that does this for the test set's dialect failures; keep its result for the debrief. Arabizi (Arabic in Latin letters, "abi a2ajel") needs transliteration or a rewrite into Arabic script before any of this: no page shares its script. Figures: labs/_tools/rewrite_and_migration.py.</p></aside>
 </section>
 
 <section class="slide" id="check-normalisation" data-lo="LO2">
@@ -306,18 +322,18 @@ SELECT id, bm25(idx) FROM idx
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" data-label="Meaning" id="embeddings-as-meaning" data-lo="LO2">
-  <div class="kicker">Dense retrieval</div>
+  <div class="kicker">Searching by meaning</div>
   <h2>An embedding places texts with similar meaning close together</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>A model turns each page into <b>384 numbers</b>; the query too</li>
-      <li>Search is a <b>dot product</b> of the query with every page</li>
-      <li><b>Multilingual</b> models put Arabic questions near English answers</li>
-      <li>No word must match: "drop a course" finds "withdrawal"</li>
+      <li class="frag">A model turns each page into <b>384 numbers</b>; the query too</li>
+      <li class="frag">Comparing the query's list with every page's is <dfn data-term="dense retrieval|dense search|vector search|dense">dense retrieval</dfn>, or vector search</li>
+      <li class="frag"><b>Multilingual</b> models put Arabic questions near English answers</li>
+      <li class="frag">No word must match: "drop a course" finds "withdrawal"</li>
     </ul>
-    <div class="card c-teal"><h4>The two models of Lab 1.3</h4><p class="small mb0"><b>multilingual-e5-small</b> and <b>paraphrase-multilingual-MiniLM-L12-v2</b>: open weights, 384 dimensions, laptop-sized.</p></div>
+    <div class="card c-teal frag"><h4>Two models to compare</h4><p class="small mb0"><b>multilingual-e5-small</b> and <b>paraphrase-multilingual-MiniLM-L12-v2</b>: open models, 384 numbers, laptop-sized.</p></div>
   </div>
-  <aside class="notes"><p>Keep the maths light: cosine similarity on normalised vectors is the dot product. The labs read supplied vectors on a laptop (data/vectors/), made with these two models; in Colab the models load and embed the 300-page sample live. Nothing downloads a model on a participant's laptop unless they set AE304_MODELS=load.</p></aside>
+  <aside class="notes"><p>Press 1: a page becomes 384 numbers, and so does the query. Press 2: searching by those numbers, and its name. Press 3: across languages. Press 4: no shared word needed. Press 5: the two models of Lab 1.3; the slides call them e5 and MiniLM from here on.</p><p>Keep the maths light: the comparison is a dot product of the two lists. The labs read supplied vectors on a laptop (data/vectors/), made with these two models; in Colab the models load and embed the 300-page sample live. Nothing downloads a model on a participant's laptop unless they set AE304_MODELS=load.</p></aside>
 </section>
 
 <section class="slide" data-label="Prefixes" id="model-card-prefixes" data-lo="LO2">
@@ -328,100 +344,100 @@ SELECT id, bm25(idx) FROM idx
 model.encode("passage: " + page_text)</code></pre>
     <table class="t small">
       <tr><th>nDCG@10, dense e5</th><th class="num">with prefixes</th><th class="num">without</th></tr>
-      <tr><td>Arabic</td><td class="num">0.375</td><td class="num">0.354</td></tr>
-      <tr><td>English</td><td class="num">0.639</td><td class="num">0.615</td></tr>
-      <tr class="hl"><td>All</td><td class="num">0.507</td><td class="num">0.484</td></tr>
+      <tr><td>Arabic</td><td class="num">0.375</td><td class="num frag" data-frag="a">0.354</td></tr>
+      <tr><td>English</td><td class="num">0.639</td><td class="num frag" data-frag="a">0.615</td></tr>
+      <tr><td>All</td><td class="num">0.507</td><td class="num frag" data-frag="a">0.484</td></tr>
     </table>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Nothing fails loudly. Skip one line of the model card and you lose a few points everywhere, without an error message.</div>
-  <aside class="notes"><p>Numbers from Lab 1.3 step 2, which compares the supplied vectors made with and without the prefixes. Other model families have other conventions (instructions in the query, a maximum length): check the card of any model you adopt.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Nothing fails loudly. Skip one line of the model card and you lose a few points everywhere, without an error message.</div>
+  <aside class="notes"><p>Ask what happens if you forget the prefixes: an error, or something else? Press 1: the scores without them. Press 2: why nobody notices.</p><p>Numbers from Lab 1.3 step 2, which compares the supplied vectors made with and without the prefixes. Other model families have other conventions (instructions in the query, a maximum length): check the card of any model you adopt.</p></aside>
 </section>
 
 <section class="slide" data-label="Two models" id="two-models-compared" data-lo="LO2">
-  <div class="kicker">Measured in Lab 1.3</div>
-  <h2>The two models disagree, and neither wins every row</h2>
+  <div class="kicker">Two models, one test set</div>
+  <h2>Which search would you ship for the assistant?</h2>
   <table class="t small">
     <tr><th>Dense search, test set v1</th><th class="num">nDCG@10 ar</th><th class="num">nDCG@10 en</th><th class="num">recall@10</th><th class="num">dialect recall</th></tr>
     <tr><td>multilingual-e5-small</td><td class="num">0.375</td><td class="num">0.639</td><td class="num">0.401</td><td class="num">0.07</td></tr>
     <tr><td>multilingual MiniLM</td><td class="num">0.419</td><td class="num">0.582</td><td class="num">0.579</td><td class="num">0.325</td></tr>
-    <tr class="hl"><td>BM25 normalised (Lab 1.2)</td><td class="num">0.543</td><td class="num">0.532</td><td class="num">0.433</td><td class="num">0.25</td></tr>
-    <tr><td>character 2- to 4-grams, no model</td><td class="num">0.558</td><td class="num">0.513</td><td class="num">0.395</td><td class="num">0.26</td></tr>
+    <tr><td>BM25 normalised</td><td class="num frag" data-frag="a">0.543</td><td class="num frag" data-frag="a">0.532</td><td class="num frag" data-frag="a">0.433</td><td class="num frag" data-frag="a">0.25</td></tr>
+    <tr><td>pieces of 2 to 4 letters, no model</td><td class="num frag" data-frag="b">0.558</td><td class="num frag" data-frag="b">0.513</td><td class="num frag" data-frag="b">0.395</td><td class="num frag" data-frag="b">0.26</td></tr>
   </table>
   <div class="cols cols-2 mt-s">
-    <div class="card c-coral flat"><h4>Unflattering and true</h4><p class="small mb0">On Arabic, normalised BM25 and character n-grams, with no model, beat both models.</p></div>
-    <div class="card c-teal flat"><h4>Where dense helps</h4><p class="small mb0">e5 on English; MiniLM on dialect, the row BM25 could not fix.</p></div>
+    <div class="card c-coral flat frag"><h4>Unflattering and true</h4><p class="small mb0">Neither model wins every row, and on Arabic both lose to searches with no model.</p></div>
+    <div class="card c-teal flat frag"><h4>Where dense helps</h4><p class="small mb0">e5 on English; MiniLM on dialect, which BM25 could not fix.</p></div>
   </div>
-  <aside class="notes"><p>Keep this finding honest: a leaderboard rank does not predict your corpus. Start with the simplest search that passes the test set, and add embeddings where a slice shows a gap. The character n-gram row is TF-IDF over 2- to 4-letter pieces of the normalised text, no model at all (figures: labs/_tools/char_ngram_baseline.py); it matches spelling variants within one script and nothing across languages or scripts. Choose an embedding model on your own queries and varieties, and check four more things: the languages it was trained on, the licence of its weights, its input length, and where it may run, since page text that carries personal data may have to stay on hosting inside the Kingdom. MiniLM's recall is higher but its ranks are lower (nDCG similar to e5 overall: 0.501 against 0.507). Ask which model they would ship for the assistant and what would change their mind. There is no single right answer; there is a right way to argue it, from the slices.</p></aside>
+  <aside class="notes"><p>Let the room choose between the two models first. Press 1: last session's BM25 beside them. Press 2: matching pieces of words, with no model at all. Press 3: the uncomfortable reading. Press 4: where the models help.</p><p>Figures from Lab 1.3. Keep this finding honest: a leaderboard rank does not predict your corpus. Start with the simplest search that passes the test set, and add embeddings where a slice shows a gap. The character n-gram row is TF-IDF over 2- to 4-letter pieces of the normalised text, no model at all (figures: labs/_tools/char_ngram_baseline.py); it matches spelling variants within one script and nothing across languages or scripts. Choose an embedding model on your own queries and varieties, and check four more things: the languages it was trained on, the licence of its weights, its input length, and where it may run, since page text that carries personal data may have to stay on hosting inside the Kingdom. MiniLM's recall is higher but its ranks are lower (nDCG similar to e5 overall: 0.501 against 0.507). Ask which model they would ship for the assistant and what would change their mind. There is no single right answer; there is a right way to argue it, from the slices.</p></aside>
 </section>
 
 <section class="slide" data-label="Cost" id="embedding-cost" data-lo="LO2">
   <div class="kicker">What embedding costs</div>
-  <h2>Embed the corpus once, offline, in minutes; each query adds tens of milliseconds online</h2>
+  <h2>Pages are embedded once, offline; every query is embedded online</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">7.3 min</div><div class="lbl">to embed all 2,977 pages with e5, laptop processor</div></div>
-    <div class="stat"><div class="big">82 ms</div><div class="lbl">e5 query embedding, 95th percentile</div></div>
-    <div class="stat"><div class="big">252 ms</div><div class="lbl">MiniLM query embedding, 95th percentile</div></div>
+    <div class="stat frag"><div class="big">7.3 min</div><div class="lbl">to embed all 2,977 pages with e5, laptop processor</div></div>
+    <div class="stat frag"><div class="big">82 ms</div><div class="lbl">e5 query embedding, <dfn data-term="95th percentile|p95">95th percentile</dfn> (p95): 95 of 100 queries are faster</div></div>
+    <div class="stat frag"><div class="big">252 ms</div><div class="lbl">MiniLM query embedding, p95</div></div>
   </div>
-  <p class="small mt">Measured on a shared laptop: 300 pages in 44.1 s (e5), 27.4 s (MiniLM). Your numbers will differ; the ratio will not.</p>
-  <aside class="notes"><p>Sources: the timings are in data/reference/timings.json, written by labs/_tools/make_vectors.py. MiniLM was faster to index here but slower per query on this machine; timings on a shared laptop are noisy, which is why the lab reports the 95th percentile and not one run.</p></aside>
+  <p class="small mt">Measured on a shared laptop; your numbers will differ.</p>
+  <aside class="notes"><p>Ask which cost a student feels. Press 1: the pages, once, in minutes. Press 2: one query with e5, and what a 95th percentile is. Press 3: the same with MiniLM.</p><p>The 300-page sample took 44.1 s (e5) and 27.4 s (MiniLM). Sources: the timings are in data/reference/timings.json, written by labs/_tools/make_vectors.py. MiniLM was faster to index here but slower per query on this machine; timings on a shared laptop are noisy, which is why the lab reports the 95th percentile and not one run.</p></aside>
 </section>
 
 <section class="slide" data-label="One space" id="one-model-per-index" data-lo="LO2">
   <div class="kicker">Changing the embedding model</div>
-  <h2>Half-way through a model change, search sees only the pages already re-embedded</h2>
+  <h2>Half-way through a change of embedding model, what does search return?</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>MiniLM index, pages moved to e5</th><th class="num">nDCG@10</th><th class="num">top 10 from moved pages</th></tr>
-      <tr><td>25%</td><td class="num">0.138</td><td class="num">100%</td></tr>
-      <tr><td>50%</td><td class="num">0.288</td><td class="num">100%</td></tr>
-      <tr><td>75%</td><td class="num">0.399</td><td class="num">100%</td></tr>
-      <tr class="hl"><td>100%</td><td class="num">0.507</td><td class="num">100%</td></tr>
+      <tr><td>25%</td><td class="num frag" data-frag="a">0.138</td><td class="num frag" data-frag="a">100%</td></tr>
+      <tr><td>50%</td><td class="num frag" data-frag="a">0.288</td><td class="num frag" data-frag="a">100%</td></tr>
+      <tr><td>75%</td><td class="num frag" data-frag="a">0.399</td><td class="num frag" data-frag="a">100%</td></tr>
+      <tr><td>100%</td><td class="num frag" data-frag="a">0.507</td><td class="num frag" data-frag="a">100%</td></tr>
     </table>
     <div class="stack">
-      <div class="stat"><div class="big">0.70 to 0.89</div><div class="lbl">cosine of one e5 query with e5 pages</div></div>
-      <div class="stat"><div class="big">−0.15 to 0.09</div><div class="lbl">the same query with MiniLM pages</div></div>
+      <div class="stat frag" data-frag="b"><div class="big">0.70 to 0.89</div><div class="lbl"><dfn data-term="cosine similarity|cosine">cosine similarity</dfn> (closeness, at most 1) of an e5 query with e5 pages</div></div>
+      <div class="stat frag" data-frag="b"><div class="big">−0.15 to 0.09</div><div class="lbl">the same query with MiniLM pages</div></div>
     </div>
   </div>
-  <div class="callout warn mt-s"><b>What goes wrong.</b> Both models give 384 numbers, so a mixed index raises no error; old pages never compete.</div>
-  <aside class="notes"><p>The queries are already embedded with e5; a random share of the pages (seed 304) has been re-embedded, the rest keep their MiniLM vectors. Every page in every top 10 is a moved page: a vector from another model is not a worse match, it is no match, so the score rises only with the share moved. Ask: what would users report during this migration? "Some answers vanished", with nothing in the logs. Figures: labs/_tools/rewrite_and_migration.py on the supplied vectors.</p></aside>
+  <div class="callout warn mt-s frag"><b>What goes wrong.</b> An <dfn data-term="embedding version mismatch|version mismatch">embedding version mismatch</dfn>. Both models give 384 numbers, so no error is raised; pages not yet moved never compete.</div>
+  <aside class="notes"><p>Ask what share of the top 10 comes from the moved pages when half have moved. Press 1: all of it, at every stage; the score rises only with the share moved. Press 2: how close the query is to pages from each model. Press 3: the name of the fault, and why nothing warns you.</p><p>The queries are already embedded with e5; a random share of the pages (seed 304) has been re-embedded, the rest keep their MiniLM vectors. Every page in every top 10 is a moved page: a vector from another model is not a worse match, it is no match, so the score rises only with the share moved. Ask: what would users report during this migration? "Some answers vanished", with nothing in the logs. Figures: labs/_tools/rewrite_and_migration.py on the supplied vectors.</p></aside>
 </section>
 
 <section class="slide" data-label="Migrate" id="migrate-by-reembedding" data-lo="LO2">
   <div class="kicker">The procedure</div>
-  <h2>A new model means a new index: re-embed everything, then switch queries and pages together</h2>
+  <h2>Changing the model without losing a page from search</h2>
   <div class="flow">
-    <div class="step c-teal"><b>1 · Build beside</b>re-embed every page into a second index</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Measure</b>the test set by language on the new index</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Switch together</b>query model and index at once; keep the old to roll back</div>
+    <div class="step c-teal frag" data-frag="f1"><b>1 · Build beside</b>a new model means a new index: re-embed every page</div>
+    <div class="arrow frag" data-frag="f2">→</div>
+    <div class="step c-cyan frag" data-frag="f2"><b>2 · Measure</b>the test set by language</div>
+    <div class="arrow frag" data-frag="f3">→</div>
+    <div class="step c-purple frag" data-frag="f3"><b>3 · Switch together</b>query model and index at once; keep the old to roll back</div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="card c-teal flat"><h4>Record the model</h4><p class="small mb0">Store its name with the index; refuse query vectors from any other.</p></div>
-    <div class="card c-coral flat"><h4>Plan the time</h4><p class="small mb0">Re-embedding everything is the cost: 7.3 minutes here, far longer at a million pages.</p></div>
+    <div class="card c-teal flat frag"><h4>Record the model</h4><p class="small mb0">Store its name with the index; refuse any other.</p></div>
+    <div class="card c-coral flat frag"><h4>Plan the time</h4><p class="small mb0">7.3 minutes here, far longer at a million pages.</p></div>
   </div>
-  <aside class="notes"><p>The same holds for any change that moves the vectors: another model version, other prefixes, another maximum length. Incremental updates (Day 4 Session 3) are right only inside one model. Lab 1.3 has an optional cell that queries one model's index with the other's query vectors; keep its result for the debrief.</p></aside>
+  <aside class="notes"><p>Ask how to change the model while students keep searching. Press 1: build the new index beside the old. Press 2: measure it. Press 3: switch queries and pages together. Press 4: record the model. Press 5: plan the time.</p><p>The same holds for any change that moves the vectors: another model version, other prefixes, another maximum length. Incremental updates (Day 4 Session 3) are right only inside one model. Lab 1.3 has an optional cell that queries one model's index with the other's query vectors; keep its result for the debrief.</p></aside>
 </section>
 
 <section class="slide" data-label="Exact or HNSW" id="exact-or-approximate" data-lo="LO2">
-  <div class="kicker">Indexes for vectors</div>
-  <h2>Exact search compares with every page; HNSW walks a graph of neighbours</h2>
+  <div class="kicker">Searching the vectors</div>
+  <h2>Exact search compares with every page; <dfn>HNSW</dfn> walks a graph of neighbours</h2>
   <div class="cols cols-2">
     <div class="flow v">
       <div class="step c-teal"><b>Exact (flat)</b>every page, every query: perfect recall, linear time</div>
       <div class="arrow">↓</div>
-      <div class="step c-cyan"><b>HNSW</b>a layered graph, coarse to fine: a few hundred comparisons</div>
+      <div class="step c-cyan"><b>Approximate (HNSW)</b>a layered graph, coarse to fine: a few hundred comparisons</div>
     </div>
     <table class="t small">
       <tr><th>2,617 Public pages</th><th class="num">e5</th><th class="num">MiniLM</th></tr>
-      <tr><td>Overlap with exact top 10</td><td class="num">0.922</td><td class="num">0.995</td></tr>
-      <tr><td>HNSW index size</td><td class="num">4.73 MB</td><td class="num">4.73 MB</td></tr>
-      <tr><td>Flat index size</td><td class="num">4.02 MB</td><td class="num">4.02 MB</td></tr>
-      <tr><td>HNSW p95</td><td class="num">0.53 ms</td><td class="num">0.52 ms</td></tr>
-      <tr><td>Exact p95</td><td class="num">1.15 ms</td><td class="num">1.29 ms</td></tr>
+      <tr><td>Overlap with exact top 10</td><td class="num frag" data-frag="a">0.922</td><td class="num frag" data-frag="a">0.995</td></tr>
+      <tr><td>HNSW index size</td><td class="num frag" data-frag="b">4.73 MB</td><td class="num frag" data-frag="b">4.73 MB</td></tr>
+      <tr><td>Flat index size</td><td class="num frag" data-frag="b">4.02 MB</td><td class="num frag" data-frag="b">4.02 MB</td></tr>
+      <tr><td>HNSW p95</td><td class="num frag" data-frag="c">0.53 ms</td><td class="num frag" data-frag="c">0.52 ms</td></tr>
+      <tr><td>Exact p95</td><td class="num frag" data-frag="c">1.15 ms</td><td class="num frag" data-frag="c">1.29 ms</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>At 3,000 pages exact search is already fast; the point is what you give up at a million. With efSearch 32 e5's overlap was 0.897; at 64 it is 0.922. That knob trades recall for time. Tools: FAISS in the lab; pgvector, Qdrant and LanceDB offer the same index types. Memory is usually the first limit on modest hardware: the lab's stretch stores the vectors in eight bits (scalar quantisation), an option most vector databases offer.</p></aside>
+  <aside class="notes"><p>Ask what an approximate index gives up, and what it buys. Press 1: the share of the exact top 10 it keeps. Press 2: the sizes. Press 3: the times.</p><p>HNSW stands for hierarchical navigable small world. At 3,000 pages exact search is already fast; the point is what you give up at a million. With efSearch 32 e5's overlap was 0.897; at 64 it is 0.922. That knob trades recall for time. Tools: FAISS in the lab; pgvector, Qdrant and LanceDB offer the same index types. Memory is usually the first limit on modest hardware: the lab's stretch stores the vectors in eight bits (scalar quantisation), an option most vector databases offer.</p></aside>
 </section>
 
 <section class="slide" id="check-embedding-choice" data-lo="LO2">
@@ -447,39 +463,39 @@ model.encode("passage: " + page_text)</code></pre>
 <!-- ======================= SESSION 4 ======================= -->
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" data-label="Different errors" id="errors-differ" data-lo="LO2">
-  <div class="kicker">Hybrid search</div>
-  <h2>Lexical and dense search fail on different queries</h2>
+<section class="slide" data-label="Two searches" id="errors-differ" data-lo="LO2">
+  <div class="kicker">Two searches, two blind spots</div>
+  <h2>Which questions does each search find?</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>BM25 finds</h4><p class="small mb0">Course codes, circular numbers, article numbers, exact names: "CSC 301", "2025-118".</p></div>
-    <div class="card c-cyan"><h4>Dense finds</h4><p class="small mb0">Paraphrases, everyday words, the other language: "drop a course".</p></div>
+    <div class="card c-teal frag"><h4>BM25 finds</h4><p class="small mb0">Course codes, circular numbers, article numbers, exact names: "CSC 301", "2025-118".</p></div>
+    <div class="card c-cyan frag"><h4>Dense finds</h4><p class="small mb0">Paraphrases, everyday words, the other language: "drop a course".</p></div>
   </div>
-  <div class="callout note mt"><b>Run both and merge.</b> An identifier has no meaning to embed, and "14 days" sits close to "41 days": exact words need exact matching. The question is how to merge two rankings.</div>
-  <aside class="notes"><p>Ask the room for a query each method would fail on. A code like "CLS 334" has no meaning for an embedding model; "how do I stop my studies for a term" has no word in common with the article. Dense search is also weak on negation ("courses without a lab" lands near "courses with a lab") and on numbers, whose embeddings barely differ. An agent that looks up an account or student number needs an exact lookup, not a meaning search.</p></aside>
+  <div class="callout note mt frag"><b>They fail on different queries, so run both and merge: <dfn data-term="hybrid search|hybrid">hybrid search</dfn>.</b> An identifier has no meaning to embed; "14 days" sits close to "41 days".</div>
+  <aside class="notes"><p>Ask for a question each search would find and the other would miss. Press 1: what BM25 finds. Press 2: what dense search finds. Press 3: run both; the next slides ask how to merge them.</p><p>A code like "CLS 334" has no meaning for an embedding model; "how do I stop my studies for a term" has no word in common with the article. Dense search is also weak on negation ("courses without a lab" lands near "courses with a lab") and on numbers, whose embeddings barely differ. An agent that looks up an account or student number needs an exact lookup, not a meaning search.</p></aside>
 </section>
 
 <section class="slide" data-label="Scales" id="score-scales" data-lo="LO2">
-  <div class="kicker">Why you cannot add the scores</div>
-  <h2>BM25 scores run from 0.3 to 28; cosine scores from 0.78 to 0.93</h2>
+  <div class="kicker">Merging two rankings</div>
+  <h2>Can you add a BM25 score to a cosine score?</h2>
   <div class="cols cols-2">
     <div class="bars">
-      <div class="row"><span>BM25 range</span><div class="bar c-teal" style="--w:100%"></div><span class="val">0.3 to 28.4</span></div>
-      <div class="row"><span>Cosine range</span><div class="bar c-cyan" style="--w:6%"></div><span class="val">0.78 to 0.93</span></div>
+      <div class="row"><span>BM25 range</span><div class="bar c-teal frag" data-frag="a" style="--w:100%"></div><span class="val frag" data-frag="a">0.3 to 28.4</span></div>
+      <div class="row"><span>Cosine range</span><div class="bar c-cyan frag" data-frag="a" style="--w:6%"></div><span class="val frag" data-frag="a">0.78 to 0.93</span></div>
     </div>
-    <table class="t small">
-      <tr><th>Weighted score fusion</th><th class="num">nDCG@10</th></tr>
+    <table class="t small frag">
+      <tr><th>Rescaled scores, dense weight alpha</th><th class="num">nDCG@10</th></tr>
       <tr><td>alpha 0.3</td><td class="num">0.570</td></tr>
       <tr><td>alpha 0.5</td><td class="num">0.569</td></tr>
       <tr><td>alpha 0.7</td><td class="num">0.556</td></tr>
     </table>
   </div>
-  <div class="callout warn mt-s"><b>What goes wrong.</b> Add raw scores and BM25 decides everything. Normalise them and you add a weight to tune, and it moves with every corpus change.</div>
-  <aside class="notes"><p>From Lab 1.4 step 2, min-max normalised scores mixed with weight alpha. The weight that wins here is not a constant: it is a parameter you would have to re-tune whenever the corpus or the model changes.</p></aside>
+  <div class="callout warn mt-s frag"><b>What goes wrong.</b> Add raw scores and BM25 decides everything. Rescale them and you must tune a weight, which moves with every corpus change.</div>
+  <aside class="notes"><p>Ask the heading. Press 1: the two ranges. Press 2: what rescaling and weighting gives. Press 3: the two ways it goes wrong.</p><p>From Lab 1.4 step 2, scores rescaled to run from 0 to 1 and mixed with weight alpha. The weight that wins here is not a constant: it is a parameter you would have to re-tune whenever the corpus or the model changes.</p></aside>
 </section>
 
 <section class="slide" data-label="RRF" id="reciprocal-rank-fusion" data-lo="LO2">
   <div class="kicker">Use ranks, not scores</div>
-  <h2>Reciprocal rank fusion adds 1 / (60 + rank) from each list</h2>
+  <h2><dfn data-term="reciprocal rank fusion|RRF">Reciprocal rank fusion</dfn> (RRF) adds 1 / (60 + rank) from each list</h2>
   <div class="cols cols-2">
     <pre class="code s" data-file="Lab 1.4 · step 1"><code class="language-python">def rrf(rankings, k=60):
     score = defaultdict(float)
@@ -491,55 +507,55 @@ model.encode("passage: " + page_text)</code></pre>
       <tr><th>Test set v1</th><th class="num">recall@10</th><th class="num">MRR</th><th class="num">nDCG@10</th></tr>
       <tr><td>BM25 normalised</td><td class="num">0.433</td><td class="num">0.729</td><td class="num">0.538</td></tr>
       <tr><td>dense e5</td><td class="num">0.401</td><td class="num">0.691</td><td class="num">0.507</td></tr>
-      <tr class="hl"><td>RRF of the two</td><td class="num">0.455</td><td class="num">0.776</td><td class="num">0.570</td></tr>
+      <tr><td>RRF of the two</td><td class="num frag" data-frag="a">0.455</td><td class="num frag" data-frag="a">0.776</td><td class="num frag" data-frag="a">0.570</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>RRF has no weight to tune and no scales to match. k=60 is the constant of the original paper (Cormack, Clarke and Buettcher, 2009). Sources: the RRF paper (see course sources). Note that RRF did not win on Arabic alone (0.510 against BM25's 0.543): the next slide's table shows it.</p></aside>
+  <aside class="notes"><p>Walk the code, then ask whether the merged list can beat both of its inputs. Press 1: it does, on all three metrics.</p><p>RRF has no weight to tune and no scales to match. k=60 is the constant of the original paper (Cormack, Clarke and Buettcher, 2009). Sources: the RRF paper (see course sources). Note that RRF did not win on Arabic alone (0.510 against BM25's 0.543): the next slide's table shows it.</p></aside>
 </section>
 
 <section class="slide" data-label="Reranker" id="cross-encoder-reranker" data-lo="LO2">
   <div class="kicker">The second stage</div>
-  <h2>A cross-encoder reads the query and each candidate together</h2>
+  <h2>A <dfn>cross-encoder</dfn> reads the query and each candidate together</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · First stage</b>fused top 30, in milliseconds</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Rerank</b>one model call per (query, page) pair</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>3 · Top 5</b>what the generator reads</div>
+    <div class="arrow frag" data-frag="f2">→</div>
+    <div class="step c-cyan frag" data-frag="f2"><b>2 · <dfn data-term="reranker|rerank|reranking|reranked">Rerank</dfn></b>reorder them: one model call per (query, page) pair</div>
+    <div class="arrow frag" data-frag="f3">→</div>
+    <div class="step c-purple frag" data-frag="f3"><b>3 · Top 5</b>what the generator reads</div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="card c-teal flat"><h4>Why it is better</h4><p class="small mb0">It reads both texts at once and judges whether the page answers the question.</p></div>
-    <div class="card c-coral flat"><h4>Why it is slow</h4><p class="small mb0">One pass per candidate per query; nothing is computed ahead.</p></div>
+    <div class="card c-teal flat frag"><h4>Why it is better</h4><p class="small mb0">It judges whether this page answers this question.</p></div>
+    <div class="card c-coral flat frag"><h4>Why it is slow</h4><p class="small mb0">One pass per candidate per query; nothing is computed ahead.</p></div>
   </div>
-  <aside class="notes"><p>The lab uses mmarco-mMiniLMv2-L12-H384-v1, a multilingual cross-encoder with open weights. Its scores for the fused candidates are supplied (data/reference/rerank_scores.json), computed once on a laptop, so no participant downloads it; they cover 92% of the fused top 30.</p></aside>
+  <aside class="notes"><p>Press 1: the second stage reorders the candidates. Press 2: only the top 5 go to the model that answers. Ask what it costs to read every pair. Press 3: why it is better. Press 4: why it is slow.</p><p>The lab uses mmarco-mMiniLMv2-L12-H384-v1, a multilingual cross-encoder with open weights. Its scores for the fused candidates are supplied (data/reference/rerank_scores.json), computed once on a laptop, so no participant downloads it; they cover 92% of the fused top 30.</p></aside>
 </section>
 
 <section class="slide" data-label="Results" id="day1-results-table" data-lo="LO2">
-  <div class="kicker">The Day 1 results table, measured</div>
-  <h2>Reranking gains the most and costs a hundred times the latency</h2>
+  <div class="kicker">The Day 1 results</div>
+  <h2>What does each stage gain, and what does it cost?</h2>
   <table class="t small">
     <tr><th>Method</th><th class="num">nDCG@10 ar</th><th class="num">nDCG@10 en</th><th class="num">recall@10</th><th class="num">MRR</th><th class="num">p95 ms</th></tr>
     <tr><td>BM25 normalised</td><td class="num">0.543</td><td class="num">0.532</td><td class="num">0.433</td><td class="num">0.729</td><td class="num">6.9</td></tr>
     <tr><td>dense e5</td><td class="num">0.375</td><td class="num">0.639</td><td class="num">0.401</td><td class="num">0.691</td><td class="num">84.1</td></tr>
-    <tr><td>hybrid RRF</td><td class="num">0.510</td><td class="num">0.630</td><td class="num">0.455</td><td class="num">0.776</td><td class="num">91.1</td></tr>
-    <tr class="hl"><td>hybrid RRF + rerank 30</td><td class="num">0.566</td><td class="num">0.700</td><td class="num">0.499</td><td class="num">0.872</td><td class="num">10,971</td></tr>
+    <tr><td>hybrid RRF</td><td class="num frag" data-frag="a">0.510</td><td class="num frag" data-frag="a">0.630</td><td class="num frag" data-frag="a">0.455</td><td class="num frag" data-frag="a">0.776</td><td class="num frag" data-frag="a">91.1</td></tr>
+    <tr><td>hybrid RRF + rerank 30</td><td class="num frag" data-frag="b">0.566</td><td class="num frag" data-frag="b">0.700</td><td class="num frag" data-frag="b">0.499</td><td class="num frag" data-frag="b">0.872</td><td class="num frag" data-frag="c">10,971</td></tr>
   </table>
-  <p class="caption">Latency includes the query embedding (measured once) and, for the last row, reranking 30 pairs on a shared laptop processor without a GPU.</p>
-  <aside class="notes"><p>This table is LO2's evidence. Be honest about the last column: 11 seconds is a laptop processor under load; on a GPU the same reranker runs in tens of milliseconds. The lesson is not the number but the method: put the gain and its latency in the same row.</p></aside>
+  <p class="caption frag" data-frag="c">Reranking gains the most and costs a hundred times the latency, on a laptop without a GPU.</p>
+  <aside class="notes"><p>Give the room a minute with the first two rows. Press 1: fusion. Press 2: the reranker's scores. Ask what it costs. Press 3: 11 seconds.</p><p>Latency includes the query embedding, measured once. This table is LO2's evidence. Be honest about the last column: 11 seconds is a laptop processor under load; on a GPU the same reranker runs in tens of milliseconds. The lesson is not the number but the method: put the gain and its latency in the same row.</p></aside>
 </section>
 
 <section class="slide" data-label="Depth" id="rerank-depth" data-lo="LO2">
-  <div class="kicker">Lab 1.4 stretch</div>
-  <h2>Rerank fewer candidates: most of the gain comes from the top 10</h2>
+  <div class="kicker">Rerank depth</div>
+  <h2>How deep should the reranker go?</h2>
   <div class="bars">
-    <div class="row"><span>depth 5 · 1.9 s</span><div class="bar c-teal" style="--w:60.8%"></div><span class="val">0.608</span></div>
-    <div class="row"><span>depth 10 · 3.7 s</span><div class="bar c-teal" style="--w:61.7%"></div><span class="val">0.617</span></div>
-    <div class="row"><span>depth 20 · 7.3 s</span><div class="bar c-cyan" style="--w:63.3%"></div><span class="val">0.633</span></div>
-    <div class="row"><span>depth 30 · 11.0 s</span><div class="bar c-cyan" style="--w:63.3%"></div><span class="val">0.633</span></div>
+    <div class="row"><span>depth 5 · 1.9 s</span><div class="bar c-teal frag" data-frag="a" style="--w:60.8%"></div><span class="val frag" data-frag="a">0.608</span></div>
+    <div class="row"><span>depth 10 · 3.7 s</span><div class="bar c-teal frag" data-frag="a" style="--w:61.7%"></div><span class="val frag" data-frag="a">0.617</span></div>
+    <div class="row"><span>depth 20 · 7.3 s</span><div class="bar c-cyan frag" data-frag="b" style="--w:63.3%"></div><span class="val frag" data-frag="b">0.633</span></div>
+    <div class="row"><span>depth 30 · 11.0 s</span><div class="bar c-cyan frag" data-frag="b" style="--w:63.3%"></div><span class="val frag" data-frag="b">0.633</span></div>
   </div>
-  <p class="caption">nDCG@10 by rerank depth, with p95 rerank latency on the laptop. No reranker: 0.570.</p>
-  <div class="callout tip mt-s"><b>Takeaway.</b> Set the latency budget, then the deepest rerank that fits.</div>
-  <aside class="notes"><p>Day 4 Session 3 returns to this with a 400 ms retrieval budget for the assistant: on this hardware no rerank depth fits, so the decision becomes "rerank on a GPU or not at all", and the table says what "not at all" costs (0.570 against 0.633).</p></aside>
+  <p class="caption">nDCG@10 by depth, with p95 latency on the laptop. No reranker: 0.570.</p>
+  <div class="callout tip mt-s frag"><b>Takeaway.</b> Most of the gain comes from the top 10. Set the latency budget, then the deepest rerank that fits.</div>
+  <aside class="notes"><p>Ask whether reranking 30 pages is worth three times the wait of reranking 10. Press 1: depths 5 and 10. Press 2: depths 20 and 30. Press 3: the rule.</p><p>Figures from the stretch of Lab 1.4. Day 4 Session 3 returns to this with a 400 ms retrieval budget for the assistant: on this hardware no rerank depth fits, so the decision becomes "rerank on a GPU or not at all", and the table says what "not at all" costs (0.570 against 0.633).</p></aside>
 </section>
 
 <section class="slide" id="check-reranker-decision" data-lo="LO2">
@@ -567,16 +583,16 @@ model.encode("passage: " + page_text)</code></pre>
   <div class="kicker">Day 1 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Measure retrieval alone</h4><p class="small mb0">A versioned test set with graded judgements, reported by language and query type.</p></div>
-    <div class="card c-coral"><h4>Arabic needs analysis</h4><p class="small mb0">Normalise both sides: Arabic recall 0.34 to 0.44. Dialect needs other words.</p></div>
-    <div class="card c-purple"><h4>Gain and latency in one row</h4><p class="small mb0">Fusion is nearly free; reranking gains most and may not fit the budget.</p></div>
+    <div class="card c-teal frag"><h4>Measure retrieval alone</h4><p class="small mb0">A versioned test set with graded judgements, reported by language and query type.</p></div>
+    <div class="card c-coral frag"><h4>Arabic needs analysis</h4><p class="small mb0">Normalise both sides: Arabic recall 0.34 to 0.44. Dialect needs other words.</p></div>
+    <div class="card c-purple frag"><h4>Gain and latency in one row</h4><p class="small mb0">Fusion is nearly free; reranking gains most and may not fit the budget.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for the one number from today they would put on the assistant's dashboard. Good answers: nDCG@10 on Arabic queries, dialect recall, p95 latency of the first stage.</p></aside>
+  <aside class="notes"><p>Ask for the three things before showing them. Press 1: measuring. Press 2: Arabic. Press 3: gain and latency.</p><p>Ask each table for the one number from today they would put on the assistant's dashboard. Good answers: nDCG@10 on Arabic queries, dialect recall, p95 latency of the first stage.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 2: Prepare the corpus</h2>
-  <p class="lead">Tomorrow the problems move upstream: scanned pages that parse to nothing, tables cut in half, amended rules, and pages a student must never see. Each lab starts from a supplied state, so unfinished ones can be finished at home.</p>
-  <aside class="notes"><p>Nothing to install. Ask participants to keep their artifacts/D1_4/results.json: the capstone README reports a table of the same shape. Day 2 labs do not depend on Day 1 results.</p></aside>
+  <p class="lead">Tomorrow: scanned pages that come out empty, tables cut in half, amended rules, and pages a student must never see.</p>
+  <aside class="notes"><p>Nothing to install. Each lab starts from a supplied state, so unfinished ones can be finished at home. Ask participants to keep their artifacts/D1_4/results.json: the capstone README reports a table of the same shape. Day 2 labs do not depend on Day 1 results.</p></aside>
 </section>
