@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -103,7 +103,7 @@ Benchmarks such as BIRD report execution accuracy for the same reason.
 | denominator | 1 |
 | weighting | 1 |
 
-> **No query failed to run.** All eight wrong answers looked right.
+> **No query failed to run.** No error marks the eight wrong answers.
 
 #### [day4#failure-examples] Each wrong query breaks a rule the schema never stated
 
@@ -120,7 +120,7 @@ Benchmarks such as BIRD report execution accuracy for the same reason.
 
 *What the query touches*
 
-- 12 of 20 read the Restricted **students** table, to filter by college or programme: gender, nationality and status per person
+- 12 of 20 read the Restricted **students** table: gender, nationality and status per person
 - The answer is an aggregate; the query still reads every student's row
 - A model that may write any SQL may also write one that returns rows, not counts
 

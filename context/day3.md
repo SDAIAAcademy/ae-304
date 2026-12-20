@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -68,7 +68,7 @@ Course map: Day 3 of 4, session 1 of 4
 - The model reads each result, then calls again or answers; the record is a trace
 - Coding agents work this way over files: list, grep, read
 
-#### [day3#three-tools] Three tools, each cheapest for one kind of question
+#### [day3#three-tools] Three tools, each suited to one kind of question
 
 *Three ways to search*
 
@@ -76,7 +76,7 @@ Course map: Day 3 of 4, session 1 of 4
 | --- | --- | --- |
 | `list_files(folder)` | file names only | what exists, how many |
 | `keyword_search(query, k)` | top pages, BM25 normalised | codes, circular numbers, names |
-| `vector_search(query, k)` | top pages, dense e5 | paraphrases, dialect, the other language |
+| `vector_search(query, k)` | top pages, dense e5 | paraphrases, the other language |
 
 > **All three search Public pages only.** The Day 2 filter sits inside the tools, so no tool call can reach a Restricted page.
 
@@ -137,13 +137,13 @@ Run by a stand-in: a script that follows rules, not a model.
 - **Listing for a count.** File names, one call: the count is exact.
 - **Search for a count.** The top k pages: the count is capped at k, and every page's text is paid for.
 
-> **Takeaway.** Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can still answer, at many times the tokens.
+> **Takeaway.** Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can cost fewer tokens and still give the wrong count.
 
 #### [day3#check-tool-choice] Which tool should the assistant call first?
 
 *Checkpoint*
 
-**Question:** A student writes in dialect: "ابي اعرف وش اسوي اذا مرضت يوم الاختبار" (what do I do if I am sick on the exam day). Which first call is best?
+**Question:** A student asks: "Is there extra time in exams for students who need it?" The rule speaks of "additional examination time". Which first call is best?
 
 - A. list_files("regulations")
 - B. keyword_search with the question as written
@@ -498,7 +498,7 @@ def programmes_including(code: str) -> list[str]:
 
 **Question:** The assistant has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?
 
-- A. "Must I pass MTH 112 before PHY 401?"
+- A. "Must I pass PHY 112 before PHY 401?"
 - B. "What does the regulation say about appealing a grade?"
 - C. "How many circulars were issued in 2024?"
 - D. "What is the description of CSC 301?"

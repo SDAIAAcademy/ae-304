@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -86,8 +86,8 @@ More depth: AE-202, AE-203.
 
 | Grade | Meaning | Judged for "deadline to withdraw from a course" |
 | --- | --- | --- |
-| 3 | The page that answers it | Article 25: Withdrawal from a course |
-| 2 | Answers part of it, or needs another page | Circular 2026-031, which amends Article 25 |
+| 3 | Answers it, in the query's language | Article 25: Withdrawal from a course |
+| 2 | Answers it in the other language, or states the current version of the rule | Circular 2026-031, which amends Article 25 |
 | 1 | On topic, does not answer | Article 26: Postponement of study |
 | 0 | Not relevant, or never judged | Article 58: Transfer from another university |
 
@@ -195,8 +195,8 @@ Course map: Day 1 of 4, session 2 of 4
 
 | Term | Pages |
 | --- | --- |
-| `withdraw` | Article 25, Circular 2026-031, guide/withdrawal |
-| `postpone` | Article 26, guide/postponement |
+| `withdraw` | Article 25, Circular 2026-031 |
+| `postpone` | Article 26 |
 | `semester` | 924 of the 2,617 Public pages |
 
 - An inverted index maps each word to its pages; a query looks up only its words
@@ -207,7 +207,7 @@ Course map: Day 1 of 4, session 2 of 4
 
 *Weighing words*
 
-- **Rarity.** "postpone" in 9 pages weighs far more than "semester" in 924.
+- **Rarity.** "postpone" in 1 page weighs far more than "semester" in 924.
 - **Saturation.** The tenth "postpone" in a page adds little over the third.
 - **Length.** A match in a short page counts more than in a long one.
 
@@ -241,7 +241,7 @@ SELECT id, bm25(idx) FROM idx
 2. **2 · Light stem** strip ال, و, ب and common suffixes
 3. **3 · Index** these analysed words, not the raw text
 
-- **The classic bug.** Normalising only one side: every match fails silently.
+- **The classic bug.** Normalising only one side: many matches fail, with no error.
 - **Light, not deep.** Root stemming merges different meanings; light stemming only trims the ends.
 
 #### [day1#normalisation-gain] How much does cleaning the words bring back?
@@ -304,11 +304,11 @@ A student asks: ماده ما كملتها وش يكتبون بالسجل ("a co
 
 > **What goes wrong.** A rewrite in words the index lacks fails silently.
 
-#### [day1#check-normalisation] Why did Arabic recall not move?
+#### [day1#check-normalisation] Why did Arabic recall fall?
 
 *Checkpoint*
 
-**Question:** The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. What is the most likely cause?
+**Question:** The retrieval engineer adds the normaliser and the light stemmer to the indexing pipeline and rebuilds the index. Arabic recall at 10 falls from 0.34 to 0.31. What is the most likely cause?
 
 - A. BM25 cannot rank Arabic text
 - B. The Arabic queries are all in dialect

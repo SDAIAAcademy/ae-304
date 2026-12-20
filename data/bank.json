@@ -6,7 +6,7 @@
     "code": "AE-304",
     "title": "Retrieval and Knowledge Engineering for Language Model Systems",
     "lang": "en",
-    "version": "2027.4.0"
+    "version": "2027.4.1"
   },
   "questions": [
     {
@@ -42,7 +42,7 @@
     {
       "id": "check-normalisation-q1",
       "type": "single",
-      "prompt": "The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. What is the most likely cause?",
+      "prompt": "The retrieval engineer adds the normaliser and the light stemmer to the indexing pipeline and rebuilds the index. Arabic recall at 10 falls from 0.34 to 0.31. What is the most likely cause?",
       "options": [
         "BM25 cannot rank Arabic text",
         "The Arabic queries are all in dialect",
@@ -52,7 +52,7 @@
       "correct": [
         3
       ],
-      "explanation": "An analysed index holds الاولي; a raw query asks for الأولى. The same analyser must run on both sides, or nothing matches.",
+      "explanation": "An analysed index holds الاولي; a raw query asks for الأولى. The same analyser must run on both sides, or such words never match.",
       "misconceptions": [
         "Blames the ranking function for what is a mismatch between query and index text",
         "Assumes dialect explains all of Arabic, when dialect is only 10 of the 30 Arabic queries",
@@ -142,9 +142,9 @@
       "correct": [
         1
       ],
-      "explanation": "A rewrite helps only with words the index holds. Taking them from the corpus's own headings guarantees that, and adding keeps the student's words.",
+      "explanation": "A rewrite helps only with words the index holds, as the corpus's own headings do. Adding keeps the student's words.",
       "misconceptions": [
-        "Drops the student's words and assumes translation closes a gap that is about vocabulary, not language",
+        "Drops the student's words; the gap is vocabulary, not language",
         "",
         "Trusts a rewrite that sounds right; words the index never holds move nothing",
         "Treats a vocabulary gap as a spelling problem, and analyses one side only"
@@ -194,9 +194,9 @@
       "prompt": "The assistant uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?",
       "options": [
         "Shrink the windows to 60 words for precision",
-        "Add a reranker on top of the windows",
+        "Rerank the top 3 windows",
         "Chunk by semester heading and carry the plan and year into each chunk",
-        "Add a 20-word overlap between windows"
+        "Raise the overlap from 20 to 40 words"
       ],
       "correct": [
         2
@@ -204,9 +204,9 @@
       "explanation": "The answer needs the code, the semester and the plan in one chunk. Heading chunks guarantee that and answered 0.65 in Lab 2.2.",
       "misconceptions": [
         "Treats smaller as more precise; 60-word windows answered 0.05",
-        "Changes ranking when the needed facts are not together in any chunk",
+        "Reorders the same three windows, so the share answered in the top 3 cannot change",
         "",
-        "Fixes a different problem: overlap repeats text but does not keep a table whole"
+        "Repeats more text but still cuts tables; it answered 0.25 again in our check"
       ],
       "lo": [
         "LO3"
@@ -266,7 +266,7 @@
         "",
         "Trusts the model to enforce access it has already been given",
         "Leaks nothing but returns too few results, as the 0 to 8 counts showed",
-        "Lets page text decide labels, which missed 7 Restricted pages"
+        "Guesses access from the text, when the owner has already set the label"
       ],
       "lo": [
         "LO4"
@@ -310,7 +310,7 @@
     {
       "id": "check-tool-choice-q1",
       "type": "single",
-      "prompt": "A student writes in dialect: \"ابي اعرف وش اسوي اذا مرضت يوم الاختبار\" (what do I do if I am sick on the exam day). Which first call is best?",
+      "prompt": "A student asks: \"Is there extra time in exams for students who need it?\" The rule speaks of \"additional examination time\". Which first call is best?",
       "options": [
         "list_files(\"regulations\")",
         "keyword_search with the question as written",
@@ -320,10 +320,10 @@
       "correct": [
         2
       ],
-      "explanation": "A paraphrase in dialect is what meaning-based search is for. If its top pages miss, the next call can be a keyword search for the term the rule uses.",
+      "explanation": "A paraphrase is what meaning-based search is for: here it puts the right article first. When it misses, the next call can be a keyword search for the rule's own term.",
       "misconceptions": [
         "Lists names when the question needs the content of a rule",
-        "Matches words, and the dialect shares few words with the regulation",
+        "Matches words, and the rule uses other words: its top 5 miss the article",
         "",
         "Reads whole files without knowing which one holds the rule"
       ],
@@ -402,7 +402,7 @@
       "type": "single",
       "prompt": "The assistant has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?",
       "options": [
-        "\"Must I pass MTH 112 before PHY 401?\"",
+        "\"Must I pass PHY 112 before PHY 401?\"",
         "\"What does the regulation say about appealing a grade?\"",
         "\"How many circulars were issued in 2024?\"",
         "\"What is the description of CSC 301?\""
@@ -1602,7 +1602,7 @@
       "prompt": "Study plans are chunked into fixed windows of 120 words. A plan's table lists 48 courses with their semester and credit hours. Only 5 of 20 table questions, such as the credit hours of the third semester, find the right chunk in the top 3. The failures show each table cut across two or three chunks, with the column headings only in the first. What change most directly addresses this?",
       "options": [
         "Chunk by headings so that each table stays whole under its heading path",
-        "Raise the window to 300 words so that more of each table fits in one chunk",
+        "Raise the window to 150 words so that more of each table fits in one chunk",
         "Add a reranker so that the right chunk moves into the top 3 more often",
         "Overlap the windows by 30 words so that rows near a cut appear in two chunks"
       ],
@@ -1702,7 +1702,7 @@
       "correct": [
         3
       ],
-      "explanation": "A count needs the complete list. Every search returns a fixed top k, so its answer is the size of k (here 5), not the number of circulars. Listing the folder returns every file name at almost no cost in tokens.",
+      "explanation": "A count needs the complete list. Every search returns a fixed top k, so its answer is the size of k (here 5), not the number of circulars. Listing the folder returns every file name in one call.",
       "misconceptions": [
         "Thinks an exact match on the year returns every circular of that year",
         "Raises the cut-off instead of choosing a tool that returns everything",

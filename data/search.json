@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-19T20:39:52Z",
-    "version": "2027.4.0",
-    "commit": "7c46e6f"
+    "at": "2026-12-20T07:09:39Z",
+    "version": "2027.4.1",
+    "commit": "f2656d4"
   },
   "lang": "en",
   "dir": "ltr",
@@ -78,7 +78,7 @@
       "n": 8,
       "session": 1,
       "title": "Graded relevance: each judged page gets a grade from 0 to 3",
-      "text": "More than relevant or not Graded relevance: each judged page gets a grade from 0 to 3 Grade Meaning Judged for \"deadline to withdraw from a course\" 3 The page that answers it Article 25: Withdrawal from a course 2 Answers part of it, or needs another page Circular 2026-031, which amends Article 25 1 On topic, does not answer Article 26: Postponement of study 0 Not relevant, or never judged Article 58: Transfer from another university Write the guideline first. Judges who share one disagree less.",
+      "text": "More than relevant or not Graded relevance: each judged page gets a grade from 0 to 3 Grade Meaning Judged for \"deadline to withdraw from a course\" 3 Answers it, in the query's language Article 25: Withdrawal from a course 2 Answers it in the other language, or states the current version of the rule Circular 2026-031, which amends Article 25 1 On topic, does not answer Article 26: Postponement of study 0 Not relevant, or never judged Article 58: Transfer from another university Write the guideline first. Judges who share one disagree less.",
       "href": "../slides/day1.html#graded-relevance"
     },
     {
@@ -150,7 +150,7 @@
       "n": 16,
       "session": 2,
       "title": "How does search find a word without reading every page?",
-      "text": "Searching by words How does search find a word without reading every page? Term Pages withdraw Article 25, Circular 2026-031, guide/withdrawal postpone Article 26, guide/postponement semester 924 of the 2,617 Public pages An inverted index maps each word to its pages; a query looks up only its words This is lexical search: exact words only, so \"withdrawal\" misses \"withdraw\" Every database has one: SQLite FTS5, PostgreSQL full-text search, OpenSearch",
+      "text": "Searching by words How does search find a word without reading every page? Term Pages withdraw Article 25, Circular 2026-031 postpone Article 26 semester 924 of the 2,617 Public pages An inverted index maps each word to its pages; a query looks up only its words This is lexical search: exact words only, so \"withdrawal\" misses \"withdraw\" Every database has one: SQLite FTS5, PostgreSQL full-text search, OpenSearch",
       "href": "../slides/day1.html#inverted-index"
     },
     {
@@ -159,7 +159,7 @@
       "n": 17,
       "session": 2,
       "title": "BM25 (Best Matching 25) ranks pages by the query's words, weighed three ways",
-      "text": "Weighing words BM25 (Best Matching 25) ranks pages by the query's words, weighed three ways Rarity \"postpone\" in 9 pages weighs far more than \"semester\" in 924. Saturation The tenth \"postpone\" in a page adds little over the third. Length A match in a short page counts more than in a long one. CREATE VIRTUAL TABLE idx USING fts5(id UNINDEXED, text); SELECT id, bm25(idx) FROM idx WHERE idx MATCH '\"withdraw\" OR \"course\" OR \"deadline\"' ORDER BY bm25(idx) LIMIT 10; -- lower is better in FTS5",
+      "text": "Weighing words BM25 (Best Matching 25) ranks pages by the query's words, weighed three ways Rarity \"postpone\" in 1 page weighs far more than \"semester\" in 924. Saturation The tenth \"postpone\" in a page adds little over the third. Length A match in a short page counts more than in a long one. CREATE VIRTUAL TABLE idx USING fts5(id UNINDEXED, text); SELECT id, bm25(idx) FROM idx WHERE idx MATCH '\"withdraw\" OR \"course\" OR \"deadline\"' ORDER BY bm25(idx) LIMIT 10; -- lower is better in FTS5",
       "href": "../slides/day1.html#bm25-intuition"
     },
     {
@@ -177,7 +177,7 @@
       "n": 19,
       "session": 2,
       "title": "Clean the words of both the pages and the query",
-      "text": "The fix Clean the words of both the pages and the query 1 · Normalise remove diacritics and tatweel; unify alif, ya, ta marbuta → 2 · Light stem strip ال, و, ب and common suffixes → 3 · Index these analysed words, not the raw text The classic bug Normalising only one side: every match fails silently. Light, not deep Root stemming merges different meanings; light stemming only trims the ends.",
+      "text": "The fix Clean the words of both the pages and the query 1 · Normalise remove diacritics and tatweel; unify alif, ya, ta marbuta → 2 · Light stem strip ال, و, ب and common suffixes → 3 · Index these analysed words, not the raw text The classic bug Normalising only one side: many matches fail, with no error. Light, not deep Root stemming merges different meanings; light stemming only trims the ends.",
       "href": "../slides/day1.html#normalise-both-sides"
     },
     {
@@ -221,8 +221,8 @@
       "id": "check-normalisation",
       "n": 24,
       "session": 2,
-      "title": "Why did Arabic recall not move?",
-      "text": "Checkpoint Why did Arabic recall not move? The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. What is the most likely cause? BM25 cannot rank Arabic text The Arabic queries are all in dialect Normalisation needs a deep root stemmer to work The queries are not passed through the same normaliser",
+      "title": "Why did Arabic recall fall?",
+      "text": "Checkpoint Why did Arabic recall fall? The retrieval engineer adds the normaliser and the light stemmer to the indexing pipeline and rebuilds the index. Arabic recall at 10 falls from 0.34 to 0.31. What is the most likely cause? BM25 cannot rank Arabic text The Arabic queries are all in dialect Normalisation needs a deep root stemmer to work The queries are not passed through the same normaliser",
       "href": "../slides/day1.html#check-normalisation"
     },
     {
@@ -618,7 +618,7 @@
       "n": 22,
       "session": 2,
       "title": "Which change will answer more table questions?",
-      "text": "Checkpoint Which change will answer more table questions? The assistant uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most? Shrink the windows to 60 words for precision Add a reranker on top of the windows Chunk by semester heading and carry the plan and year into each chunk Add a 20-word overlap between windows",
+      "text": "Checkpoint Which change will answer more table questions? The assistant uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most? Shrink the windows to 60 words for precision Rerank the top 3 windows Chunk by semester heading and carry the plan and year into each chunk Raise the overlap from 20 to 40 words",
       "href": "../slides/day2.html#check-chunking"
     },
     {
@@ -726,7 +726,7 @@
       "n": 34,
       "session": 4,
       "title": "Every chunk inherits its document's classification and allowed roles",
-      "text": "Tag at indexing Every chunk inherits its document's classification and allowed roles Document classification and roles, set by its owner → Pages and chunks inherit the labels → Unlabelled Restricted by default The naive tagger Labels each page from its own text: 7 Restricted pages without their own label came out Public. In Saudi practice Data is classified by its owner under the national Data Classification Policy; personal data, about identifiable people, falls under the Personal Data Protection Law.",
+      "text": "Tag at indexing Every chunk inherits its document's classification and allowed roles Document classification and roles, set by its owner → Pages and chunks inherit the labels → Unlabelled Restricted by default The naive tagger Takes the document's own label and reads a missing one as Public: 7 Restricted pages came out Public. In Saudi practice Data is classified by its owner under the national Data Classification Policy; personal data, about identifiable people, falls under the Personal Data Protection Law.",
       "href": "../slides/day2.html#label-from-document"
     },
     {
@@ -744,7 +744,7 @@
       "n": 36,
       "session": 4,
       "title": "Two tests for one filter",
-      "text": "The leak suite Two tests for one filter Leak tests 12 queries from the student account; fail if any result is Restricted. Utility checks The same queries; fail if a Public page that answers them is missing. Without this, an empty index passes. 0 leak failures after pre-filtering 0 utility failures",
+      "text": "The leak suite Two tests for one filter Leak tests 12 queries from the student account; fail if any result is Restricted. Utility checks The 60 queries of test set v1; fail if the filter lowers recall at 10. Without this, an empty index passes. 0 leak failures after pre-filtering 0 utility failures",
       "href": "../slides/day2.html#leak-and-utility"
     },
     {
@@ -842,8 +842,8 @@
       "id": "three-tools",
       "n": 6,
       "session": 1,
-      "title": "Three tools, each cheapest for one kind of question",
-      "text": "Three ways to search Three tools, each cheapest for one kind of question Tool Returns Best for list_files(folder) file names only what exists, how many keyword_search(query, k) top pages, BM25 normalised codes, circular numbers, names vector_search(query, k) top pages, dense e5 paraphrases, dialect, the other language All three search Public pages only. The Day 2 filter sits inside the tools, so no tool call can reach a Restricted page.",
+      "title": "Three tools, each suited to one kind of question",
+      "text": "Three ways to search Three tools, each suited to one kind of question Tool Returns Best for list_files(folder) file names only what exists, how many keyword_search(query, k) top pages, BM25 normalised codes, circular numbers, names vector_search(query, k) top pages, dense e5 paraphrases, the other language All three search Public pages only. The Day 2 filter sits inside the tools, so no tool call can reach a Restricted page.",
       "href": "../slides/day3.html#three-tools"
     },
     {
@@ -879,7 +879,7 @@
       "n": 10,
       "session": 1,
       "title": "Two ways to count the 2025 circulars",
-      "text": "Judge a choice by its cost and its answer Two ways to count the 2025 circulars Listing for a count File names, one call: the count is exact. Search for a count The top k pages: the count is capped at k, and every page's text is paid for. Takeaway. Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can still answer, at many times the tokens.",
+      "text": "Judge a choice by its cost and its answer Two ways to count the 2025 circulars Listing for a count File names, one call: the count is exact. Search for a count The top k pages: the count is capped at k, and every page's text is paid for. Takeaway. Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can cost fewer tokens and still give the wrong count.",
       "href": "../slides/day3.html#choice-has-a-cost"
     },
     {
@@ -888,7 +888,7 @@
       "n": 11,
       "session": 1,
       "title": "Which tool should the assistant call first?",
-      "text": "Checkpoint Which tool should the assistant call first? A student writes in dialect: \"ابي اعرف وش اسوي اذا مرضت يوم الاختبار\" (what do I do if I am sick on the exam day). Which first call is best? list_files(\"regulations\") keyword_search with the question as written vector_search with the question as written read_file on every article of the examination chapter",
+      "text": "Checkpoint Which tool should the assistant call first? A student asks: \"Is there extra time in exams for students who need it?\" The rule speaks of \"additional examination time\". Which first call is best? list_files(\"regulations\") keyword_search with the question as written vector_search with the question as written read_file on every article of the examination chapter",
       "href": "../slides/day3.html#check-tool-choice"
     },
     {
@@ -1140,7 +1140,7 @@
       "n": 39,
       "session": 4,
       "title": "Which question does the graph answer best?",
-      "text": "Checkpoint Which question does the graph answer best? The assistant has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph? \"Must I pass MTH 112 before PHY 401?\" \"What does the regulation say about appealing a grade?\" \"How many circulars were issued in 2024?\" \"What is the description of CSC 301?\"",
+      "text": "Checkpoint Which question does the graph answer best? The assistant has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph? \"Must I pass PHY 112 before PHY 401?\" \"What does the regulation say about appealing a grade?\" \"How many circulars were issued in 2024?\" \"What is the description of CSC 301?\"",
       "href": "../slides/day3.html#check-graph"
     },
     {
@@ -1239,7 +1239,7 @@
       "n": 8,
       "session": 1,
       "title": "Twenty questions: how many did the model get right?",
-      "text": "Free text-to-SQL · recorded replies Twenty questions: how many did the model get right? 0.60 execution accuracy on 20 questions filter missing 3 renamed programme 2 calendar 1 denominator 1 weighting 1 No query failed to run. All eight wrong answers looked right.",
+      "text": "Free text-to-SQL · recorded replies Twenty questions: how many did the model get right? 0.60 execution accuracy on 20 questions filter missing 3 renamed programme 2 calendar 1 denominator 1 weighting 1 No query failed to run. No error marks the eight wrong answers.",
       "href": "../slides/day4.html#free-sql-results"
     },
     {
@@ -1257,7 +1257,7 @@
       "n": 10,
       "session": 1,
       "title": "What do the free queries read on the way to a count?",
-      "text": "What the query touches What do the free queries read on the way to a count? 12 of 20 read the Restricted students table, to filter by college or programme: gender, nationality and status per person The answer is an aggregate; the query still reads every student's row A model that may write any SQL may also write one that returns rows, not counts In Saudi practice. Student records are personal data under the Personal Data Protection Law; the lab treats the table as Restricted, in line with the national Data Classification Policy.",
+      "text": "What the query touches What do the free queries read on the way to a count? 12 of 20 read the Restricted students table: gender, nationality and status per person The answer is an aggregate; the query still reads every student's row A model that may write any SQL may also write one that returns rows, not counts In Saudi practice. Student records are personal data under the Personal Data Protection Law; the lab treats the table as Restricted, in line with the national Data Classification Policy.",
       "href": "../slides/day4.html#what-sql-reads"
     },
     {

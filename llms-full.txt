@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.4.0"
+version: "2027.4.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -102,8 +102,8 @@ More depth: AE-202, AE-203.
 
 | Grade | Meaning | Judged for "deadline to withdraw from a course" |
 | --- | --- | --- |
-| 3 | The page that answers it | Article 25: Withdrawal from a course |
-| 2 | Answers part of it, or needs another page | Circular 2026-031, which amends Article 25 |
+| 3 | Answers it, in the query's language | Article 25: Withdrawal from a course |
+| 2 | Answers it in the other language, or states the current version of the rule | Circular 2026-031, which amends Article 25 |
 | 1 | On topic, does not answer | Article 26: Postponement of study |
 | 0 | Not relevant, or never judged | Article 58: Transfer from another university |
 
@@ -211,8 +211,8 @@ Course map: Day 1 of 4, session 2 of 4
 
 | Term | Pages |
 | --- | --- |
-| `withdraw` | Article 25, Circular 2026-031, guide/withdrawal |
-| `postpone` | Article 26, guide/postponement |
+| `withdraw` | Article 25, Circular 2026-031 |
+| `postpone` | Article 26 |
 | `semester` | 924 of the 2,617 Public pages |
 
 - An inverted index maps each word to its pages; a query looks up only its words
@@ -223,7 +223,7 @@ Course map: Day 1 of 4, session 2 of 4
 
 *Weighing words*
 
-- **Rarity.** "postpone" in 9 pages weighs far more than "semester" in 924.
+- **Rarity.** "postpone" in 1 page weighs far more than "semester" in 924.
 - **Saturation.** The tenth "postpone" in a page adds little over the third.
 - **Length.** A match in a short page counts more than in a long one.
 
@@ -257,7 +257,7 @@ SELECT id, bm25(idx) FROM idx
 2. **2 · Light stem** strip ال, و, ب and common suffixes
 3. **3 · Index** these analysed words, not the raw text
 
-- **The classic bug.** Normalising only one side: every match fails silently.
+- **The classic bug.** Normalising only one side: many matches fail, with no error.
 - **Light, not deep.** Root stemming merges different meanings; light stemming only trims the ends.
 
 #### [day1#normalisation-gain] How much does cleaning the words bring back?
@@ -320,11 +320,11 @@ A student asks: ماده ما كملتها وش يكتبون بالسجل ("a co
 
 > **What goes wrong.** A rewrite in words the index lacks fails silently.
 
-#### [day1#check-normalisation] Why did Arabic recall not move?
+#### [day1#check-normalisation] Why did Arabic recall fall?
 
 *Checkpoint*
 
-**Question:** The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. What is the most likely cause?
+**Question:** The retrieval engineer adds the normaliser and the light stemmer to the indexing pipeline and rebuilds the index. Arabic recall at 10 falls from 0.34 to 0.31. What is the most likely cause?
 
 - A. BM25 cannot rank Arabic text
 - B. The Arabic queries are all in dialect
@@ -872,9 +872,9 @@ Answerable at 3 on 20 table questions over 30 study plans.
 **Question:** The assistant uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?
 
 - A. Shrink the windows to 60 words for precision
-- B. Add a reranker on top of the windows
+- B. Rerank the top 3 windows
 - C. Chunk by semester heading and carry the plan and year into each chunk
-- D. Add a 20-word overlap between windows
+- D. Raise the overlap from 20 to 40 words
 
 #### [day2#lab-2-2] Two chunkings of the study plans
 
@@ -1023,7 +1023,7 @@ Course map: Day 2 of 4, session 4 of 4
 2. **Pages and chunks** inherit the labels
 3. **Unlabelled** Restricted by default
 
-- **The naive tagger.** Labels each page from its own text: 7 Restricted pages without their own label came out Public.
+- **The naive tagger.** Takes the document's own label and reads a missing one as Public: 7 Restricted pages came out Public.
 - **In Saudi practice.** Data is classified by its owner under the national Data Classification Policy; personal data, about identifiable people, falls under the Personal Data Protection Law.
 
 #### [day2#filter-before-ranking] Remove the Restricted pages after ranking, or before it?
@@ -1042,7 +1042,7 @@ Course map: Day 2 of 4, session 4 of 4
 *The leak suite*
 
 - **Leak tests.** 12 queries from the student account; fail if any result is Restricted.
-- **Utility checks.** The same queries; fail if a Public page that answers them is missing. Without this, an empty index passes.
+- **Utility checks.** The 60 queries of test set v1; fail if the filter lowers recall at 10. Without this, an empty index passes.
 
 - **0** leak failures after pre-filtering
 - **0** utility failures
@@ -1156,7 +1156,7 @@ Course map: Day 3 of 4, session 1 of 4
 - The model reads each result, then calls again or answers; the record is a trace
 - Coding agents work this way over files: list, grep, read
 
-#### [day3#three-tools] Three tools, each cheapest for one kind of question
+#### [day3#three-tools] Three tools, each suited to one kind of question
 
 *Three ways to search*
 
@@ -1164,7 +1164,7 @@ Course map: Day 3 of 4, session 1 of 4
 | --- | --- | --- |
 | `list_files(folder)` | file names only | what exists, how many |
 | `keyword_search(query, k)` | top pages, BM25 normalised | codes, circular numbers, names |
-| `vector_search(query, k)` | top pages, dense e5 | paraphrases, dialect, the other language |
+| `vector_search(query, k)` | top pages, dense e5 | paraphrases, the other language |
 
 > **All three search Public pages only.** The Day 2 filter sits inside the tools, so no tool call can reach a Restricted page.
 
@@ -1225,13 +1225,13 @@ Run by a stand-in: a script that follows rules, not a model.
 - **Listing for a count.** File names, one call: the count is exact.
 - **Search for a count.** The top k pages: the count is capped at k, and every page's text is paid for.
 
-> **Takeaway.** Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can still answer, at many times the tokens.
+> **Takeaway.** Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can cost fewer tokens and still give the wrong count.
 
 #### [day3#check-tool-choice] Which tool should the assistant call first?
 
 *Checkpoint*
 
-**Question:** A student writes in dialect: "ابي اعرف وش اسوي اذا مرضت يوم الاختبار" (what do I do if I am sick on the exam day). Which first call is best?
+**Question:** A student asks: "Is there extra time in exams for students who need it?" The rule speaks of "additional examination time". Which first call is best?
 
 - A. list_files("regulations")
 - B. keyword_search with the question as written
@@ -1586,7 +1586,7 @@ def programmes_including(code: str) -> list[str]:
 
 **Question:** The assistant has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?
 
-- A. "Must I pass MTH 112 before PHY 401?"
+- A. "Must I pass PHY 112 before PHY 401?"
 - B. "What does the regulation say about appealing a grade?"
 - C. "How many circulars were issued in 2024?"
 - D. "What is the description of CSC 301?"
@@ -1712,7 +1712,7 @@ Benchmarks such as BIRD report execution accuracy for the same reason.
 | denominator | 1 |
 | weighting | 1 |
 
-> **No query failed to run.** All eight wrong answers looked right.
+> **No query failed to run.** No error marks the eight wrong answers.
 
 #### [day4#failure-examples] Each wrong query breaks a rule the schema never stated
 
@@ -1729,7 +1729,7 @@ Benchmarks such as BIRD report execution accuracy for the same reason.
 
 *What the query touches*
 
-- 12 of 20 read the Restricted **students** table, to filter by college or programme: gender, nationality and status per person
+- 12 of 20 read the Restricted **students** table: gender, nationality and status per person
 - The answer is an aggregate; the query still reads every student's row
 - A model that may write any SQL may also write one that returns rows, not counts
 

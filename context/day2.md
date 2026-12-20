@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -268,9 +268,9 @@ Answerable at 3 on 20 table questions over 30 study plans.
 **Question:** The assistant uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?
 
 - A. Shrink the windows to 60 words for precision
-- B. Add a reranker on top of the windows
+- B. Rerank the top 3 windows
 - C. Chunk by semester heading and carry the plan and year into each chunk
-- D. Add a 20-word overlap between windows
+- D. Raise the overlap from 20 to 40 words
 
 #### [day2#lab-2-2] Two chunkings of the study plans
 
@@ -419,7 +419,7 @@ Course map: Day 2 of 4, session 4 of 4
 2. **Pages and chunks** inherit the labels
 3. **Unlabelled** Restricted by default
 
-- **The naive tagger.** Labels each page from its own text: 7 Restricted pages without their own label came out Public.
+- **The naive tagger.** Takes the document's own label and reads a missing one as Public: 7 Restricted pages came out Public.
 - **In Saudi practice.** Data is classified by its owner under the national Data Classification Policy; personal data, about identifiable people, falls under the Personal Data Protection Law.
 
 #### [day2#filter-before-ranking] Remove the Restricted pages after ranking, or before it?
@@ -438,7 +438,7 @@ Course map: Day 2 of 4, session 4 of 4
 *The leak suite*
 
 - **Leak tests.** 12 queries from the student account; fail if any result is Restricted.
-- **Utility checks.** The same queries; fail if a Public page that answers them is missing. Without this, an empty index passes.
+- **Utility checks.** The 60 queries of test set v1; fail if the filter lowers recall at 10. Without this, an empty index passes.
 
 - **0** leak failures after pre-filtering
 - **0** utility failures

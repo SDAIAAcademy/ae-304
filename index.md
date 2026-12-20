@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.4.0"
+version: "2027.4.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-304/index.html"
@@ -196,7 +196,7 @@ A measured retrieval layer for the university's assistant, or for a synthetic or
 - [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [OWASP GenAI Security Project: LLM01 Prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [Liu et al.: Lost in the Middle: How Language Models Use Long Contexts (TACL 2024)](https://arxiv.org/abs/2307.03172)
-- [Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation (context recall, faithfulness, answer relevance)](https://arxiv.org/abs/2309.15217)
+- [Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation (faithfulness, answer relevance, context relevance)](https://arxiv.org/abs/2309.15217)
 
 ### Structured data
 
@@ -217,4 +217,4 @@ A measured retrieval layer for the university's assistant, or for a synthetic or
 
 SDAIA Academy · AI Engineering Track · Retrieval and Knowledge Engineering for Language Model Systems
 
-Course version 2027.4.0 · engine 1.1.1 · built 2026-12-19 · commit 7c46e6f
+Course version 2027.4.1 · engine 1.1.2 · built 2026-12-20 · commit f2656d4
