@@ -121,7 +121,7 @@ Each line is a capability; the examples are interchangeable.
 - [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 - [OWASP GenAI Security Project: LLM01 Prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [Liu et al.: Lost in the Middle: How Language Models Use Long Contexts (TACL 2024)](https://arxiv.org/abs/2307.03172)
-- [Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation (context recall, faithfulness, answer relevance)](https://arxiv.org/abs/2309.15217)
+- [Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation (faithfulness, answer relevance, context relevance)](https://arxiv.org/abs/2309.15217)
 
 ### Structured data
 

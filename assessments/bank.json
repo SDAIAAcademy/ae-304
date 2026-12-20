@@ -674,7 +674,7 @@
       "prompt": "Study plans are chunked into fixed windows of 120 words. A plan's table lists 48 courses with their semester and credit hours. Only 5 of 20 table questions, such as the credit hours of the third semester, find the right chunk in the top 3. The failures show each table cut across two or three chunks, with the column headings only in the first. What change most directly addresses this?",
       "options": [
         "Chunk by headings so that each table stays whole under its heading path",
-        "Raise the window to 300 words so that more of each table fits in one chunk",
+        "Raise the window to 150 words so that more of each table fits in one chunk",
         "Add a reranker so that the right chunk moves into the top 3 more often",
         "Overlap the windows by 30 words so that rows near a cut appear in two chunks"
       ],
@@ -739,7 +739,7 @@
         "list_files on the 2025 circulars folder, since a count needs every file"
       ],
       "correct": [3],
-      "explanation": "A count needs the complete list. Every search returns a fixed top k, so its answer is the size of k (here 5), not the number of circulars. Listing the folder returns every file name at almost no cost in tokens.",
+      "explanation": "A count needs the complete list. Every search returns a fixed top k, so its answer is the size of k (here 5), not the number of circulars. Listing the folder returns every file name in one call.",
       "misconceptions": [
         "Thinks an exact match on the year returns every circular of that year",
         "Raises the cut-off instead of choosing a tool that returns everything",

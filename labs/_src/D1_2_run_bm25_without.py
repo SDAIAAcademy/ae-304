@@ -91,7 +91,7 @@ print(U.evaluate(run_raw, QUERIES, QRELS))
 #
 # ✏️ **Exercise** · `normalise(text)`: fold presentation forms with Unicode NFKC, remove the diacritics
 # and the tatweel (U+064B to U+0652, U+0670, U+0640), write أ إ آ ٱ as ا, ى as ي, ة as ه, ؤ as و, ئ as ي,
-# and lower-case. Normalise the pages and the query the same way: one side alone makes it worse.
+# and lower-case. Normalise the pages and the query the same way: with one side alone, words stop matching.
 
 # %%
 def normalise(text: str) -> str:
@@ -255,7 +255,7 @@ except NotImplementedError:
 # ## Checkpoint
 #
 # 1. You normalise the pages but not the queries. What happens to "إختبار" in a query?
-#    <details><summary>Answer</summary>It keeps its hamza and no longer matches the index, which holds "اختبار": recall falls below the raw index.</details>
+#    <details><summary>Answer</summary>It keeps its hamza and no longer matches the index, which holds "اختبار". With the second index of this lab and raw queries, Arabic recall falls to 0.31, below the raw index.</details>
 # 2. Why does normalisation leave English results unchanged here?
 #    <details><summary>Answer</summary>English is already lower-cased by the tokeniser and has no letter variants; only the plural "s" is stripped.</details>
 # 3. Which dialect query still fails, and why will no normaliser fix it?

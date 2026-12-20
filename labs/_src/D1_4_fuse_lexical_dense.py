@@ -7,7 +7,7 @@
 #
 # Day 1 · Session 4 (Hybrid search and reranking) · 25 min.
 #
-# BM25 is good at codes and exact words, dense search at meaning and dialect. You fuse the two rankings,
+# BM25 is good at codes and exact words, dense search at meaning. You fuse the two rankings,
 # rerank the top 30 with a multilingual cross-encoder, and decide whether the gain is worth the latency.
 # The result is the Day 1 results table: ranking metrics by language and 95th-percentile latency per method.
 #

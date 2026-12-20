@@ -99,8 +99,8 @@ U.save_reference("D4_3_cost", COST.to_dict(orient="records"))
 print(COST.to_string(index=False))
 
 # %% [markdown]
-# 🔍 The pages dominate the regulations prompt. Halving k halves most of the cost: what does it do to recall
-# at 5 (Day 1 numbers)?
+# 🔍 The pages dominate the regulations prompt. Halving k halves most of the cost: what does it do to recall?
+# Test set v1 can tell you: score it at the smaller k.
 
 # %% [markdown]
 # ## 2 · Latency by stage, and its tail (7')

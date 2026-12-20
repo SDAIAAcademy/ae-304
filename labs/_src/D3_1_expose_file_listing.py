@@ -8,13 +8,13 @@
 # Day 3 · Session 1 (Search as tools for an agent) · 25 min.
 #
 # Instead of one search before every answer, the regulations assistant can choose: list the files of a
-# folder (cheap, names only), search by keyword, or search by meaning. You write the three tools with
+# folder (names only), search by keyword, or search by meaning. You write the three tools with
 # descriptions that tell a model when to use each, run 15 questions through a small agent loop, and read
 # in the traces which tool it picked, how many calls it made and whether it answered.
 #
 # **The model.** With `OPENROUTER_API_KEY` set, a free hosted model chooses the tools. Without a key (or
 # with `AE304_STANDIN=1`) a scripted stand-in (`assistant_tools.standin_pick`) follows the same loop: it picks
-# the cheapest tool that fits, reads one result and answers. The notebook says which one ran.
+# the tool that fits, reads one result and answers. The notebook says which one ran.
 #
 # **Reference state.** The Public corpus, `data/agent/tool_questions.jsonl` (15 questions, the tool that
 # fits best, the strings a correct answer contains). Nothing from Days 1 and 2 is needed.
@@ -67,7 +67,7 @@ SYSTEM = ("You are the regulations assistant of a public university with six col
 # %%
 def list_files(folder: str) -> list[str]:
     """List the files under a folder of the corpus, such as "circulars/2025", "study-plans/eng" or "guide/ar".
-    Cheapest tool: names only, no text. Use it for questions about what exists or how many."""
+    Returns names only, no text. Use it for questions about what exists or how many."""
     # BEGIN SOLUTION
     folder = folder.strip("/").lower()
     names = sorted(p for p in T.BY_PATH if p.lower().startswith(folder + "/"))
@@ -102,7 +102,7 @@ def keyword_search(query: str, k: int = 5) -> list[dict]:
 
 def vector_search(query: str, k: int = 5) -> list[dict]:
     """Search by meaning (multilingual embeddings). Best for questions in everyday words, paraphrases,
-    dialect, or a question in one language whose answer may be in the other."""
+    or a question in one language whose answer may be in the other."""
     # BEGIN SOLUTION
     qv = U.embed_query(query, "e5")
     if qv is None:
@@ -192,7 +192,7 @@ except NotImplementedError:
 # ## Checkpoint
 #
 # 1. "How many circulars in 2025?" Which tool should run first, and why?
-#    <details><summary>Answer</summary>The listing: names are enough to count, and they cost a fraction of a search result.</details>
+#    <details><summary>Answer</summary>The listing: names are enough to count, and only a listing is complete; a search stops at its top k.</details>
 # 2. The agent always calls the first tool in its list. What do you change?
 #    <details><summary>Answer</summary>The descriptions: say what each tool is for with an example input; then check the trace again.</details>
 # 3. Why keep the trace of every run?

@@ -45,12 +45,12 @@
 
 <section class="slide" data-label="Three tools" id="three-tools" data-lo="LO5">
   <div class="kicker">Three ways to search</div>
-  <h2>Three tools, each cheapest for one kind of question</h2>
+  <h2>Three tools, each suited to one kind of question</h2>
   <table class="t small">
     <tr><th>Tool</th><th>Returns</th><th>Best for</th></tr>
     <tr><td><code>list_files(folder)</code></td><td>file names only</td><td class="frag" data-frag="a">what exists, how many</td></tr>
     <tr><td><code>keyword_search(query, k)</code></td><td>top pages, BM25 normalised</td><td class="frag" data-frag="b">codes, circular numbers, names</td></tr>
-    <tr><td><code>vector_search(query, k)</code></td><td>top pages, dense e5</td><td class="frag" data-frag="c">paraphrases, dialect, the other language</td></tr>
+    <tr><td><code>vector_search(query, k)</code></td><td>top pages, dense e5</td><td class="frag" data-frag="c">paraphrases, the other language</td></tr>
   </table>
   <div class="callout note mt-s frag"><b>All three search Public pages only.</b> The Day 2 filter sits inside the tools, so no tool call can reach a Restricted page.</div>
   <aside class="notes"><p>For each tool ask which questions it suits. Press 1: the listing. Press 2: keyword search. Press 3: vector search. Then ask where the permission filter should live, in the prompt or in the tool. Press 4: in the tool.</p><p>Every tool is the Day 1 or Day 2 code behind a function signature. The tools are those of Lab 3.1. The filter lives in the tool for the reasons of Day 2 Session 4.</p></aside>
@@ -109,24 +109,24 @@ return "step budget spent"</code></pre>
     <div class="card c-teal frag"><h4>Listing for a count</h4><p class="small mb0">File names, one call: the count is exact.</p></div>
     <div class="card c-coral frag"><h4>Search for a count</h4><p class="small mb0">The top k pages: the count is capped at k, and every page's text is paid for.</p></div>
   </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can still answer, at many times the tokens.</div>
-  <aside class="notes"><p>Ask how they would count circulars with vector search. Press 1: the listing. Press 2: the search, which cannot count. Press 3: what to log.</p><p>Vector search cannot count: a top 5 is not a list. This is why "how many" questions went to list_files in the lab.</p></aside>
+  <div class="callout tip mt frag"><b>Takeaway.</b> Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can cost fewer tokens and still give the wrong count.</div>
+  <aside class="notes"><p>Ask how they would count circulars with vector search. Press 1: the listing. Press 2: the search, which cannot count. Press 3: what to log.</p><p>Vector search cannot count: a top 5 is not a list. This is why "how many" questions went to list_files in the lab. They used the most tokens there, about 1,450 a question against about 1,200 for a search: the listing is complete, not cheap.</p></aside>
 </section>
 
 <section class="slide" id="check-tool-choice" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>Which tool should the assistant call first?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A student writes in dialect: "ابي اعرف وش اسوي اذا مرضت يوم الاختبار" (what do I do if I am sick on the exam day). Which first call is best?</p>
+    <p class="lead">A student asks: "Is there extra time in exams for students who need it?" The rule speaks of "additional examination time". Which first call is best?</p>
     <div class="opts">
       <div class="opt" data-why="Lists names when the question needs the content of a rule">list_files("regulations")</div>
-      <div class="opt" data-why="Matches words, and the dialect shares few words with the regulation">keyword_search with the question as written</div>
+      <div class="opt" data-why="Matches words, and the rule uses other words: its top 5 miss the article">keyword_search with the question as written</div>
       <div class="opt" data-ok>vector_search with the question as written</div>
       <div class="opt" data-why="Reads whole files without knowing which one holds the rule">read_file on every article of the examination chapter</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A paraphrase in dialect is what meaning-based search is for. If its top pages miss, the next call can be a keyword search for the term the rule uses.</div>
+    <div class="callout tip why"><b>Why.</b> A paraphrase is what meaning-based search is for: here it puts the right article first. When it misses, the next call can be a keyword search for the rule's own term.</div>
   </div>
-  <aside class="notes"><p>Answer: C. Then ask what the second call should be when vector search misses: a keyword search for "alternative examination" or its Arabic term, which is the agent recovering by itself.</p></aside>
+  <aside class="notes"><p>Answer: C. Then ask what the second call should be when vector search misses: a keyword search for the rule's own term, which is the agent recovering by itself. The question is A13 of Lab 3.1. Do not extend this to dialect: on Day 1 the e5 model behind this tool had a dialect recall of 0.07, against 0.25 for normalised keywords.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
@@ -465,7 +465,7 @@ def programmes_including(code: str) -&gt; list[str]:
   <div class="quiz" data-type="single" data-lo="LO5">
     <p class="lead">The assistant has search tools and a small graph of courses, plans and prerequisites. Which question gains most from the graph?</p>
     <div class="opts">
-      <div class="opt" data-ok>"Must I pass MTH 112 before PHY 401?"</div>
+      <div class="opt" data-ok>"Must I pass PHY 112 before PHY 401?"</div>
       <div class="opt" data-why="Asks for one passage of text, which search finds directly">"What does the regulation say about appealing a grade?"</div>
       <div class="opt" data-why="Asks for a list of files, which listing answers">"How many circulars were issued in 2024?"</div>
       <div class="opt" data-why="Asks for the content of one page found by its code">"What is the description of CSC 301?"</div>

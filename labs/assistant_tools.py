@@ -40,7 +40,7 @@ def _hit(p, n=400):
 
 def list_files(folder: str) -> list[str]:
     """List the files under a folder of the corpus, such as "circulars/2025", "study-plans/eng" or "guide/ar".
-    Cheapest tool: names only, no text. Use it for questions about what exists or how many."""
+    Returns names only, no text. Use it for questions about what exists or how many."""
     folder = folder.strip("/").lower()
     names = sorted(p for p in BY_PATH if p.lower().startswith(folder + "/") or (folder == "" and "/" in p))
     return names[:400] if names else [f"no files under '{folder}'; top folders: " + ", ".join(sorted({p.split('/')[0] for p in BY_PATH}))]
@@ -60,7 +60,7 @@ def keyword_search(query: str, k: int = 5) -> list[dict]:
 
 def vector_search(query: str, k: int = 5) -> list[dict]:
     """Search by meaning (multilingual embeddings). Best for questions in everyday words, paraphrases,
-    dialect, or a question in one language whose answer may be in the other."""
+    or a question in one language whose answer may be in the other."""
     qv = U.embed_query(query, "e5")
     if qv is None:
         return [{"note": "no query vector on this machine: keyword results instead"}] + keyword_search(query, k)
@@ -78,7 +78,7 @@ def hybrid_search(query: str, k: int = 5, chars: int = 400) -> list[dict]:
 # --------------------------------------------------------------------------- stand-in: tool choice (Lab 3.1)
 
 def standin_pick(question: str, history: list) -> dict:
-    """Scripted stand-in for Lab 3.1: choose the cheapest tool that fits, read one result, answer."""
+    """Scripted stand-in for Lab 3.1: choose the tool that fits, read one result, answer."""
     q = question.lower()
     if not history:
         if re.search(r"\bhow many circulars\b", q):

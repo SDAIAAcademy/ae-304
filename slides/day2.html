@@ -10,12 +10,12 @@
   <div class="quiz" data-type="single" data-lo="LO2">
     <p class="lead">A student writes in Gulf dialect, <span class="ar">ابي اجمد الترم</span> ("I want to freeze the term"). BM25 returns nothing about postponing study. The regulation's heading is <span class="ar">تأجيل الدراسة</span>. Which rewrite should the assistant keep?</p>
     <div class="opts">
-      <div class="opt" data-why="Drops the student's words and assumes translation closes a gap that is about vocabulary, not language">Replace the query with its English translation</div>
+      <div class="opt" data-why="Drops the student's words; the gap is vocabulary, not language">Replace the query with its English translation</div>
       <div class="opt" data-ok>Add the regulation's heading to the query and keep the student's words</div>
       <div class="opt" data-why="Trusts a rewrite that sounds right; words the index never holds move nothing">Add a synonym a native speaker suggests, without checking the index</div>
       <div class="opt" data-why="Treats a vocabulary gap as a spelling problem, and analyses one side only">Run a deeper root stemmer on the query only</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A rewrite helps only with words the index holds. Taking them from the corpus's own headings guarantees that, and adding keeps the student's words.</div>
+    <div class="callout tip why"><b>Why.</b> A rewrite helps only with words the index holds, as the corpus's own headings do. Adding keeps the student's words.</div>
   </div>
   <aside class="notes"><p>Answer: B. Ask how they would check it before shipping: count the pages that hold each added word after analysis, as on Day 1's rewrite slide, then measure the dialect slice and the rest of test set v1. The same check applies to rewrites a model proposes.</p></aside>
 </section>
@@ -192,7 +192,7 @@ def wer(ref, out):
     <div class="ev result dim frag"><b>window 2</b>| Prerequisite | ... | UNI 105 | Calculus I | 3 | None | | UNI 106 | Calculus II | 3 | UNI 105 | ...</div>
   </div>
   <div class="callout warn mt frag"><b>What goes wrong.</b> Windows cut tables wherever the count falls. Window 2 has lost its semester, and neither window names the programme: no single chunk says where in which plan a course is taught.</div>
-  <aside class="notes"><p>Read window 1 and point at where it stops, in the middle of a row. Press 1: the next window. Ask: from window 2 alone, in which plan and semester is UNI 106 taught? Press 2: the semester stayed behind in window 1, and neither window names the plan.</p><p>These are the second and third windows of the Accounting plan, cut as in Lab 2.2 step 2: 120 words each, a new one every 100 words, so 20 words are shared (210 chunks over 30 plans). The shared words help a little and make the index about a fifth larger.</p></aside>
+  <aside class="notes"><p>Read window 1 and point at where it stops, in the middle of a row. Press 1: the next window. Ask: from window 2 alone, in which plan and semester is UNI 106 taught? Press 2: the semester stayed behind in window 1, and neither window names the plan.</p><p>These are the second and third windows of the Accounting plan, cut as in Lab 2.2 step 2: 120 words each, a new one every 100 words, so 20 words are shared (210 chunks over 30 plans). The shared words make the index larger (210 chunks against 180) and did not help here: in our check the same windows without overlap answered two more of the 20 table questions.</p></aside>
 </section>
 
 <section class="slide" data-label="Headings" id="chunk-by-heading" data-lo="LO3">
@@ -256,13 +256,13 @@ def wer(ref, out):
     <p class="lead">The assistant uses 120-word windows on the study plans and answers 0.25 of the table questions in the top 3. Which change does the evidence support most?</p>
     <div class="opts">
       <div class="opt" data-why="Treats smaller as more precise; 60-word windows answered 0.05">Shrink the windows to 60 words for precision</div>
-      <div class="opt" data-why="Changes ranking when the needed facts are not together in any chunk">Add a reranker on top of the windows</div>
+      <div class="opt" data-why="Reorders the same three windows, so the share answered in the top 3 cannot change">Rerank the top 3 windows</div>
       <div class="opt" data-ok>Chunk by semester heading and carry the plan and year into each chunk</div>
-      <div class="opt" data-why="Fixes a different problem: overlap repeats text but does not keep a table whole">Add a 20-word overlap between windows</div>
+      <div class="opt" data-why="Repeats more text but still cuts tables; it answered 0.25 again in our check">Raise the overlap from 20 to 40 words</div>
     </div>
     <div class="callout tip why"><b>Why.</b> The answer needs the code, the semester and the plan in one chunk. Heading chunks guarantee that and answered 0.65 in Lab 2.2.</div>
   </div>
-  <aside class="notes"><p>Answer: C. B is attractive after Day 1, but a reranker can only reorder chunks; if no chunk holds the answer, reordering cannot create one.</p></aside>
+  <aside class="notes"><p>Answer: C. B is attractive after Day 1, but reordering three windows does not change which three they are. A reranker over a deeper list is a fair idea: for 16 of the 20 questions some window of the right plan holds the whole answer. It would have to be measured; heading chunks already are.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
@@ -395,10 +395,10 @@ def wer(ref, out):
     <div class="step c-purple frag" data-frag="f3"><b>Unlabelled</b>Restricted by default</div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="card c-coral flat frag"><h4>The naive tagger</h4><p class="small mb0">Labels each page from its own text: 7 Restricted pages without their own label came out Public.</p></div>
+    <div class="card c-coral flat frag"><h4>The naive tagger</h4><p class="small mb0">Takes the document's own label and reads a missing one as Public: 7 Restricted pages came out Public.</p></div>
     <div class="card c-teal flat frag"><h4>In Saudi practice</h4><p class="small mb0">Data is classified by its owner under the national Data Classification Policy; personal data, about identifiable people, falls under the Personal Data Protection Law.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: pages and chunks inherit the labels. Ask what to do with a page that has no label. Press 2: Restricted by default. Press 3: what happened when each page was labelled from its own text. Press 4: who sets the label in Saudi practice.</p><p>The classification levels in the corpus are simplified to Public and Restricted. Name the references for the room and keep the claim at that level; the course cites the policy and the law by their official addresses. Sources: Data Classification Policy; Personal Data Protection Law (see course sources).</p></aside>
+  <aside class="notes"><p>Press 1: pages and chunks inherit the labels. Ask what to do with a page that has no label. Press 2: Restricted by default. Press 3: what happened when a missing label was read as Public; the 7 pages belong to attachments that have only a parent document. Press 4: who sets the label in Saudi practice.</p><p>The classification levels in the corpus are simplified to Public and Restricted. Name the references for the room and keep the claim at that level; the course cites the policy and the law by their official addresses. Sources: Data Classification Policy; Personal Data Protection Law (see course sources).</p></aside>
 </section>
 
 <section class="slide" data-label="Before or after" id="filter-before-ranking" data-lo="LO4">
@@ -418,7 +418,7 @@ def wer(ref, out):
   <h2>Two tests for one filter</h2>
   <div class="cols cols-2">
     <div class="card c-coral frag"><h4>Leak tests</h4><p class="small mb0">12 queries from the student account; fail if any result is Restricted.</p></div>
-    <div class="card c-teal frag"><h4>Utility checks</h4><p class="small mb0">The same queries; fail if a Public page that answers them is missing. Without this, an empty index passes.</p></div>
+    <div class="card c-teal frag"><h4>Utility checks</h4><p class="small mb0">The 60 queries of test set v1; fail if the filter lowers recall at 10. Without this, an empty index passes.</p></div>
   </div>
   <div class="cols cols-2 mt">
     <div class="stat frag" data-frag="s"><div class="big">0</div><div class="lbl">leak failures after pre-filtering</div></div>
@@ -448,7 +448,7 @@ def wer(ref, out):
       <div class="opt" data-ok>Label each chunk from its document, default to Restricted, and rank only the chunks the account may see</div>
       <div class="opt" data-why="Trusts the model to enforce access it has already been given">Tell the model in its instructions not to quote Restricted pages</div>
       <div class="opt" data-why="Leaks nothing but returns too few results, as the 0 to 8 counts showed">Take the top 10 and remove the Restricted ones</div>
-      <div class="opt" data-why="Lets page text decide labels, which missed 7 Restricted pages">Label each page from its own text with a classifier</div>
+      <div class="opt" data-why="Guesses access from the text, when the owner has already set the label">Label each page from its own text with a classifier</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Labels from the owner's document, a safe default, and a filter inside the ranking give no leaks and a full top 10, which the leak and utility suites both confirmed.</div>
   </div>

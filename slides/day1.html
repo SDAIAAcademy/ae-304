@@ -64,8 +64,8 @@
   <h2><dfn>Graded relevance</dfn>: each judged page gets a grade from 0 to 3</h2>
   <table class="t small">
     <tr><th class="num">Grade</th><th>Meaning</th><th>Judged for "deadline to withdraw from a course"</th></tr>
-    <tr><td class="num">3</td><td>The page that answers it</td><td class="frag" data-frag="a">Article 25: Withdrawal from a course</td></tr>
-    <tr><td class="num">2</td><td>Answers part of it, or needs another page</td><td class="frag" data-frag="b">Circular 2026-031, which amends Article 25</td></tr>
+    <tr><td class="num">3</td><td>Answers it, in the query's language</td><td class="frag" data-frag="a">Article 25: Withdrawal from a course</td></tr>
+    <tr><td class="num">2</td><td>Answers it in the other language, or states the current version of the rule</td><td class="frag" data-frag="b">Circular 2026-031, which amends Article 25</td></tr>
     <tr><td class="num">1</td><td>On topic, does not answer</td><td class="frag" data-frag="c">Article 26: Postponement of study</td></tr>
     <tr><td class="num">0</td><td>Not relevant, or never judged</td><td class="frag" data-frag="c">Article 58: Transfer from another university</td></tr>
   </table>
@@ -158,7 +158,7 @@ ndcg = dcg / ideal_dcg   # the same sum over the best possible order</code></pre
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
-  <aside class="notes"><p>This lab is done without AI assistance: the judgements are the participants' own, and the test set is only as good as they are. Walk the room. Usual problems: grading the page by its title without reading it; giving the Arabic and English copies of one page different grades; computing nDCG with the rank starting at 0 (log2(1) is 0, a division by zero). Pairs that disagree by more than one grade should talk it through against the guideline: that is the exercise.</p></aside>
+  <aside class="notes"><p>This lab is done without AI assistance: the judgements are the participants' own, and the test set is only as good as they are. Walk the room. Usual problems: grading the page by its title without reading it; giving the Arabic and English copies of an answering page the same grade, when 3 is only for the query's language; computing nDCG with the rank starting at 0 (log2(1) is 0, a division by zero). Pairs that disagree by more than one grade should talk it through against the guideline: that is the exercise.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->
@@ -170,8 +170,8 @@ ndcg = dcg / ideal_dcg   # the same sum over the best possible order</code></pre
   <div class="cols cols-2">
     <table class="t small frag" data-frag="a">
       <tr><th>Term</th><th>Pages</th></tr>
-      <tr><td><code>withdraw</code></td><td>Article 25, Circular 2026-031, guide/withdrawal</td></tr>
-      <tr><td><code>postpone</code></td><td>Article 26, guide/postponement</td></tr>
+      <tr><td><code>withdraw</code></td><td>Article 25, Circular 2026-031</td></tr>
+      <tr><td><code>postpone</code></td><td>Article 26</td></tr>
       <tr><td><code>semester</code></td><td>924 of the 2,617 Public pages</td></tr>
     </table>
     <ul class="bullets small">
@@ -187,7 +187,7 @@ ndcg = dcg / ideal_dcg   # the same sum over the best possible order</code></pre
   <div class="kicker">Weighing words</div>
   <h2><dfn>BM25</dfn> (Best Matching 25) ranks pages by the query's words, weighed three ways</h2>
   <div class="cols cols-3">
-    <div class="card c-teal frag"><h4>Rarity</h4><p class="small mb0">"postpone" in 9 pages weighs far more than "semester" in 924.</p></div>
+    <div class="card c-teal frag"><h4>Rarity</h4><p class="small mb0">"postpone" in 1 page weighs far more than "semester" in 924.</p></div>
     <div class="card c-cyan frag"><h4>Saturation</h4><p class="small mb0">The tenth "postpone" in a page adds little over the third.</p></div>
     <div class="card c-purple frag"><h4>Length</h4><p class="small mb0">A match in a short page counts more than in a long one.</p></div>
   </div>
@@ -224,10 +224,10 @@ SELECT id, bm25(idx) FROM idx
     <div class="step c-purple frag" data-frag="f3"><b>3 · Index</b>these analysed words, not the raw text</div>
   </div>
   <div class="cols cols-2 mt">
-    <div class="card c-coral flat frag"><h4>The classic bug</h4><p class="small mb0">Normalising only one side: every match fails silently.</p></div>
+    <div class="card c-coral flat frag"><h4>The classic bug</h4><p class="small mb0">Normalising only one side: many matches fail, with no error.</p></div>
     <div class="card c-teal flat frag"><h4>Light, not deep</h4><p class="small mb0">Root stemming merges different meanings; light stemming only trims the ends.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: one spelling for each letter. Press 2: trim the common prefixes and suffixes. Press 3: index the result. Press 4: the classic bug, cleaning only one side. Press 5: why light stemming and not roots.</p><p>Tools for production: CAMeL Tools and PyArabic both ship normalisers and morphological analysers. In the lab you write a dozen lines yourself so you know what each rule does; the stretch gives the title its own column and weight.</p></aside>
+  <aside class="notes"><p>Press 1: one spelling for each letter. Press 2: trim the common prefixes and suffixes. Press 3: index the result. Press 4: the classic bug, cleaning only one side. Press 5: why light stemming and not roots.</p><p>Tools for production: CAMeL Tools and PyArabic both ship normalisers; CAMeL Tools adds a morphological analyser. In the lab you write a dozen lines yourself so you know what each rule does; the stretch gives the title its own column and weight.</p></aside>
 </section>
 
 <section class="slide" data-label="The gain" id="normalisation-gain" data-lo="LO2">
@@ -303,16 +303,16 @@ SELECT id, bm25(idx) FROM idx
 
 <section class="slide" id="check-normalisation" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
-  <h2>Why did Arabic recall not move?</h2>
+  <h2>Why did Arabic recall fall?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">The retrieval engineer adds a normaliser to the indexing pipeline and rebuilds the index. Arabic recall at 10 stays at 0.34. What is the most likely cause?</p>
+    <p class="lead">The retrieval engineer adds the normaliser and the light stemmer to the indexing pipeline and rebuilds the index. Arabic recall at 10 falls from 0.34 to 0.31. What is the most likely cause?</p>
     <div class="opts">
       <div class="opt" data-why="Blames the ranking function for what is a mismatch between query and index text">BM25 cannot rank Arabic text</div>
       <div class="opt" data-why="Assumes dialect explains all of Arabic, when dialect is only 10 of the 30 Arabic queries">The Arabic queries are all in dialect</div>
       <div class="opt" data-why="Confuses normalising with stemming; the spelling variants alone move recall">Normalisation needs a deep root stemmer to work</div>
       <div class="opt" data-ok>The queries are not passed through the same normaliser</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> An analysed index holds <span class="ar">الاولي</span>; a raw query asks for <span class="ar">الأولى</span>. The same analyser must run on both sides, or nothing matches.</div>
+    <div class="callout tip why"><b>Why.</b> An analysed index holds <span class="ar">الاولي</span>; a raw query asks for <span class="ar">الأولى</span>. The same analyser must run on both sides, or such words never match.</div>
   </div>
   <aside class="notes"><p>Answer: D. This is the most common bug of the lab; ask anyone who hit it to say how they found it (printing the analysed query next to the analysed page).</p></aside>
 </section>
@@ -440,7 +440,7 @@ model.encode("passage: " + page_text)</code></pre>
       <tr><td>Exact p95</td><td class="num frag" data-frag="c">1.15 ms</td><td class="num frag" data-frag="c">1.29 ms</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Read the two boxes. Ask for two guesses: how many of the exact top 10 does HNSW still return, and how much time does it save on 2,617 pages? Press 1: the share of the exact top 10 it keeps. Press 2: the sizes. Press 3: the times.</p><p>At 3,000 pages exact search is already fast; the point is what you give up at a million. With efSearch 32 e5's overlap was 0.897; at 64 it is 0.922. That knob trades recall for time. Tools: FAISS in the lab; pgvector, Qdrant and LanceDB offer the same index types. Memory is usually the first limit on modest hardware: the lab's stretch stores the vectors in eight bits (scalar quantisation), an option most vector databases offer.</p></aside>
+  <aside class="notes"><p>Read the two boxes. Ask for two guesses: how many of the exact top 10 does HNSW still return, and how much time does it save on 2,617 pages? Press 1: the share of the exact top 10 it keeps. Press 2: the sizes. Press 3: the times.</p><p>At 3,000 pages exact search is already fast; the point is what you give up at a million. With efSearch 32 e5's overlap was 0.897; at 64 it is 0.922. That knob trades recall for time. Tools: FAISS in the lab; pgvector and Qdrant offer HNSW too; LanceDB offers it inside the partitions of an inverted file (IVF) index. Memory is usually the first limit on modest hardware: the lab's stretch stores the vectors in eight bits (scalar quantisation), an option most vector databases offer.</p></aside>
 </section>
 
 <section class="slide" id="check-embedding-choice" data-lo="LO2">

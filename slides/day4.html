@@ -75,7 +75,7 @@ TABLE terms (term_id VARCHAR, academic_year VARCHAR, semester BIGINT,
       <div class="row"><span>weighting</span><div class="bar c-amber frag" data-frag="b" style="--w:20%"></div><span class="val frag" data-frag="b">1</span></div>
     </div>
   </div>
-  <div class="callout warn mt-s frag"><b>No query failed to run.</b> All eight wrong answers looked right.</div>
+  <div class="callout warn mt-s frag"><b>No query failed to run.</b> No error marks the eight wrong answers.</div>
   <aside class="notes"><p>Ask for a guess. Press 1: 12 of 20. Press 2: the eight failures by kind. Ask how many of them raised an error. Press 3: none.</p><p>Figures from Lab 4.1. No working model key was available when the course was built, so these are recorded replies written to show typical model mistakes (data/reference/standin_sql.json); with a key the notebook asks the model and the numbers will move. The kinds of failure are the stable lesson.</p></aside>
 </section>
 
@@ -96,7 +96,7 @@ TABLE terms (term_id VARCHAR, academic_year VARCHAR, semester BIGINT,
   <div class="kicker">What the query touches</div>
   <h2>What do the free queries read on the way to a count?</h2>
   <ul class="bullets">
-    <li class="frag">12 of 20 read the Restricted <b>students</b> table, to filter by college or programme: gender, nationality and status per person</li>
+    <li class="frag">12 of 20 read the Restricted <b>students</b> table: gender, nationality and status per person</li>
     <li class="frag">The answer is an aggregate; the query still reads every student's row</li>
     <li class="frag">A model that may write any SQL may also write one that returns rows, not counts</li>
   </ul>
@@ -276,7 +276,7 @@ WHERE term IN ('2025-1')
     <tr><td>Semantic layer, metric catalog</td><td class="num frag" data-frag="b">1,080</td><td class="num frag" data-frag="b">1,087</td><td class="num frag" data-frag="b">60</td></tr>
   </table>
   <p class="small mt-s frag">The pages dominate a regulations question; the catalog dominates a statistics one. Cost is these counts times your provider's prices.</p>
-  <aside class="notes"><p>Ask which pipeline sends most. Press 1: the regulations question, with its five pages. Press 2: the two statistics designs. Press 3: what fills each prompt, and how tokens become cost.</p><p>Figures from Lab 4.3, where you set the prices; on a free model the cost is zero. Token counts are estimates (four characters per token) and the schema prompt here is the bare schema, without the example rows of Lab 4.1. The semantic layer costs more input than free SQL: governance is paid in prompt tokens, and it is cheap next to a wrong number. Halving k on the regulations prompt halves most of its cost; Day 1's recall at 5 says what it costs in quality.</p></aside>
+  <aside class="notes"><p>Ask which pipeline sends most. Press 1: the regulations question, with its five pages. Press 2: the two statistics designs. Press 3: what fills each prompt, and how tokens become cost.</p><p>Figures from Lab 4.3, where you set the prices; on a free model the cost is zero. Token counts are estimates (about four Latin or two and a half Arabic letters per token) and the schema prompt here is the bare schema, without the example rows of Lab 4.1. The semantic layer costs more input than free SQL: governance is paid in prompt tokens, and it is cheap next to a wrong number. Halving k on the regulations prompt halves most of its cost; recall on test set v1 at the smaller k says what it costs in quality.</p></aside>
 </section>
 
 <section class="slide" data-label="By stage" id="latency-by-stage" data-lo="LO2">
@@ -408,7 +408,7 @@ WHERE term IN ('2025-1')
     <tr class="frag" data-frag="c"><td><dfn>Answer relevance</dfn></td><td>Does the answer address the question asked?</td><td>generation</td><td>the prompt, or the question's rewrite</td></tr>
   </table>
   <div class="callout tip mt-s frag"><b>Read context recall first.</b> While it is low, fix the retriever, not the model: the answering page reached the model in only 3 of our 20 failures before the re-parse, 9 after.</div>
-  <aside class="notes"><p>Press 1: did the context hold the evidence? Press 2: does the answer keep to the context? Press 3: does it answer the question? Ask which one to read first. Press 4: context recall, and why.</p><p>In Lab 4.4, faithfulness would say nothing about the failures where the model never read the evidence. These three scores are the usual names for the same split (Es et al., RAGAS, in the course sources). Context recall compares the context with a reference: here, whether the answering page was in the top 5. Faithfulness and answer relevance judge the answer, often with a second model as judge, which is itself a measurement to check on a sample. The order is the ladder's: a faithful answer from a context without the evidence is an honest "I could not find it", as on the checkpoint that follows.</p></aside>
+  <aside class="notes"><p>Press 1: did the context hold the evidence? Press 2: does the answer keep to the context? Press 3: does it answer the question? Ask which one to read first. Press 4: context recall, and why.</p><p>In Lab 4.4, faithfulness would say nothing about the failures where the model never read the evidence. Faithfulness and answer relevance are defined in Es et al. (RAGAS, in the course sources), next to context relevance: how much of the context is needed. Context recall compares the context with a reference: here, whether the answering page was in the top 5. Faithfulness and answer relevance judge the answer, often with a second model as judge, which is itself a measurement to check on a sample. The order is the ladder's: a faithful answer from a context without the evidence is an honest "I could not find it", as on the checkpoint that follows.</p></aside>
 </section>
 
 <section class="slide" data-label="Capstone" id="diagnosis-in-the-capstone" data-lo="LO3 LO2">

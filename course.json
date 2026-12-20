@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-304",
   "code": "AE-304",
-  "version": "2027.4.0",
+  "version": "2027.4.1",
   "lang": "en",
   "title": {
     "en": "Retrieval and Knowledge Engineering for Language Model Systems",
@@ -948,7 +948,7 @@
           "url": "https://arxiv.org/abs/2307.03172"
         },
         {
-          "title": "Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation (context recall, faithfulness, answer relevance)",
+          "title": "Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation (faithfulness, answer relevance, context relevance)",
           "url": "https://arxiv.org/abs/2309.15217"
         }
       ]

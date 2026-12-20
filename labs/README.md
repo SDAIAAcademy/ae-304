@@ -75,7 +75,7 @@ Synthetic and deterministic (seed 304), dated **1 November 2026** (the labs' "to
 
 | Data | Folder | Contents |
 |---|---|---|
-| Corpus | `data/corpus/` | 2,977 pages of 2,075 documents in Arabic and English: the Undergraduate Study and Examinations Regulation (30 articles), 295 circular pages from 2023 to 2026 that amend it, 521 course pages, study plans of 30 programmes, college handbooks, service guides, news, and staff-only pages |
+| Corpus | `data/corpus/` | 2,977 pages of 2,075 documents in Arabic and English: the Undergraduate Study and Examinations Regulation (96 articles), 295 circular pages from 2023 to 2026, 33 of which amend an article, 521 course pages, study plans of 30 programmes, college handbooks, service guides, news, and staff-only pages |
 | Test set | `data/testset/v1/` | 60 queries (30 English, 30 Arabic of which 10 in Gulf dialect), graded judgements 0 to 3, and judging pools |
 | Vectors | `data/vectors/` | both embedding models over every page (16-bit), the test-set and lab queries, a 300-page sample |
 | Study plans | `data/plans/` | one Markdown plan per programme and 20 table questions (Lab 2.2) |

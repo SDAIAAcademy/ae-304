@@ -155,7 +155,7 @@ print(TABLE)
 U.check(TABLE.loc["parsing", "after"] == 0 if "parsing" in TABLE.index else True, "no failure is left in parsing after the re-parse")
 
 # %% [markdown]
-# 🔍 The fixed parsing failures did not all become passes: some moved down the ladder to ranking or
+# 🔍 The fixed parsing failures did not all become passes: some moved down the ladder to retrieval or
 # generation. That is progress, and it is the reason to attribute again after every fix.
 
 # %% [markdown]

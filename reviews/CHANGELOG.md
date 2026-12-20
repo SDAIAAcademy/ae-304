@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.4.1 (2026-12-20)
+
+- Corrected (day 1): `graded-relevance` and the notes of `lab-1-1` use the grading guideline of Lab 1.1. `inverted-index` and `bm25-intuition` give the corpus's real pages and counts. Normalising one side makes many matches fail, not all: Arabic recall falls from 0.34 to 0.31 (`normalise-both-sides`, `check-normalisation`, Lab 1.2). The notes on PyArabic and LanceDB follow their documentation.
+- Corrected (day 2): the naive tagger reads a missing label as Public, it does not read page text (`label-from-document`, `check-permissions`). The utility check uses the 60 queries of test set v1 (`leak-and-utility`). Shared words between windows did not help (`fixed-windows-cut-tables`). Lab 2.3 states the measured overlap of the copies.
+- Corrected (day 3): a file listing is complete, not cheap (`three-tools`, `choice-has-a-cost`, Lab 3.1, `re-lo5-count-tool`). Dialect is no longer named as a strength of `vector_search`, because e5 scored below keywords on it; `check-tool-choice` now asks a paraphrase question of Lab 3.1. `check-graph` uses a real chain (PHY 112). Lab 3.4 says why search breaks on chains.
+- Corrected (day 4): `free-sql-results`, `what-sql-reads`, the notes of `tokens-per-question` and `context-recall-first`, and the text of Labs 4.1 to 4.4, now match the lab output. The RAGAS source line names the scores the paper defines.
+- Corrected: `labs/README.md` gives 96 articles, and 33 circular pages that amend one.
+- Reworded: two weak options of `check-chunking` and one of `re-lo3-tables-cut`, so that only the key is right. `review-day1` is shorter, so that it fits once answered. All keys are unchanged.
+
 ## 2027.4.0 (2026-12-19)
 
 - Pacing: content now appears step by step, and the notes say what each press shows and what to ask before it. Headings that gave an answer away are now questions or neutral, and the finding comes last.

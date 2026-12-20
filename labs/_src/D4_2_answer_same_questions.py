@@ -15,7 +15,7 @@
 #
 # **The model.** With a key, a free hosted model writes the metric request (JSON). Without one, the notebook
 # replays recorded stand-in requests (`data/reference/standin_semantic.json`), written by the course author,
-# with two of the mistakes a model makes. The notebook says which one ran.
+# with one of the mistakes a model makes. The notebook says which one ran.
 #
 # **Reference state.** The warehouse, `data/semantic/` (views and catalog), the 20 questions, and the
 # Lab 4.1 result on the same questions (`data/reference/D4_1_results.json`) if you did not run Lab 4.1.
@@ -250,8 +250,8 @@ print(MEMO)
 # %% [markdown]
 # ## ✱ Stretch · Small cells
 #
-# Group `enrolled_students` in 2025-1 by programme and gender. Suppress any count below `CAT["small_cell"]`
-# before it leaves the layer: a cell of three students can identify them.
+# Group `enrolled_students` in 2025-1, for the Arts college (`ART`), by programme, gender and nationality.
+# Suppress any count below `CAT["small_cell"]` before it leaves the layer: a cell of three students can identify them.
 
 # %%
 try:

@@ -147,7 +147,7 @@ print(len(VALID), "of", len(CHUNKS), "chunks valid on", U.TODAY)
 # ## 4 · Near-duplicates by shingles (5')
 #
 # The copies circulated to the colleges repeat the text with a new number and a "copied to" line. Their
-# word 5-gram sets (shingles) overlap almost completely. Keep the earliest document, drop the copies:
+# word 5-gram sets (shingles) overlap by 0.62 to 0.71. Keep the earliest document, drop the copies:
 # they push other results out of the top 5.
 #
 # ✏️ **Exercise** · `jaccard(a, b)` on 5-word shingles of the normalised text, then `dedupe(ids)` keeps,
