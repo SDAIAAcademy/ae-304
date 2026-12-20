@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+The public text promises only what the course has. No lab, data, checkpoint or answer key changed.
+
+- Changed: "guided pre-work" had no material behind it. The README now has a short section "Before Day 1" with the topics to revise and the practice questions as a self-check, and the format line says so.
+
 ## 2027.4.1 (2026-12-20)
 
 - Corrected (day 1): `graded-relevance` and the notes of `lab-1-1` use the grading guideline of Lab 1.1. `inverted-index` and `bm25-intuition` give the corpus's real pages and counts. Normalising one side makes many matches fail, not all: Arabic recall falls from 0.34 to 0.31 (`normalise-both-sides`, `check-normalisation`, Lab 1.2). The notes on PyArabic and LanceDB follow their documentation.
