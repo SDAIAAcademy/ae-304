@@ -9,7 +9,7 @@ Build and measure the retrieval layer of a language model system: search, corpus
 
 Participants build and measure the retrieval layer of a language model system for a fictional university: bilingual regulations, study plans with tables, scanned Arabic circulars and an enrolment statistics warehouse. Starting from a graded test set, they build lexical, dense, hybrid and reranked search with Arabic normalisation, parse and chunk documents by structure, filter by date and role, give an agent search tools and a small knowledge graph, assemble the context the model reads, and answer statistical questions through a semantic layer instead of free text-to-SQL.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1
 
 **Course page:** https://sdaiaacademy.github.io/ae-304/
 <!-- /academy:title -->

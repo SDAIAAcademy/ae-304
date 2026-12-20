@@ -5,6 +5,7 @@
 The public text promises only what the course has. No lab, data, checkpoint or answer key changed.
 
 - Changed: "guided pre-work" had no material behind it. The README now has a short section "Before Day 1" with the topics to revise and the practice questions as a self-check, and the format line says so.
+- Removed: the "tracked follow-up task" in the format line, which the course describes nowhere.
 
 ## 2027.4.1 (2026-12-20)
 
