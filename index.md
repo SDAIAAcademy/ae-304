@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.4.1"
+version: "2027.5.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-304/index.html"
@@ -19,7 +19,7 @@ Participants build and measure the retrieval layer of a language model system fo
 
 **Who it is for:** Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1
 
 ## The case study
 
@@ -217,4 +217,4 @@ A measured retrieval layer for the university's assistant, or for a synthetic or
 
 SDAIA Academy · AI Engineering Track · Retrieval and Knowledge Engineering for Language Model Systems
 
-Course version 2027.4.1 · engine 1.1.2 · built 2026-12-20 · commit f2656d4
+Course version 2027.5.0 · engine 1.1.2 · built 2026-12-20 · commit 614d4e8

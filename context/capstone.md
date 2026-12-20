@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.4.1"
+version: "2027.5.0"
 deck: "capstone"
 day: 5
 language: "en"
