@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:39:32Z",
-    "version": "2027.5.0",
-    "commit": "614d4e8"
+    "at": "2026-12-22T12:35:06Z",
+    "version": "2027.6.0",
+    "commit": "fe4ba1c"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1563,7 +1563,7 @@
       "n": 3,
       "session": 0,
       "title": "The rubric",
-      "text": "How presentations are scored The rubric Retrieval quality and test set 25% Corpus preparation 20% Access and freshness tests 20% Agentic or structured-data component 20% Reproducibility 15% Show results from at least two measured runs. A claim without a number is a plan, not a result.",
+      "text": "How presentations are scored The rubric Retrieval quality and test set 25% Corpus preparation 20% Access and freshness tests 20% Agentic or structured-data component 20% Reproducibility 15% Show results from at least two measured runs. A claim without a number is a plan, not a result. The result. The repository is 75%, the live defence 25%. To pass: 70% overall, with at least 60% on this rubric.",
       "href": "../slides/capstone.html#rubric"
     },
     {
@@ -1617,7 +1617,7 @@
       "n": 9,
       "session": 0,
       "title": "Keep going",
-      "text": "After the course Keep going Your project stays yours: keep it reproducible and add the next improvement you named today",
+      "text": "After the course Keep going Your project stays yours: keep it reproducible Follow-up task, within four weeks: make the improvement you named today, and run your test set before and after it Send the trainer the link to your repository: both runs by language in the README, and one sentence on what the change costs",
       "href": "../slides/capstone.html#what-next"
     },
     {

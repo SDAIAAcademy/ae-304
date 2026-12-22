@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:39:32Z",
-    "version": "2027.5.0",
-    "commit": "614d4e8"
+    "at": "2026-12-22T12:35:06Z",
+    "version": "2027.6.0",
+    "commit": "fe4ba1c"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 180,
-    "words": 12466,
+    "words": 12522,
     "notes": 158,
     "notes_ratio": 0.88,
     "activities": 19,
@@ -20,7 +20,7 @@
     "components": {
       "cards": 71,
       "pills": 0,
-      "callouts": 68,
+      "callouts": 69,
       "tables": 34,
       "code": 15,
       "tokens": 0,
@@ -42,7 +42,7 @@
       "columns": 74,
       "images": 0,
       "drawings": 16,
-      "fragments": 567
+      "fragments": 569
     },
     "minutes": 800
   },
@@ -881,7 +881,7 @@
       "label": "Capstone",
       "title": "Capstone project presentations",
       "slides": 10,
-      "words": 275,
+      "words": 331,
       "notes": 8,
       "notes_ratio": 0.8,
       "activities": 0,
@@ -890,7 +890,7 @@
       "components": {
         "cards": 6,
         "pills": 0,
-        "callouts": 2,
+        "callouts": 3,
         "tables": 1,
         "code": 0,
         "tokens": 0,
@@ -912,7 +912,7 @@
         "columns": 2,
         "images": 0,
         "drawings": 0,
-        "fragments": 7
+        "fragments": 9
       },
       "minutes": null,
       "sessions": []

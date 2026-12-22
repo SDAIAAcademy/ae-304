@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.5.0"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -2140,6 +2140,8 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 
 > **Show results from at least two measured runs.** A claim without a number is a plan, not a result.
 
+> **The result.** The repository is 75%, the live defence 25%. To pass: 70% overall, with at least 60% on this rubric.
+
 #### [capstone#format] 8 minutes to present, 4 to answer
 
 *Format*
@@ -2189,7 +2191,9 @@ Rehearse once, record a backup, try the demo on this screen.
 
 *After the course*
 
-- **Your project stays yours:** keep it reproducible and add the next improvement you named today
+- **Your project stays yours:** keep it reproducible
+- **Follow-up task, within four weeks:** make the improvement you named today, and run your test set before and after it
+- **Send the trainer** the link to your repository: both runs by language in the README, and one sentence on what the change costs
 
 #### [capstone#thanks] Thank you
 
