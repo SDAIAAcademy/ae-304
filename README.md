@@ -9,7 +9,7 @@ Build and measure the retrieval layer of a language model system: search, corpus
 
 Participants build and measure the retrieval layer of a language model system for a fictional university: bilingual regulations, study plans with tables, scanned Arabic circulars and an enrolment statistics warehouse. Starting from a graded test set, they build lexical, dense, hybrid and reranked search with Arabic normalisation, parse and chunk documents by structure, filter by date and role, give an agent search tools and a small knowledge graph, assemble the context the model reads, and answer statistical questions through a semantic layer instead of free text-to-SQL.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 **Course page:** https://sdaiaacademy.github.io/ae-304/
 <!-- /academy:title -->
@@ -73,6 +73,10 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 A measured retrieval layer for the university's assistant, or for a synthetic or public corpus the participant brings, submitted as a public repository whose README reports metrics by language, leak and staleness tests, latency and cost per question, then an eight-minute defence and four minutes of questions
 
 **Submission:** a public repository link. Its README reports, for the participant's retrieval layer, the ranking metrics by language and query type on a versioned test set, the leak and staleness test results, the 95th-percentile latency by stage and the cost per question, with the code, the test set and the run files committed. Then an eight-minute defence that runs one query live and explains one failure by component, and four minutes of questions.
+
+**Assessment.** The capstone repository, scored on the five-criterion rubric: 75%. The live defence of one design decision, in which the participant runs the test set on queries the assessor adds and explains one ranking: 25%. Passing takes 70% overall, with at least 60% on the capstone rubric.
+
+**Follow-up task.** Within four weeks of the capstone day, make the improvement you named in your defence and run your test set before and after it. Send the trainer the link to your repository, with the metrics by language from both runs in the README and one sentence on what the change costs in latency or in money per question.
 
 ## Prerequisites
 

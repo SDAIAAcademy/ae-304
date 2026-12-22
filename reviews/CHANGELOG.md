@@ -1,5 +1,13 @@
 # Changes
 
+## 2027.6.0 (2026-12-22)
+
+No lab, data, checkpoint or answer key changed.
+
+- Added: the README and the rubric slide of the capstone deck state the marks (repository 75%, live defence 25%) and the pass rule (70% overall, with at least 60% on the capstone rubric).
+- Added: a tracked follow-up task, in the README and on the closing slide: make the improvement named in the defence, run the test set before and after it, and send the trainer the link within four weeks of the capstone day. The format line names the task again.
+- Added (notes of `chunking-results`, Day 2): what happens with windows of 300 words, which the lab does not try, and why the recommendation stands.
+
 ## 2027.5.0 (2026-12-20)
 
 The public text promises only what the course has. No lab, data, checkpoint or answer key changed.
