@@ -59,7 +59,7 @@ Free models change often. If the default disappears, pick another free model wit
 | 3 | Search as tools for an agent | [`D3_1_expose_file_listing.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_1_expose_file_listing.ipynb) | tool calling, or the stand-in |
 | 3 | Multi-step questions | [`D3_2_compare_single_shot.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_2_compare_single_shot.ipynb) | the next search, or the stand-in |
 | 3 | Assembling the context | [`D3_3_assemble_context.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_assemble_context.ipynb) | a cited answer, or the stand-in reader |
-| 3 | Knowledge built ahead: graphs and compiled pages | [`D3_4_build_small_graph.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb) | tool calling, or the stand-in |
+| 3 | Graphs and compiled pages | [`D3_4_build_small_graph.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb) | tool calling, or the stand-in |
 | 4 | Questions over a warehouse | [`D4_1_run_free_text.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_1_run_free_text.ipynb) | SQL, or recorded replies |
 | 4 | Semantic layers and validated SQL | [`D4_2_answer_same_questions.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_2_answer_same_questions.ipynb) | a metric request, or recorded replies |
 | 4 | Cost, latency and freshness | [`D4_3_measure_cost_per.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_3_measure_cost_per.ipynb) | none |

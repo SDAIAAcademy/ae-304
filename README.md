@@ -32,7 +32,7 @@ Participants build and measure the retrieval layer of a language model system fo
 |---|---|---|---|
 | Day 1 | Measure and search | Retrieval is measured on its own; Lexical search and Arabic text; Dense retrieval and embedding choice; Hybrid search and reranking | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Prepare the corpus | Parsing is a separate problem; Chunking by structure; Dates, versions and duplicates; Permissions in the index | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Agentic search and knowledge | Search as tools for an agent; Multi-step questions; Assembling the context; Knowledge built ahead: graphs and compiled pages | [`slides/day3.html`](slides/day3.html) |
+| Day 3 | Agentic search and knowledge | Search as tools for an agent; Multi-step questions; Assembling the context; Graphs and compiled pages | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Structured data and diagnosis | Questions over a warehouse; Semantic layers and validated SQL; Cost, latency and freshness; Diagnosing failures by component | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->

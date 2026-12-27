@@ -5,7 +5,7 @@
 # %% [markdown]
 # # Lab 3.4 · A course graph and a compiled page
 #
-# Day 3 · Session 4 (Knowledge built ahead: graphs and compiled pages) · 25 min.
+# Day 3 · Session 4 (Graphs and compiled pages) · 25 min.
 #
 # Two kinds of question defeat a single search. "Which courses must I pass before PHY 401?" is a chain that
 # runs through four or five course pages. "What rules about the final examination must a student know?" is

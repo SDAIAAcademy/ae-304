@@ -556,7 +556,7 @@
           }
         },
         {
-          "title": "Knowledge built ahead: graphs and compiled pages",
+          "title": "Graphs and compiled pages",
           "summary": "A small graph for facts that are links, and a page of claims checked against its sources, both measured against search",
           "outcomes": [
             "Build a small course graph and query it with tools",
