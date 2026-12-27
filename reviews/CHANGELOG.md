@@ -1,5 +1,15 @@
 # Changes
 
+## 2027.7.0 (2026-12-27)
+
+Course outcomes, hours, slide ids, checkpoints and existing questions are unchanged.
+
+- Added (day 3, session 4): compiled pages, in four slides: `compiled-page`, `claim-with-source`, `claims-go-stale`, `compiled-or-search`. The session is now "Knowledge built ahead: graphs and compiled pages".
+- Changed: Lab 3.4 is "A course graph and a compiled page", still 25 minutes. The graph part is shorter: participants write the prerequisite edges and one tool, and the rest is supplied. They then write `check_claims` and compare the page with search and with sending every source. The page and its planted faults were written by the author (`labs/data/compiled/`). The graph's results are the same.
+- Added (day 2, session 1): `chart-without-text` and `three-routes-to-a-chart`, on answers that are pictures. They give no figures, because the course has not measured the routes.
+- Added: practice questions `re-lo3-chart-route`, `re-lo4-compiled-access`, `re-lo5-compiled-stale`, `re-lo5-compiled-or-search`; the term "compiled page"; seven sources.
+- Shortened, to make room: four slides of day 2 and ten of day 3. No slide was removed.
+
 ## 2027.6.1 (2026-12-24)
 
 No outcome, slide id, lab, data or question changed.

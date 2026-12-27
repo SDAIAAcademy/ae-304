@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-304",
   "code": "AE-304",
-  "version": "2027.6.1",
+  "version": "2027.7.0",
   "lang": "en",
   "title": {
     "en": "Retrieval and Knowledge Engineering for Language Model Systems",
@@ -262,11 +262,12 @@
       "sessions": [
         {
           "title": "Parsing is a separate problem",
-          "summary": "Score parsers apart from retrieval: word error rate and table cells by page type, and a rule that routes each page to the parser that reads it",
+          "summary": "Score parsers apart from retrieval, by word error rate and table cells per page type; route each page to the parser that reads it; three routes for a chart",
           "outcomes": [
             "Score parsed text against reference text with a word error rate",
             "Score tables cell by cell",
-            "Route pages to a parser by page type"
+            "Route pages to a parser by page type",
+            "Choose how to index a chart or a page image"
           ],
           "lo": [
             "LO3"
@@ -555,45 +556,45 @@
           }
         },
         {
-          "title": "Knowledge graphs for linked facts",
-          "summary": "A small graph for facts that are links, queried with tools, measured against search",
+          "title": "Knowledge built ahead: graphs and compiled pages",
+          "summary": "A small graph for facts that are links, and a page of claims checked against its sources, both measured against search",
           "outcomes": [
-            "Build a graph of courses, prerequisites and rules from extracted facts",
-            "Expose graph queries as tools",
-            "Compare relationship answers with and without the graph"
+            "Build a small course graph and query it with tools",
+            "Compare relationship answers with and without the graph",
+            "Check a compiled page against its sources, and decide when plain search is better"
           ],
           "lo": [
             "LO5"
           ],
           "lab": {
             "id": "3.4",
-            "title": "A graph of courses, prerequisites and rules",
+            "title": "A course graph and a compiled page",
             "minutes": 25,
-            "summary": "Build a small graph of courses, prerequisites, programmes and each college's transfer rule, expose three graph queries as tools, and answer ten relationship questions with search only and with the graph.",
+            "summary": "Complete a small course graph and answer ten relationship questions with and without it. Then check every claim of a compiled page against its sources, rebuild what a circular changed, and compare the page with search and with sending all the sources.",
             "href": "D3_4_build_small_graph.ipynb",
             "steps": [
               {
-                "text": "Nodes and edges from the extraction",
-                "minutes": 7
+                "text": "Prerequisite edges in the course graph",
+                "minutes": 5
               },
               {
-                "text": "Three graph queries as tools",
-                "minutes": 7
-              },
-              {
-                "text": "Ten questions without the graph",
+                "text": "One graph query as a tool",
                 "minutes": 4
               },
               {
-                "text": "The same ten with the graph",
-                "minutes": 4
-              },
-              {
-                "text": "Accuracy, calls and tokens",
+                "text": "Ten questions, with and without the graph",
                 "minutes": 3
+              },
+              {
+                "text": "Check every claim of a compiled page",
+                "minutes": 7
+              },
+              {
+                "text": "A circular changes: rebuild and compare",
+                "minutes": 6
               }
             ],
-            "stretch": "A rule edge: transfer requirements"
+            "stretch": "A rule edge for transfer requirements; with a key, compile the page with a model"
           }
         }
       ]
@@ -950,6 +951,34 @@
         {
           "title": "Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation (faithfulness, answer relevance, context relevance)",
           "url": "https://arxiv.org/abs/2309.15217"
+        },
+        {
+          "title": "Edge et al.: From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+          "url": "https://arxiv.org/abs/2404.16130"
+        },
+        {
+          "title": "LLM Wiki: the pattern of pages that a model keeps up to date (a personal note, not a standard)",
+          "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f"
+        },
+        {
+          "title": "Single-Round Vector RAG vs an LLM-Compiled Wiki: a preregistered comparison on 24 papers and 13 questions",
+          "url": "https://arxiv.org/abs/2605.18490"
+        },
+        {
+          "title": "WiCER: Wiki-memory Compile, Evaluate, Refine (facts lost when a model compiles pages)",
+          "url": "https://arxiv.org/abs/2605.07068"
+        },
+        {
+          "title": "Gao et al.: Enabling Large Language Models to Generate Text with Citations (EMNLP 2023)",
+          "url": "https://arxiv.org/abs/2305.14627"
+        },
+        {
+          "title": "Faysse et al.: ColPali: Efficient Document Retrieval with Vision Language Models (ICLR 2025)",
+          "url": "https://arxiv.org/abs/2407.01449"
+        },
+        {
+          "title": "Comparison of Text-Based and Image-Based Retrieval in Multimodal RAG Systems (40 questions)",
+          "url": "https://arxiv.org/abs/2511.16654"
         }
       ]
     },
@@ -1054,6 +1083,7 @@
     "distractor",
     "knowledge graph",
     "edge",
+    "compiled page|compiled pages",
     "free text-to-SQL|text-to-SQL",
     "schema",
     "execution accuracy",

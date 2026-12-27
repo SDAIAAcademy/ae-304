@@ -32,7 +32,7 @@ Participants build and measure the retrieval layer of a language model system fo
 |---|---|---|---|
 | Day 1 | Measure and search | Retrieval is measured on its own; Lexical search and Arabic text; Dense retrieval and embedding choice; Hybrid search and reranking | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Prepare the corpus | Parsing is a separate problem; Chunking by structure; Dates, versions and duplicates; Permissions in the index | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Agentic search and knowledge | Search as tools for an agent; Multi-step questions; Assembling the context; Knowledge graphs for linked facts | [`slides/day3.html`](slides/day3.html) |
+| Day 3 | Agentic search and knowledge | Search as tools for an agent; Multi-step questions; Assembling the context; Knowledge built ahead: graphs and compiled pages | [`slides/day3.html`](slides/day3.html) |
 | Day 4 | Structured data and diagnosis | Questions over a warehouse; Semantic layers and validated SQL; Cost, latency and freshness; Diagnosing failures by component | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone project presentations |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
@@ -61,7 +61,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 3.1 | Day 3 · Session 1 | Three search tools and a traced agent | [`D3_1_expose_file_listing.ipynb`](labs/D3_1_expose_file_listing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_1_expose_file_listing.ipynb) |
 | 3.2 | Day 3 · Session 2 | Single-shot against iterative search | [`D3_2_compare_single_shot.ipynb`](labs/D3_2_compare_single_shot.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_2_compare_single_shot.ipynb) |
 | 3.3 | Day 3 · Session 3 | Where the evidence sits in the context | [`D3_3_assemble_context.ipynb`](labs/D3_3_assemble_context.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_assemble_context.ipynb) |
-| 3.4 | Day 3 · Session 4 | A graph of courses, prerequisites and rules | [`D3_4_build_small_graph.ipynb`](labs/D3_4_build_small_graph.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb) |
+| 3.4 | Day 3 · Session 4 | A course graph and a compiled page | [`D3_4_build_small_graph.ipynb`](labs/D3_4_build_small_graph.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb) |
 | 4.1 | Day 4 · Session 1 | Free text-to-SQL on 20 statistical questions | [`D4_1_run_free_text.ipynb`](labs/D4_1_run_free_text.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_1_run_free_text.ipynb) |
 | 4.2 | Day 4 · Session 2 | Governed metrics and validated SQL | [`D4_2_answer_same_questions.ipynb`](labs/D4_2_answer_same_questions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_2_answer_same_questions.ipynb) |
 | 4.3 | Day 4 · Session 3 | Cost per question, tail latency and re-index time | [`D4_3_measure_cost_per.ipynb`](labs/D4_3_measure_cost_per.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_3_measure_cost_per.ipynb) |
@@ -131,6 +131,13 @@ Each line is a capability; the examples are interchangeable.
 - [OWASP GenAI Security Project: LLM01 Prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [Liu et al.: Lost in the Middle: How Language Models Use Long Contexts (TACL 2024)](https://arxiv.org/abs/2307.03172)
 - [Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation (faithfulness, answer relevance, context relevance)](https://arxiv.org/abs/2309.15217)
+- [Edge et al.: From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://arxiv.org/abs/2404.16130)
+- [LLM Wiki: the pattern of pages that a model keeps up to date (a personal note, not a standard)](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
+- [Single-Round Vector RAG vs an LLM-Compiled Wiki: a preregistered comparison on 24 papers and 13 questions](https://arxiv.org/abs/2605.18490)
+- [WiCER: Wiki-memory Compile, Evaluate, Refine (facts lost when a model compiles pages)](https://arxiv.org/abs/2605.07068)
+- [Gao et al.: Enabling Large Language Models to Generate Text with Citations (EMNLP 2023)](https://arxiv.org/abs/2305.14627)
+- [Faysse et al.: ColPali: Efficient Document Retrieval with Vision Language Models (ICLR 2025)](https://arxiv.org/abs/2407.01449)
+- [Comparison of Text-Based and Image-Based Retrieval in Multimodal RAG Systems (40 questions)](https://arxiv.org/abs/2511.16654)
 
 ### Structured data
 
