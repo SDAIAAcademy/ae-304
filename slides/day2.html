@@ -43,7 +43,7 @@
   <div class="kicker">Two families of parser</div>
   <h2>A <dfn data-term="text layer|text-layer">text-layer</dfn> parser reads what the PDF stores; a <dfn>layout-aware</dfn> one reads the page</h2>
   <div class="cols cols-2">
-    <div class="card c-coral frag"><h4>Parser A · text layer</h4><p class="small mb0">Fast and cheap. Reads the characters the PDF holds, in the order it holds them. A scan holds no characters; Arabic may come out in the wrong letter shapes and in reversed order.</p></div>
+    <div class="card c-coral frag"><h4>Parser A · text layer</h4><p class="small mb0">Fast and cheap. Reads the stored characters in their stored order. A scan holds none; Arabic may come out in wrong letter shapes, reversed.</p></div>
     <div class="card c-teal frag"><h4>Parser B · layout-aware</h4><p class="small mb0">Slower. Recognises text from the image and finds table structure. Makes its own errors: similar letters confused.</p></div>
   </div>
   <p class="small mt frag">Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructured, Tesseract and open document vision models for layout and recognition.</p>
@@ -54,10 +54,10 @@
   <div class="kicker">Inside the layout-aware family</div>
   <h2>A small parsing model or a general vision model: score both on your pages</h2>
   <div class="cols cols-2">
-    <div class="card c-teal frag"><h4>Small specialised parsing model</h4><p class="small mb0">Trained only to read documents: layout, reading order, table structure, characters. Runs on modest hardware and costs little per page. Weak on layouts it never saw.</p></div>
-    <div class="card c-purple frag"><h4>General vision model</h4><p class="small mb0">Reads the page image and follows an instruction, such as "return this table as Markdown". Flexible on odd layouts. Costs more per page and can write fluent text that is not on the page.</p></div>
+    <div class="card c-teal frag"><h4>Small specialised parsing model</h4><p class="small mb0">Trained only to read documents. Runs on modest hardware and costs little per page. Weak on layouts it never saw.</p></div>
+    <div class="card c-purple frag"><h4>General vision model</h4><p class="small mb0">Follows an instruction, such as "return this table as Markdown". Flexible on odd layouts. Costs more and can write fluent text that is not on the page.</p></div>
   </div>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> A misread letter looks like a mistake. An invented word looks like text. Only a score against reference pages, by page type, shows which one you have.</div>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> A misread letter looks like a mistake; an invented word looks like text. Only a score against reference pages shows which one you have.</div>
   <aside class="notes"><p>Press 1: the small specialised model. Press 2: the general model. Ask how you would catch a fluent sentence that is not on the page. Press 3: only with a score against reference pages.</p><p>No benchmark numbers on purpose: these models change every few months, and a leaderboard rarely includes scanned Arabic circulars. The method is the lab's: the same 30 pages, word error rate and table cells by page type, then a routing rule. A common result is a cascade: the specialised model for most pages, the general model only for the pages it scores badly on. For Arabic, check right-to-left reading order and digits in tables first.</p></aside>
 </section>
 
@@ -108,8 +108,8 @@ def wer(ref, out):
   <h2>A table is right only when each cell is in its row and column</h2>
   <ul class="bullets">
     <li class="frag">Compare the parsed table with the reference <b>cell by cell</b>: same row, same column, same text</li>
-    <li class="frag">Text can be perfect and the table worthless: "3" and "IND 212" on one line do not say which course they belong to</li>
-    <li class="frag">Study plans are mostly tables: a question like "how many credit hours is CSC 301" lives in one cell</li>
+    <li class="frag">Text can be perfect and the table worthless: "3" and "IND 212" belong to which course?</li>
+    <li class="frag">Study plans are mostly tables: "how many credit hours is CSC 301" lives in one cell</li>
   </ul>
   <div class="callout tip mt frag"><b>Takeaway.</b> Report text and table scores separately. A parser can win one and lose the other.</div>
   <aside class="notes"><p>Press 1: how a table is compared. Ask for a line of a study plan whose words are all right and that still tells a student nothing. Press 2: an example. Press 3: why it matters for study plans. Press 4: report the two scores apart.</p><p>Parser A scored 0.000 on cells even on digital pages, because it drops the pipes: the words are there, the structure is gone. Parser B scored 0.998 on digital tables and 0.944 on scanned ones.</p></aside>
@@ -148,6 +148,41 @@ def wer(ref, out):
     </table>
   </div>
   <aside class="notes"><p>Ask the room for a rule that a program can apply before reading the page. Press 1: no usable text layer. Press 2: a table. Press 3: everything else. Press 4: the rule scored, with the quality of B and 4 pages saved.</p><p>The routing rule is the LO3 recommendation in miniature: it keeps B's quality and saves its cost on the pages where A is good enough. On this corpus that is only 4 pages of 30; on a corpus of born-digital English it would be most of them. The rule is measured, not assumed.</p></aside>
+</section>
+
+<section class="slide" data-label="A chart" id="chart-without-text" data-lo="LO3">
+  <div class="kicker">Answers in pictures</div>
+  <h2>When is the library quietest? What does each parser write down?</h2>
+  <div class="cols cols-2">
+    <div class="card flat">
+      <h4>Library seats in use, by hour</h4>
+      <svg viewBox="0 0 320 170" role="img" aria-label="A bar chart in an invented leaflet: library seats in use at 8, 10, 12, 14, 16 and 18. The bar at 16 is the shortest." style="width:100%;max-height:230px">
+        <title>Library seats in use, by hour</title>
+        <g fill="var(--teal)"><rect x="20" y="85" width="32" height="55"/><rect x="68" y="45" width="32" height="95"/><rect x="116" y="20" width="32" height="120"/><rect x="164" y="50" width="32" height="90"/><rect x="212" y="108" width="32" height="32"/><rect x="260" y="72" width="32" height="68"/></g>
+        <line x1="10" y1="140" x2="305" y2="140" stroke="currentColor" stroke-width="1.5"/>
+        <g fill="currentColor" font-size="15" text-anchor="middle"><text x="36" y="160">8</text><text x="84" y="160">10</text><text x="132" y="160">12</text><text x="180" y="160">14</text><text x="228" y="160">16</text><text x="276" y="160">18</text></g>
+      </svg>
+    </div>
+    <div class="stack">
+      <div class="card c-coral frag"><h4>Parser A · text layer</h4><p class="small mb0">The title, if it is stored as text.</p></div>
+      <div class="card c-teal frag"><h4>Parser B · layout-aware</h4><p class="small mb0">The title and loose numbers: 8 10 12 14 16 18.</p></div>
+    </div>
+  </div>
+  <div class="callout warn mt-s frag"><b>What goes wrong.</b> Search may find the title. The bar heights are in no index, so no answer can quote them.</div>
+  <aside class="notes"><p>Let the room read the chart: the quietest hour is 16. Ask what each of the two parsers would write down. Press 1: the text-layer parser. Press 2: the layout-aware parser. Press 3: what is lost.</p><p>The leaflet is invented for this slide; the 30 pages of Lab 2.1 have no charts. Some layout-aware tools can also describe pictures or read simple charts when that option is on, which is the first route on the next slide. Ask which of their own documents answer in a chart, a map or a diagram.</p></aside>
+</section>
+
+<section class="slide" data-label="Three routes" id="three-routes-to-a-chart" data-lo="LO3">
+  <div class="kicker">Index the picture, or read it</div>
+  <h2>Three routes to an answer that is a picture</h2>
+  <table class="t small">
+    <tr><th>Route</th><th>Finds the page?</th><th>Gives the value?</th></tr>
+    <tr><td><b>Describe</b> the chart, index the text</td><td class="frag" data-frag="a">Yes, by its words</td><td class="frag" data-frag="a">If the describing model read it correctly</td></tr>
+    <tr><td><b>Embed</b> the page image</td><td class="frag" data-frag="b">Yes, by vector</td><td class="frag" data-frag="b">No</td></tr>
+    <tr><td><b>Send</b> the image to a vision model</td><td class="frag" data-frag="c">No</td><td class="frag" data-frag="c">Yes, but each question pays to read the image</td></tr>
+  </table>
+  <div class="callout tip mt frag"><b>Rule.</b> Find with a description or a page vector; read with the image. Score each route on your own pages, Arabic apart.</div>
+  <aside class="notes"><p>Take one row at a time and ask both questions before the press: would it find the leaflet, and would it give the quietest hour? Press 1: a description. A description holds the value only if the model that wrote it read the chart correctly. Press 2: a page vector, from a model made for page images. It finds the page and holds no text to quote. Press 3: the image itself: something else must find it first. Press 4: how they combine.</p><p>A description is made once, when the page is indexed, and a wrong value in it is served to everyone until someone checks it. An image is read again for each question. There are no figures here on purpose: this course has not measured the three routes. Published results favour page-image vectors over text pipelines (ColPali, 2024) and over image summaries (a 2025 comparison on 40 questions about financial reports), but neither tells you about scanned Arabic pages. How a vision model sees an image, and what its tokens cost, is in AE-408. Links are in the course sources.</p></aside>
 </section>
 
 <section class="slide" id="check-parser-choice" data-lo="LO3">
@@ -191,7 +226,7 @@ def wer(ref, out):
     <div class="ev result"><b>window 1</b>... ### Year 2 · Semester 3 | Code | Course | Credit hours | Prerequisite | ... | ACC 212 | Zakat and Tax | 3 | ACC 101 | | UNI 105</div>
     <div class="ev result dim frag"><b>window 2</b>| Prerequisite | ... | UNI 105 | Calculus I | 3 | None | | UNI 106 | Calculus II | 3 | UNI 105 | ...</div>
   </div>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> Windows cut tables wherever the count falls. Window 2 has lost its semester, and neither window names the programme: no single chunk says where in which plan a course is taught.</div>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> Windows cut tables wherever the count falls. Window 2 has lost its semester, and neither window names the programme.</div>
   <aside class="notes"><p>Read window 1 and point at where it stops, in the middle of a row. Press 1: the next window. Ask: from window 2 alone, in which plan and semester is UNI 106 taught? Press 2: the semester stayed behind in window 1, and neither window names the plan.</p><p>These are the second and third windows of the Accounting plan, cut as in Lab 2.2 step 2: 120 words each, a new one every 100 words, so 20 words are shared (210 chunks over 30 plans). The shared words make the index larger (210 chunks against 180) and did not help here: in our check the same windows without overlap answered two more of the 20 table questions.</p></aside>
 </section>
 

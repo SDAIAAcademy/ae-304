@@ -35,9 +35,9 @@
       <div class="ev final frag" data-frag="b"><b>final</b>The count and the circular numbers</div>
     </div>
     <ul class="bullets small">
-      <li class="frag">Yesterday the pipeline searched once; today a loop calls search tools: <dfn>agentic search</dfn></li>
-      <li class="frag">The model reads each result, then calls again or answers; the record is a <dfn data-term="trace|traced|tracing">trace</dfn></li>
-      <li class="frag">Coding agents work this way over files: list, grep, read</li>
+      <li class="frag">Not one search but a loop that calls search tools: <dfn>agentic search</dfn></li>
+      <li class="frag">It reads each result, then calls again or answers; the record is a <dfn data-term="trace|traced|tracing">trace</dfn></li>
+      <li class="frag">Coding agents search files this way</li>
     </ul>
   </div>
   <aside class="notes"><p>Read the recap line, then the question, and ask which search would count circulars. Press 1: the model asks for a listing, and gets it. Press 2: the answer. Press 3: the change from yesterday, and its name. Press 4: the record on the left is a trace. Press 5: where else this pattern runs.</p><p>This trace is question A01 of Lab 3.1. The point of the course's framing: retrieval for agents is the same engineering as yesterday, plus a decision about which tool to call. Sources: Anthropic, Effective context engineering for AI agents (see course sources).</p></aside>
@@ -52,20 +52,20 @@
     <tr><td><code>keyword_search(query, k)</code></td><td>top pages, BM25 normalised</td><td class="frag" data-frag="b">codes, circular numbers, names</td></tr>
     <tr><td><code>vector_search(query, k)</code></td><td>top pages, dense e5</td><td class="frag" data-frag="c">paraphrases, the other language</td></tr>
   </table>
-  <div class="callout note mt-s frag"><b>All three search Public pages only.</b> The Day 2 filter sits inside the tools, so no tool call can reach a Restricted page.</div>
+  <div class="callout note mt-s frag"><b>All three search Public pages only.</b> The Day 2 filter sits inside the tools, so no call can reach a Restricted page.</div>
   <aside class="notes"><p>For each tool ask which questions it suits. Press 1: the listing. Press 2: keyword search. Press 3: vector search. Then ask where the permission filter should live, in the prompt or in the tool. Press 4: in the tool.</p><p>Every tool is the Day 1 or Day 2 code behind a function signature. The tools are those of Lab 3.1. The filter lives in the tool for the reasons of Day 2 Session 4.</p></aside>
 </section>
 
 <section class="slide" data-label="Descriptions" id="tool-descriptions" data-lo="LO5">
   <div class="kicker">The description is the interface</div>
-  <h2>A tool description tells the model when to call it, not only what it does</h2>
+  <h2>A tool description says when to call it, not only what it does</h2>
   <pre class="code s" data-file="assistant_tools.py"><code class="language-python">def keyword_search(query: str, k: int = 5) -&gt; list[dict]:
     """Keyword search (BM25, Arabic normalised). Best for exact
     words: course codes such as "CSC 301", circular numbers such
     as "2025-118", article numbers and names. English or Arabic."""</code></pre>
   <ul class="bullets small mt-s">
-    <li class="frag">The docstring becomes the description the model reads</li>
-    <li class="frag">Examples of when to use it beat a list of features</li>
+    <li class="frag">The model reads the docstring</li>
+    <li class="frag">Examples of use beat a list of features</li>
     <li class="frag">A misleading description changes the choices</li>
   </ul>
   <aside class="notes"><p>These lines are all the model knows about the function. Press 1: where the description comes from. Press 2: what to write in it. Ask what a wrong description would do. Press 3: the choices change.</p><p>The schema is generated from the signature and the docstring by U.tool_schema, so the description cannot drift from the code. With a live model, the stretch is the most instructive five minutes of the day: swap the descriptions of keyword and vector search and rerun.</p></aside>
@@ -106,10 +106,10 @@ return "step budget spent"</code></pre>
   <div class="kicker">Judge a choice by its cost and its answer</div>
   <h2>Two ways to count the 2025 circulars</h2>
   <div class="cols cols-2">
-    <div class="card c-teal frag"><h4>Listing for a count</h4><p class="small mb0">File names, one call: the count is exact.</p></div>
-    <div class="card c-coral frag"><h4>Search for a count</h4><p class="small mb0">The top k pages: the count is capped at k, and every page's text is paid for.</p></div>
+    <div class="card c-teal frag"><h4>Listing for a count</h4><p class="small mb0">One call: the count is exact.</p></div>
+    <div class="card c-coral frag"><h4>Search for a count</h4><p class="small mb0">The count is capped at k, and every page is paid for.</p></div>
   </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can cost fewer tokens and still give the wrong count.</div>
+  <div class="callout tip mt frag"><b>Takeaway.</b> Log the tool, the calls and the tokens. A wrong tool can cost fewer tokens and still miscount.</div>
   <aside class="notes"><p>Ask how they would count circulars with vector search. Press 1: the listing. Press 2: the search, which cannot count. Press 3: what to log.</p><p>Vector search cannot count: a top 5 is not a list. This is why "how many" questions went to list_files in the lab. They used the most tokens there, about 1,450 a question against about 1,200 for a search: the listing is complete, not cheap.</p></aside>
 </section>
 
@@ -146,7 +146,7 @@ return "step budget spent"</code></pre>
     <div class="arrow frag" data-frag="f3">→</div>
     <div class="step c-purple frag" data-frag="f3"><b>Hop 2</b>that college's handbook: at least 4.00 out of 5.00</div>
   </div>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> One search for the whole question returns the course page and some other college's transfer rule, and the answer quotes the wrong GPA.</div>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> One search returns the course page and another college's rule, and the answer quotes the wrong GPA.</div>
   <aside class="notes"><p>Ask what the first search should look for. Press 1: the course page, which names the college. Press 2: the college's handbook holds the rule. Press 3: what one search returns.</p><p>Question M01 of Lab 3.2. The single search for it returned the Sciences handbook (2.75) first; a model reading that top 5 can answer with the wrong college's number.</p></aside>
 </section>
 
@@ -273,10 +273,10 @@ while True:
     <tr><th>Part of the context</th><th>What the stand-in reads</th></tr>
     <tr><td>First 600 estimated tokens</td><td class="frag" data-frag="a">every word</td></tr>
     <tr><td>Last 300 estimated tokens</td><td class="frag" data-frag="a">every word</td></tr>
-    <tr><td>Everything between</td><td class="frag" data-frag="b">the title and the first 20 words of each passage</td></tr>
-    <tr><td>Its choice</td><td class="frag" data-frag="c">the earliest passage within 80% of the best word match</td></tr>
+    <tr><td>Everything between</td><td class="frag" data-frag="b">each title and first 20 words</td></tr>
+    <tr><td>Its choice</td><td class="frag" data-frag="c">the earliest passage within 80% of the best match</td></tr>
   </table>
-  <div class="callout tip mt-s frag"><b>What we may claim.</b> The lab shows the method of measuring position. With a key, the same cells measure your model.</div>
+  <div class="callout tip mt-s frag"><b>What we may claim.</b> The lab shows how to measure position. With a key, it measures your model.</div>
   <aside class="notes"><p>Ask how much of each part the script must read to give the curve they just saw. Press 1: it reads the start and the end in full. Press 2: it skims the middle. Press 3: how it chooses. Press 4: what the lab may claim.</p><p>The stand-in is in labs/assistant_tools.py (standin_reader), with its rules in the docstring. Its curve has the published shape because it was written to have it: that is a demonstration, not evidence. Ask a participant with a working key to run step 2 live and put their curve beside this one in the debrief.</p></aside>
 </section>
 
@@ -394,7 +394,7 @@ while True:
     <li class="frag" data-frag="a">"How many courses list CSC 201 as a prerequisite?"</li>
     <li class="frag" data-frag="a">"Which study plans include DSC 223?"</li>
   </ul>
-  <div class="callout note mt frag"><b>The shape of the answer.</b> A chain or a set gathered from many pages, not one page. Search finds pages one at a time; a <dfn>knowledge graph</dfn> stores the links themselves.</div>
+  <div class="callout note mt frag"><b>The shape of the answer.</b> A chain or a set from many pages. Search finds pages; a <dfn>knowledge graph</dfn> stores the links.</div>
   <aside class="notes"><p>Ask how many searches the first question needs. Press 1: two more of the same kind. Press 2: what their answers have in common.</p><p>The three kinds are the question kinds of Lab 3.4 (all prerequisites, dependants, plans that include a course) plus "must I pass X before Y". The first one needs one search per link in the chain, and you do not know the length in advance.</p></aside>
 </section>
 
@@ -407,13 +407,13 @@ while True:
       <div class="arrow frag" data-frag="a">↓</div>
       <div class="step c-cyan frag" data-frag="a"><b>requires</b>its direct prerequisites</div>
       <div class="arrow frag" data-frag="b">↓</div>
-      <div class="step c-purple frag" data-frag="b"><b>requires</b>theirs, on down the chain to UNI 105</div>
+      <div class="step c-purple frag" data-frag="b"><b>requires</b>theirs, to UNI 105</div>
     </div>
     <ul class="bullets small">
-      <li class="frag" data-frag="c"><b>Nodes</b> are the things; <dfn data-term="edge">edges</dfn> are the links between them, taken from the pages and plans</li>
-      <li class="frag" data-frag="c">Three kinds: <code>requires</code> (course to prerequisite), <code>includes</code> (programme to course), <code>in</code> (programme to college)</li>
-      <li class="frag" data-frag="d">Each college node carries a rule: the GPA its transfer rule requires</li>
-      <li class="frag" data-frag="e">NetworkX in memory; Neo4j or a SQL table of edges at scale</li>
+      <li class="frag" data-frag="c"><b>Nodes</b> are things; <dfn data-term="edge">edges</dfn> are the links between them</li>
+      <li class="frag" data-frag="c">Three kinds: <code>requires</code> (course to course), <code>includes</code> (programme to course), <code>in</code> (to college)</li>
+      <li class="frag" data-frag="d">A college node carries its transfer GPA</li>
+      <li class="frag" data-frag="e">NetworkX in memory; Neo4j or SQL at scale</li>
     </ul>
   </div>
   <aside class="notes"><p>Ask what PHY 401 requires, and what those courses require. Press 1: its direct prerequisites. Press 2: theirs, down the chain. Press 3: nodes, edges and their three kinds. Press 4: a rule stored on a node. Press 5: where to keep such a graph.</p><p>In Lab 3.4 the links are already extracted (labs/data/graph). Building the graph is the cheap part. Extracting the edges reliably is the expensive part, which is why the lab supplies the extraction. In production, check extracted edges against the source pages as you would any parse.</p></aside>
@@ -421,17 +421,16 @@ while True:
 
 <section class="slide" data-label="Graph tools" id="graph-queries-as-tools" data-lo="LO5">
   <div class="kicker">Graph tools</div>
-  <h2>Expose graph queries as tools, so the agent asks for a chain, not a page</h2>
+  <h2>Ask for a chain, not a page</h2>
   <pre class="code s" data-file="Lab 3.4 · three tools"><code class="language-python">def prerequisites_of(code: str, transitive: bool = True) -&gt; list[str]:
-    """Prerequisites of a course from the course graph: direct ones,
-    or all of them when transitive is true."""
+    """Prerequisites of a course: direct ones, or all of them."""
 
 def dependants_of(code: str) -&gt; list[str]:
-    """Courses that list this course as a direct prerequisite."""
+    """Courses that list this one as a direct prerequisite."""
 
 def programmes_including(code: str) -&gt; list[str]:
-    """Programmes whose study plan includes the course."""</code></pre>
-  <aside class="notes"><p>From Lab 3.4 step 2. Ask which tool answers each of the three questions that opened the session. The same rule as Session 1: the docstring is the description. A tool that runs a fixed query is safer than letting a model write graph queries, for the same reason Day 4 prefers reviewed definitions to SQL a model writes.</p></aside>
+    """Programmes whose plan includes the course."""</code></pre>
+  <aside class="notes"><p>From Lab 3.4 step 2, where the docstrings are a little longer; participants write the first tool. Ask which tool answers each of the three questions that opened the session. The same rule as Session 1: the docstring is the description. A tool that runs a fixed query is safer than letting a model write graph queries, for the same reason Day 4 prefers reviewed definitions to SQL a model writes.</p></aside>
 </section>
 
 <section class="slide" data-label="Measured" id="graph-results" data-lo="LO5">
@@ -452,11 +451,68 @@ def programmes_including(code: str) -&gt; list[str]:
   <div class="kicker">When a graph earns its place</div>
   <h2>Build a graph for the relationships users ask about, not for the whole corpus</h2>
   <div class="cols cols-2">
-    <div class="card c-teal frag"><h4>Worth it</h4><p class="small mb0">Prerequisite chains, which plan includes what, which circular amends which article: few kinds of link, asked often.</p></div>
-    <div class="card c-coral frag"><h4>Not worth it</h4><p class="small mb0">"What does the regulation say about appeals?": one passage answers it, and search finds it.</p></div>
+    <div class="card c-teal frag"><h4>Worth it</h4><p class="small mb0">Prerequisite chains, which plan includes what: few kinds of link, asked often.</p></div>
+    <div class="card c-coral frag"><h4>Not worth it</h4><p class="small mb0">"What are the rules on appeals?": search finds the passage.</p></div>
   </div>
-  <div class="callout tip mt frag"><b>Takeaway.</b> A graph is a structured index for one family of questions. Keep it small, typed, and checked against its sources.</div>
+  <div class="callout tip mt frag"><b>Takeaway.</b> Keep it small, and check it against its sources.</div>
   <aside class="notes"><p>Ask for one question from their own users that needs a graph, and one that does not. Press 1: worth it. Press 2: not worth it. Press 3: keep it small.</p><p>The stretch adds a rule edge: transfer requirements per college, which turns Session 2's two-hop question into one graph call. Ask which of the assistant's question logs would tell them a graph is needed: repeated multi-hop questions about the same kinds of link.</p></aside>
+</section>
+
+<section class="slide" data-label="One question" id="compiled-page" data-lo="LO5">
+  <div class="kicker">Answers spread over many pages</div>
+  <h2>"What rules about the final examination must a student know?"</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>The answer</b>is spread over seven articles</div>
+    <div class="arrow frag" data-frag="f2">→</div>
+    <div class="step c-coral frag" data-frag="f2"><b>Search, top 5</b>brings two</div>
+    <div class="arrow frag" data-frag="f3">→</div>
+    <div class="step c-cyan frag" data-frag="f3"><b>Written ahead</b>a model reads all seven and writes one page</div>
+  </div>
+  <div class="callout note mt frag"><b>A <dfn data-term="compiled page|compiled pages">compiled page</dfn></b> is written by a model before anyone asks, and rewritten when a source changes.</div>
+  <aside class="notes"><p>Read the question. Ask how many of the seven articles a top 5 will bring. Press 1: two. Ask what could be prepared before the question arrives. Press 2: one page, written once. Press 3: its name.</p><p>Question K01 of Lab 3.4, searched by keyword in both languages after yesterday's date filter and removal of copies. The other three pages were the Arabic version of one circular and two articles on other subjects. Like the graph, the page moves work ahead of the question. Collections of such pages are often called an "LLM wiki". Summaries prepared ahead for questions about a whole corpus are also the idea behind GraphRAG (course sources).</p></aside>
+</section>
+
+<section class="slide" data-label="One claim" id="claim-with-source" data-lo="LO5">
+  <div class="kicker">Building the page, claim by claim</div>
+  <h2>How could code check this claim a year from now?</h2>
+  <p class="lead mb0">"A student whose absences exceed 20% may not sit the final examination."</p>
+  <div class="flow mt">
+    <div class="step c-teal frag" data-frag="f1"><b>Sources</b>only versions in force</div>
+    <div class="arrow frag" data-frag="f2">→</div>
+    <div class="step c-cyan frag" data-frag="f2"><b>Claims</b>each with its source, exact quote and start date</div>
+    <div class="arrow frag" data-frag="f3">→</div>
+    <div class="step c-coral frag" data-frag="f3"><b>Checks</b>code tests claim against source</div>
+    <div class="arrow frag" data-frag="f4">→</div>
+    <div class="step c-purple frag" data-frag="f4"><b>Index</b>with the strictest access label of its sources; answers cite the source</div>
+  </div>
+  <aside class="notes"><p>Read the claim and ask what must be stored beside it so that a program can check it later. Press 1: what goes in, one copy of each. Press 2: the model writes one rule at a time, with its source, quote and date. Press 3: the checks, on the next slide. Press 4: who may read the page, and that an answer cites the source, not the page.</p><p>This is claim C01 of the lab, shortened. The label rule is yesterday's: a page built from one Restricted source is Restricted, whatever the others are. Citing the page would hide a mistake made while writing it; citing the circular lets the reader check. Models often cite a source that does not fully support the sentence (Gao et al., 2023, in the course sources), so the quote is stored and tested.</p></aside>
+</section>
+
+<section class="slide" data-label="Four claims" id="claims-go-stale" data-lo="LO5">
+  <div class="kicker">Keeping it true · faults written for this slide</div>
+  <h2>Four claims of another page: which do you trust?</h2>
+  <table class="t small">
+    <tr><th>Claim</th><th>Stored quote</th><th>Check finds</th></tr>
+    <tr><td>Summer term: at most 8 credit hours</td><td>"no more than 8 credit hours"</td><td class="frag"><b>Source replaced</b>: now 10</td></tr>
+    <tr><td>Appeals are answered in a week</td><td>"replies within a week"</td><td class="frag"><b>Quote not in the source</b></td></tr>
+    <tr><td>Cooperative training: after 100 hours</td><td>"at least 90 credit hours"</td><td class="frag"><b>Number not in the quote</b></td></tr>
+    <tr><td>Transfer after 30 credit hours</td><td>"at least 30 credit hours"</td><td class="frag"><b>Nothing.</b> The minimum GPA is left out: a person reads a sample</td></tr>
+  </table>
+  <aside class="notes"><p>Give the room a minute to mark each claim: trust it or not. Press 1: the quote is exact, and the rule changed. Press 2: the source says ten working days, and these words are nowhere in it. Press 3: the claim and its own quote disagree. Press 4: every check passes, and a student with a low average is misled.</p><p>The articles are 19, 89, 73 and 57 of the regulation and the circulars that amend them. The first fault appears with time, so the checks run again whenever a circular arrives, and only the claims of that article are rebuilt. The fourth is why sampling by a person stays. A 2026 study of compiled pages also found that facts are lost while writing them (course sources).</p></aside>
+</section>
+
+<section class="slide" data-label="Three ways" id="compiled-or-search" data-lo="LO5">
+  <div class="kicker">Measured · page and faults written by the course's author</div>
+  <h2>Three things to answer from: which holds the most rules?</h2>
+  <table class="t small">
+    <tr><th>Given to the model</th><th class="num">Rules, 4 broad questions</th><th class="num">4 single-rule</th><th class="num">Tokens each</th></tr>
+    <tr><td>Search, top 5</td><td class="num frag" data-frag="a">6 of 16</td><td class="num frag" data-frag="a">4 of 4</td><td class="num frag" data-frag="a">699</td></tr>
+    <tr><td>All seven current sources</td><td class="num frag" data-frag="b">16 of 16</td><td class="num frag" data-frag="b">4 of 4</td><td class="num frag" data-frag="b">1,038</td></tr>
+    <tr><td>Compiled page, rebuilt</td><td class="num frag" data-frag="c">15 of 16</td><td class="num frag" data-frag="c">3 of 4</td><td class="num frag" data-frag="c">324</td></tr>
+  </table>
+  <p class="caption">This shows the method, not a model's skill.</p>
+  <div class="callout tip mt-s frag"><b>Count the upkeep.</b> 2,373 tokens to write, 429 to rebuild one article. Prefer plain search for one-passage questions, fast-changing sources and rare topics.</div>
+  <aside class="notes"><p>Ask for a winner in each column. Press 1: search. Press 2: every current source of the topic. Press 3: the page. Press 4: what the page costs, and when not to keep one.</p><p>Figures from Lab 3.4 step 5; tokens are estimates. "Found" means that the current rule is in the text given to the model; no model answered. The page misses one rule, an exception that its author left out on purpose and that no check in code finds. Say the plain result: for a topic this small, sending all seven sources is complete and still cheap. The page saves 714 tokens a question against that, so it repays its writing after four questions, if read and written tokens cost the same. It earns more when a topic has too many sources to send. A published comparison on 24 papers and 13 questions found the opposite cost: its pages used about 21 times the tokens of search per question (course sources). Measure yours.</p></aside>
 </section>
 
 <section class="slide" id="check-graph" data-lo="LO5">
@@ -472,11 +528,11 @@ def programmes_including(code: str) -&gt; list[str]:
     </div>
     <div class="callout tip why"><b>Why.</b> The answer is a path through prerequisite links of unknown length. One graph query walks it; search needs one call per link and may stop at the budget.</div>
   </div>
-  <aside class="notes"><p>Answer: A. Each wrong option names the tool that answers it best: search, listing, keyword search. That is today's whole lesson on one slide.</p></aside>
+  <aside class="notes"><p>Answer: A. Each wrong option names the tool that answers it best: search, listing, keyword search. </p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>Walk the room. Usual problems: edges in the wrong direction, so "prerequisites" returns dependants; a graph built from both languages' pages with duplicate nodes; grading a partial list of prerequisites as correct. Without a key, the stand-in runs.</p></aside>
+  <aside class="notes"><p>Walk the room. Usual problems: edges in the wrong direction, so "prerequisites" returns dependants; in step 4, testing the quote before the date, so a replaced source passes; comparing numbers with the whole source instead of the quote. Steps 3 and 5 are supplied: keep the time for step 4, and stop the room for the three claims read beside their sources. Without a key, the stand-in runs.</p></aside>
 </section>
 
 <!-- ======================= CLOSING ======================= -->
@@ -486,9 +542,9 @@ def programmes_including(code: str) -&gt; list[str]:
   <div class="cols cols-3">
     <div class="card c-teal frag"><h4>Tools need descriptions</h4><p class="small mb0">Say when to call each one; log the choice, the calls and the tokens.</p></div>
     <div class="card c-coral frag"><h4>Iterate with stop rules</h4><p class="small mb0">An answer, a budget, a repeated query. Compare with one search on accuracy and tokens.</p></div>
-    <div class="card c-purple frag"><h4>Assemble the context</h4><p class="small mb0">Strongest first, weak and duplicate passages out, a budget set by slice; links in a small graph.</p></div>
+    <div class="card c-purple frag"><h4>Assemble, or build ahead</h4><p class="small mb0">Strongest first, weak passages out. Graphs and compiled pages need their claims checked.</p></div>
   </div>
-  <aside class="notes"><p>Ask for the three things before showing them. Press 1: tools. Press 2: stop rules. Press 3: the context and the graph.</p><p>Ask for the LO5 evidence in one sentence: traces and a comparison with single-shot search on accuracy, tool calls and tokens. Each lab today produced one row of it.</p></aside>
+  <aside class="notes"><p>Ask for the three things before showing them. Press 1: tools. Press 2: stop rules. Press 3: the context, and what is built before the question: a small graph, a page of checked claims.</p><p>Ask for the LO5 evidence in one sentence: traces and a comparison with single-shot search on accuracy, tool calls and tokens. Each lab today produced one row of it.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
