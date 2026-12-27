@@ -927,6 +927,86 @@
         "Blames the model for a ranking failure"
       ],
       "lo": ["LO3"], "day": "day4", "session": 4, "slide": "attribution-ladder", "level": "apply", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo3-chart-route",
+      "type": "single",
+      "prompt": "A service leaflet gives the library's quietest hour only as a bar chart. The team indexes a vector of each page image, and search now returns the leaflet first. The assistant, which receives the parsed text of the page, still cannot say which hour it is. Which change fixes this?",
+      "options": [
+        "Raise k, so that the assistant receives more pages with the leaflet",
+        "Send the image of the page that was found to a model that reads images",
+        "Replace the page vectors with a larger vector model for page images",
+        "Rerank the candidates, so that the leaflet keeps its first place"
+      ],
+      "correct": [1],
+      "explanation": "The page is found; the value is not in the text the assistant receives. A vector finds a page and holds nothing to quote, so the picture itself has to be read, now by a vision model or earlier by a model that describes the chart for the index. More pages, a larger vector model and reranking all improve finding, which already works.",
+      "misconceptions": [
+        "Adds pages when the right page is already there",
+        "",
+        "Expects a vector to carry the value it was made from",
+        "Improves the rank of a page that is already first"
+      ],
+      "lo": ["LO3"], "day": "day2", "session": 1, "level": "apply", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo5-compiled-stale",
+      "type": "single",
+      "prompt": "A compiled page about withdrawal was written in January. In February a circular replaced the rule. In March every quote on the page still matches its cited source word for word, every number matches its quote, and the assistant gives students the old week. Which check was missing?",
+      "options": [
+        "A larger model to write the page",
+        "A reranker that places the page above the search results",
+        "A test that each cited source is still in force on the day",
+        "A citation of the compiled page beside every answer"
+      ],
+      "correct": [2],
+      "explanation": "The claim agrees with its source; the source is no longer the rule. Only a comparison of the source's validity with today's date finds this, so the check runs on the day and again whenever a circular arrives. A larger model would have copied the same January text, a reranker moves the wrong answer higher, and citing the page hides which circular the claim came from.",
+      "misconceptions": [
+        "Blames the writer for a change that came later",
+        "Treats a stale rule as a ranking problem",
+        "",
+        "Cites the copy instead of the source"
+      ],
+      "lo": ["LO5", "LO4"], "day": "day3", "session": 4, "level": "analyze", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo5-compiled-or-search",
+      "type": "single",
+      "prompt": "For which need is a compiled page the best choice?",
+      "options": [
+        "Students often ask for all the rules on one topic, spread over 60 articles that change twice a year",
+        "Staff ask for the text of a circular by its number, a few times a week",
+        "Users ask for today's shuttle times, which are updated every hour",
+        "An auditor asks once for every rule on a topic held in three short articles"
+      ],
+      "correct": [0],
+      "explanation": "A page repays its writing and upkeep when many people ask broad questions, the sources are too many to send, and they change seldom. A circular asked for by number is one keyword search. Times that change every hour would make the page stale at once. Three short articles can be sent whole, for a single question.",
+      "misconceptions": [
+        "",
+        "Builds a page for a lookup that one search answers",
+        "Ignores the cost of rebuilding when the source changes",
+        "Pays to write a page that is read once and whose sources fit in the context"
+      ],
+      "lo": ["LO5"], "day": "day3", "session": 4, "level": "evaluate", "pool": "practice", "weight": 1
+    },
+    {
+      "id": "re-lo4-compiled-access",
+      "type": "single",
+      "prompt": "A model compiles one page on examination arrangements from four Public articles and one Restricted staff procedure. Which access label should the compiled page carry in the index?",
+      "options": [
+        "Public, because most of its sources are Public",
+        "Public, because the text was written by the model and is new",
+        "No label, because each claim already cites its source",
+        "Restricted, or the Restricted source is left out and the page is rebuilt"
+      ],
+      "correct": [3],
+      "explanation": "The page can repeat what the Restricted procedure says, so it takes the strictest label of its sources. To serve students, leave that source out and compile again. A majority does not protect the one restricted sentence, rewriting does not change who may read its content, and a citation tells the reader where a fact came from after it has leaked.",
+      "misconceptions": [
+        "Decides a label by majority",
+        "Thinks that rewording removes a restriction",
+        "Mistakes a citation for an access filter",
+        ""
+      ],
+      "lo": ["LO4"], "day": "day3", "session": 4, "level": "apply", "pool": "practice", "weight": 1
     }
   ]
 }
