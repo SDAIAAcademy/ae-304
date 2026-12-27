@@ -217,4 +217,4 @@ A measured retrieval layer for the university's assistant, or for a synthetic or
 
 SDAIA Academy · AI Engineering Track · Retrieval and Knowledge Engineering for Language Model Systems
 
-Course version 2027.6.1 · engine 1.1.2 · built 2026-12-24 · commit cfd6fe4
+Course version 2027.6.1 · engine 1.1.3 · built 2026-12-24 · commit cfd6fe4
