@@ -285,3 +285,81 @@ def standin_without_graph(question: str, history: list) -> dict:
     if question.lower().startswith("must"):
         return {"answer": "yes" if codes[0] in known else "no, not found"}
     return {"answer": "Before " + target + ": " + ", ".join(sorted(known))}
+
+
+# --------------------------------------------------------------------------- a compiled page (Lab 3.4)
+
+_VERSIONS = None
+
+
+def article_versions() -> list[dict]:
+    """Every version of every article in the corpus, read from the text with the patterns of Lab 2.3:
+    [{"page_id", "article", "lang", "valid_from"}], the regulation first, then the circulars that amend it."""
+    global _VERSIONS
+    if _VERSIONS is None:
+        _VERSIONS = []
+        for p in PUBLIC:
+            if not p["path"].startswith(("regulations/", "circulars/")):
+                continue
+            eff = re.search(r"(?:effective from|اعتبارًا من)\s+(\d{4}-\d{2}-\d{2})", p["text"])
+            art = re.search(r"(?:amend Article|تعديل المادة)\s+(\d+)", p["text"])
+            if not art and p["path"].startswith("regulations/"):
+                art = re.search(r"(?:Article|المادة)\s+(\d+)", p["text"])
+            if art and eff:
+                _VERSIONS.append({"page_id": p["page_id"], "article": int(art.group(1)), "lang": p["lang"], "valid_from": eff.group(1)})
+    return _VERSIONS
+
+
+def in_force(as_of: str) -> set[str]:
+    """Pages that hold the version of their article in force on a date (the validity rule of Lab 2.3)."""
+    latest: dict = {}
+    for v in article_versions():
+        if v["valid_from"] <= as_of:
+            latest[v["article"]] = max(latest.get(v["article"], ""), v["valid_from"])
+    return {v["page_id"] for v in article_versions() if latest.get(v["article"]) == v["valid_from"]}
+
+
+def current_sources(articles, as_of: str) -> list[str]:
+    """One page in force per article: the English one when it exists, otherwise the Arabic one. Of two
+    copies of a circular, the earlier page."""
+    now = in_force(as_of)
+    out = []
+    for a in articles:
+        vs = [v for v in article_versions() if v["article"] == a and v["page_id"] in now]
+        out.append(min(vs, key=lambda v: (v["lang"] != "en", v["page_id"]))["page_id"])
+    return out
+
+
+COMPILE_PROMPT = """Write a page of claims for students from the sources below.
+Return a JSON list. Each item: "text" (one rule in plain English, with its conditions and exceptions),
+"source" (the page id), "quote" (the exact words of the source that state it), "valid_from" (the date
+the source gives). Use the sources only. One rule per claim.
+
+"""
+
+
+def compile_input(source_ids: list[str]) -> str:
+    """What the model reads to compile a page, or to rebuild part of it: the instruction and the sources."""
+    return COMPILE_PROMPT + "\n\n".join(f"[{i}]\n{U.page(i)['text']}" for i in source_ids)
+
+
+def claims_text(claims: list[dict]) -> str:
+    """The page as the assistant reads it: each claim with its source."""
+    return "\n".join(f"{c['text']} [{c['source']}]" for c in claims)
+
+
+_RULES = None
+
+
+def search_rules(q: dict, as_of: str, k: int = 5) -> list[str]:
+    """Search for one question: keyword search in both languages, fused, over the public pages without
+    replaced versions and without copies (the filters of Day 2). Returns the ids of the top k pages."""
+    global _RULES
+    if _RULES is None or _RULES[0] != as_of:
+        now, keep = in_force(as_of), {}
+        for v in article_versions():
+            if v["page_id"] in now:
+                keep.setdefault((v["article"], v["lang"]), v["page_id"])
+        drop = {v["page_id"] for v in article_versions()} - set(keep.values())
+        _RULES = (as_of, U.fts_index([p for p in PUBLIC if p["page_id"] not in drop]))
+    return U.rrf([[i for i, _ in U.fts_query(_RULES[1], q[f], 30)] for f in ("q", "q_ar")])[:k]

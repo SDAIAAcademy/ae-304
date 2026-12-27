@@ -1,0 +1,12 @@
+[
+ {
+  "C05": "quote not in source",
+  "C06": "number not in quote"
+ },
+ {
+  "C05": "quote not in source",
+  "C06": "number not in quote",
+  "C08": "source not in force",
+  "C09": "source not in force"
+ }
+]

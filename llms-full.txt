@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.6.1"
+version: "2027.7.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -629,7 +629,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Parsing is a separate problem**: Score parsers apart from retrieval: word error rate and table cells by page type, and a rule that routes each page to the parser that reads it
+- **Session 1 · Parsing is a separate problem**: Score parsers apart from retrieval, by word error rate and table cells per page type; route each page to the parser that reads it; three routes for a chart
 - **Session 2 · Chunking by structure**: Chunk by the document's own structure, carry the heading path into each chunk, and test chunking by the questions it can answer
 - **Session 3 · Dates, versions and duplicates**: Give every version a validity interval, drop near-duplicates, and test that the current rule comes first
 - **Session 4 · Permissions in the index**: Carry role and classification on every chunk, filter before ranking, and test leaks from a student account as a suite
@@ -654,6 +654,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Score parsed text against reference text with a word error rate
 - Score tables cell by cell
 - Route pages to a parser by page type
+- Choose how to index a chart or a page image
 
 Course map: Day 2 of 4, session 1 of 4
 
@@ -672,7 +673,7 @@ Course map: Day 2 of 4, session 1 of 4
 
 *Two families of parser*
 
-- **Parser A · text layer.** Fast and cheap. Reads the characters the PDF holds, in the order it holds them. A scan holds no characters; Arabic may come out in the wrong letter shapes and in reversed order.
+- **Parser A · text layer.** Fast and cheap. Reads the stored characters in their stored order. A scan holds none; Arabic may come out in wrong letter shapes, reversed.
 - **Parser B · layout-aware.** Slower. Recognises text from the image and finds table structure. Makes its own errors: similar letters confused.
 
 Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructured, Tesseract and open document vision models for layout and recognition.
@@ -681,10 +682,10 @@ Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructu
 
 *Inside the layout-aware family*
 
-- **Small specialised parsing model.** Trained only to read documents: layout, reading order, table structure, characters. Runs on modest hardware and costs little per page. Weak on layouts it never saw.
-- **General vision model.** Reads the page image and follows an instruction, such as "return this table as Markdown". Flexible on odd layouts. Costs more per page and can write fluent text that is not on the page.
+- **Small specialised parsing model.** Trained only to read documents. Runs on modest hardware and costs little per page. Weak on layouts it never saw.
+- **General vision model.** Follows an instruction, such as "return this table as Markdown". Flexible on odd layouts. Costs more and can write fluent text that is not on the page.
 
-> **What goes wrong.** A misread letter looks like a mistake. An invented word looks like text. Only a score against reference pages, by page type, shows which one you have.
+> **What goes wrong.** A misread letter looks like a mistake; an invented word looks like text. Only a score against reference pages shows which one you have.
 
 #### [day2#one-page-three-ways] The same study-plan page, as the text layer gives it
 
@@ -729,8 +730,8 @@ def wer(ref, out):
 *Score the tables*
 
 - Compare the parsed table with the reference **cell by cell**: same row, same column, same text
-- Text can be perfect and the table worthless: "3" and "IND 212" on one line do not say which course they belong to
-- Study plans are mostly tables: a question like "how many credit hours is CSC 301" lives in one cell
+- Text can be perfect and the table worthless: "3" and "IND 212" belong to which course?
+- Study plans are mostly tables: "how many credit hours is CSC 301" lives in one cell
 
 > **Takeaway.** Report text and table scores separately. A parser can win one and lose the other.
 
@@ -760,6 +761,29 @@ Parser A is useless on scans. On digital pages its errors are mostly reversed Ar
 | Parser A only | 0.667 | 0.000 |
 | Parser B only | 0.033 | 0.980 |
 | Routed (4 pages to A) | 0.033 | 0.980 |
+
+#### [day2#chart-without-text] When is the library quietest? What does each parser write down?
+
+*Answers in pictures*
+
+- **Library seats in use, by hour.** Figure: Library seats in use, by hour
+
+- **Parser A · text layer.** The title, if it is stored as text.
+- **Parser B · layout-aware.** The title and loose numbers: 8 10 12 14 16 18.
+
+> **What goes wrong.** Search may find the title. The bar heights are in no index, so no answer can quote them.
+
+#### [day2#three-routes-to-a-chart] Three routes to an answer that is a picture
+
+*Index the picture, or read it*
+
+| Route | Finds the page? | Gives the value? |
+| --- | --- | --- |
+| **Describe** the chart, index the text | Yes, by its words | If the describing model read it correctly |
+| **Embed** the page image | Yes, by vector | No |
+| **Send** the image to a vision model | No | Yes, but each question pays to read the image |
+
+> **Rule.** Find with a description or a page vector; read with the image. Score each route on your own pages, Arabic apart.
 
 #### [day2#check-parser-choice] Where should the retrieval engineer look first?
 
@@ -814,7 +838,7 @@ Course map: Day 2 of 4, session 2 of 4
 - window 1: ... ### Year 2 · Semester 3 | Code | Course | Credit hours | Prerequisite | ... | ACC 212 | Zakat and Tax | 3 | ACC 101 | | UNI 105
 - window 2: | Prerequisite | ... | UNI 105 | Calculus I | 3 | None | | UNI 106 | Calculus II | 3 | UNI 105 | ...
 
-> **What goes wrong.** Windows cut tables wherever the count falls. Window 2 has lost its semester, and neither window names the programme: no single chunk says where in which plan a course is taught.
+> **What goes wrong.** Windows cut tables wherever the count falls. Window 2 has lost its semester, and neither window names the programme.
 
 #### [day2#chunk-by-heading] Cut at the headings and carry the heading path (plan, year, semester) into each chunk
 
@@ -1116,7 +1140,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · Search as tools for an agent**: Listing, keyword and vector search as tools, described by when to use each, and the agent's choices read in its traces
 - **Session 2 · Multi-step questions**: Search again from what you read, stop on an answer, a budget or a repeated query, and compare with one search
 - **Session 3 · Assembling the context**: Which passages the model reads, how many and in which order: strongest first, weak and duplicate passages out, a token budget
-- **Session 4 · Knowledge graphs for linked facts**: A small graph for facts that are links, queried with tools, measured against search
+- **Session 4 · Graphs and compiled pages**: A small graph for facts that are links, and a page of claims checked against its sources, both measured against search
 
 #### [day3#review-day2] Which suite catches the problem?
 
@@ -1152,9 +1176,9 @@ Course map: Day 3 of 4, session 1 of 4
 - result: `["circulars/2025/2025-031-ar.md", ...]`
 - final: The count and the circular numbers
 
-- Yesterday the pipeline searched once; today a loop calls search tools: agentic search
-- The model reads each result, then calls again or answers; the record is a trace
-- Coding agents work this way over files: list, grep, read
+- Not one search but a loop that calls search tools: agentic search
+- It reads each result, then calls again or answers; the record is a trace
+- Coding agents search files this way
 
 #### [day3#three-tools] Three tools, each suited to one kind of question
 
@@ -1166,9 +1190,9 @@ Course map: Day 3 of 4, session 1 of 4
 | `keyword_search(query, k)` | top pages, BM25 normalised | codes, circular numbers, names |
 | `vector_search(query, k)` | top pages, dense e5 | paraphrases, the other language |
 
-> **All three search Public pages only.** The Day 2 filter sits inside the tools, so no tool call can reach a Restricted page.
+> **All three search Public pages only.** The Day 2 filter sits inside the tools, so no call can reach a Restricted page.
 
-#### [day3#tool-descriptions] A tool description tells the model when to call it, not only what it does
+#### [day3#tool-descriptions] A tool description says when to call it, not only what it does
 
 *The description is the interface*
 
@@ -1180,8 +1204,8 @@ def keyword_search(query: str, k: int = 5) -> list[dict]:
     as "2025-118", article numbers and names. English or Arabic."""
 ```
 
-- The docstring becomes the description the model reads
-- Examples of when to use it beat a list of features
+- The model reads the docstring
+- Examples of use beat a list of features
 - A misleading description changes the choices
 
 #### [day3#tool-loop] Call the model, run the tool it asks for, append the result, repeat
@@ -1222,10 +1246,10 @@ Run by a stand-in: a script that follows rules, not a model.
 
 *Judge a choice by its cost and its answer*
 
-- **Listing for a count.** File names, one call: the count is exact.
-- **Search for a count.** The top k pages: the count is capped at k, and every page's text is paid for.
+- **Listing for a count.** One call: the count is exact.
+- **Search for a count.** The count is capped at k, and every page is paid for.
 
-> **Takeaway.** Log three numbers per question: the tool chosen, the calls and the tokens. A wrong tool can cost fewer tokens and still give the wrong count.
+> **Takeaway.** Log the tool, the calls and the tokens. A wrong tool can cost fewer tokens and still miscount.
 
 #### [day3#check-tool-choice] Which tool should the assistant call first?
 
@@ -1272,7 +1296,7 @@ Course map: Day 3 of 4, session 2 of 4
 2. **Hop 1** the course page names the College of Health Sciences
 3. **Hop 2** that college's handbook: at least 4.00 out of 5.00
 
-> **What goes wrong.** One search for the whole question returns the course page and some other college's transfer rule, and the answer quotes the wrong GPA.
+> **What goes wrong.** One search returns the course page and another college's rule, and the answer quotes the wrong GPA.
 
 #### [day3#iterative-loop] Iterative search: search, read, then search again or answer
 
@@ -1403,10 +1427,10 @@ Course map: Day 3 of 4, session 3 of 4
 | --- | --- |
 | First 600 estimated tokens | every word |
 | Last 300 estimated tokens | every word |
-| Everything between | the title and the first 20 words of each passage |
-| Its choice | the earliest passage within 80% of the best word match |
+| Everything between | each title and first 20 words |
+| Its choice | the earliest passage within 80% of the best match |
 
-> **What we may claim.** The lab shows the method of measuring position. With a key, the same cells measure your model.
+> **What we may claim.** The lab shows how to measure position. With a key, it measures your model.
 
 #### [day3#strongest-first] Search order or reranker order?
 
@@ -1507,15 +1531,15 @@ Move the answering page through a context of 20 passages and measure how often t
 - [ ] A rule for the assistant (3 min)
 - [ ] ✱ Stretch: Tokens against correct citations, budget by budget
 
-### Session 4: Knowledge graphs for linked facts
+### Session 4: Graphs and compiled pages
 
-#### [day3#s4] Knowledge graphs for linked facts
+#### [day3#s4] Graphs and compiled pages
 
 *Session 4*
 
-- Build a graph of courses, prerequisites and rules from extracted facts
-- Expose graph queries as tools
+- Build a small course graph and query it with tools
 - Compare relationship answers with and without the graph
+- Check a compiled page against its sources, and decide when plain search is better
 
 Course map: Day 3 of 4, session 4 of 4
 
@@ -1527,7 +1551,7 @@ Course map: Day 3 of 4, session 4 of 4
 - "How many courses list CSC 201 as a prerequisite?"
 - "Which study plans include DSC 223?"
 
-> **The shape of the answer.** A chain or a set gathered from many pages, not one page. Search finds pages one at a time; a knowledge graph stores the links themselves.
+> **The shape of the answer.** A chain or a set from many pages. Search finds pages; a knowledge graph stores the links.
 
 #### [day3#small-graph] 368 courses, 30 programmes and 6 colleges, joined by 1,201 links
 
@@ -1535,28 +1559,27 @@ Course map: Day 3 of 4, session 4 of 4
 
 1. **course** PHY 401
 2. **requires** its direct prerequisites
-3. **requires** theirs, on down the chain to UNI 105
+3. **requires** theirs, to UNI 105
 
-- **Nodes** are the things; edges are the links between them, taken from the pages and plans
-- Three kinds: `requires` (course to prerequisite), `includes` (programme to course), `in` (programme to college)
-- Each college node carries a rule: the GPA its transfer rule requires
-- NetworkX in memory; Neo4j or a SQL table of edges at scale
+- **Nodes** are things; edges are the links between them
+- Three kinds: `requires` (course to course), `includes` (programme to course), `in` (to college)
+- A college node carries its transfer GPA
+- NetworkX in memory; Neo4j or SQL at scale
 
-#### [day3#graph-queries-as-tools] Expose graph queries as tools, so the agent asks for a chain, not a page
+#### [day3#graph-queries-as-tools] Ask for a chain, not a page
 
 *Graph tools*
 
 ```python
 # file: Lab 3.4 · three tools
 def prerequisites_of(code: str, transitive: bool = True) -> list[str]:
-    """Prerequisites of a course from the course graph: direct ones,
-    or all of them when transitive is true."""
+    """Prerequisites of a course: direct ones, or all of them."""
 
 def dependants_of(code: str) -> list[str]:
-    """Courses that list this course as a direct prerequisite."""
+    """Courses that list this one as a direct prerequisite."""
 
 def programmes_including(code: str) -> list[str]:
-    """Programmes whose study plan includes the course."""
+    """Programmes whose plan includes the course."""
 ```
 
 #### [day3#graph-results] Ten questions about links: what does the graph change?
@@ -1575,10 +1598,56 @@ def programmes_including(code: str) -> list[str]:
 
 *When a graph earns its place*
 
-- **Worth it.** Prerequisite chains, which plan includes what, which circular amends which article: few kinds of link, asked often.
-- **Not worth it.** "What does the regulation say about appeals?": one passage answers it, and search finds it.
+- **Worth it.** Prerequisite chains, which plan includes what: few kinds of link, asked often.
+- **Not worth it.** "What are the rules on appeals?": search finds the passage.
 
-> **Takeaway.** A graph is a structured index for one family of questions. Keep it small, typed, and checked against its sources.
+> **Takeaway.** Keep it small, and check it against its sources.
+
+#### [day3#compiled-page] "What rules about the final examination must a student know?"
+
+*Answers spread over many pages*
+
+1. **The answer** is spread over seven articles
+2. **Search, top 5** brings two
+3. **Written ahead** a model reads all seven and writes one page
+
+> **A compiled page** is written by a model before anyone asks, and rewritten when a source changes.
+
+#### [day3#claim-with-source] How could code check this claim a year from now?
+
+*Building the page, claim by claim*
+
+"A student whose absences exceed 20% may not sit the final examination."
+
+1. **Sources** only versions in force
+2. **Claims** each with its source, exact quote and start date
+3. **Checks** code tests claim against source
+4. **Index** with the strictest access label of its sources; answers cite the source
+
+#### [day3#claims-go-stale] Four claims of another page: which do you trust?
+
+*Keeping it true · faults written for this slide*
+
+| Claim | Stored quote | Check finds |
+| --- | --- | --- |
+| Summer term: at most 8 credit hours | "no more than 8 credit hours" | **Source replaced**: now 10 |
+| Appeals are answered in a week | "replies within a week" | **Quote not in the source** |
+| Cooperative training: after 100 hours | "at least 90 credit hours" | **Number not in the quote** |
+| Transfer after 30 credit hours | "at least 30 credit hours" | **Nothing.** The minimum GPA is left out: a person reads a sample |
+
+#### [day3#compiled-or-search] Three things to answer from: which holds the most rules?
+
+*Measured · page and faults written by the course's author*
+
+| Given to the model | Rules found, 4 broad questions | 4 single-rule | Tokens each |
+| --- | --- | --- | --- |
+| Search, top 5 | 6 of 16 | 4 of 4 | 699 |
+| All seven current sources | 16 of 16 | 4 of 4 | 1,038 |
+| Compiled page, rebuilt | 15 of 16 | 3 of 4 | 324 |
+
+This shows the method, not a model's skill.
+
+> **Count the upkeep.** 2,373 tokens to write, 429 to rebuild one article. Prefer plain search for one-passage questions, fast-changing sources and rare topics.
 
 #### [day3#check-graph] Which question does the graph answer best?
 
@@ -1591,20 +1660,20 @@ def programmes_including(code: str) -> list[str]:
 - C. "How many circulars were issued in 2024?"
 - D. "What is the description of CSC 301?"
 
-#### [day3#lab-3-4] A graph of courses, prerequisites and rules
+#### [day3#lab-3-4] A course graph and a compiled page
 
 Lab 3.4 · 25 min
 
-Build a small graph of courses, prerequisites, programmes and each college's transfer rule, expose three graph queries as tools, and answer ten relationship questions with search only and with the graph.
+Complete a small course graph and answer ten relationship questions with and without it. Then check every claim of a compiled page against its sources, rebuild what a circular changed, and compare the page with search and with sending all the sources.
 
 [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb)
 
-- [ ] Nodes and edges from the extraction (7 min)
-- [ ] Three graph queries as tools (7 min)
-- [ ] Ten questions without the graph (4 min)
-- [ ] The same ten with the graph (4 min)
-- [ ] Accuracy, calls and tokens (3 min)
-- [ ] ✱ Stretch: A rule edge: transfer requirements
+- [ ] Prerequisite edges in the course graph (5 min)
+- [ ] One graph query as a tool (4 min)
+- [ ] Ten questions, with and without the graph (3 min)
+- [ ] Check every claim of a compiled page (7 min)
+- [ ] A circular changes: rebuild and compare (6 min)
+- [ ] ✱ Stretch: A rule edge for transfer requirements; with a key, compile the page with a model
 
 #### [day3#wrap-up] Three things to keep
 
@@ -1612,7 +1681,7 @@ Build a small graph of courses, prerequisites, programmes and each college's tra
 
 - **Tools need descriptions.** Say when to call each one; log the choice, the calls and the tokens.
 - **Iterate with stop rules.** An answer, a budget, a repeated query. Compare with one search on accuracy and tokens.
-- **Assemble the context.** Strongest first, weak and duplicate passages out, a budget set by slice; links in a small graph.
+- **Assemble, or build ahead.** Strongest first, weak passages out. Graphs and compiled pages need their claims checked.
 
 #### [day3#next] Day 4: Structured data and diagnosis
 

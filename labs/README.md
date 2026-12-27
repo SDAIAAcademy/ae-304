@@ -59,7 +59,7 @@ Free models change often. If the default disappears, pick another free model wit
 | 3 | Search as tools for an agent | [`D3_1_expose_file_listing.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_1_expose_file_listing.ipynb) | tool calling, or the stand-in |
 | 3 | Multi-step questions | [`D3_2_compare_single_shot.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_2_compare_single_shot.ipynb) | the next search, or the stand-in |
 | 3 | Assembling the context | [`D3_3_assemble_context.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_assemble_context.ipynb) | a cited answer, or the stand-in reader |
-| 3 | Knowledge graphs for linked facts | [`D3_4_build_small_graph.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb) | tool calling, or the stand-in |
+| 3 | Graphs and compiled pages | [`D3_4_build_small_graph.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb) | tool calling, or the stand-in |
 | 4 | Questions over a warehouse | [`D4_1_run_free_text.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_1_run_free_text.ipynb) | SQL, or recorded replies |
 | 4 | Semantic layers and validated SQL | [`D4_2_answer_same_questions.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_2_answer_same_questions.ipynb) | a metric request, or recorded replies |
 | 4 | Cost, latency and freshness | [`D4_3_measure_cost_per.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D4_3_measure_cost_per.ipynb) | none |
@@ -85,6 +85,7 @@ Synthetic and deterministic (seed 304), dated **1 November 2026** (the labs' "to
 | Access | `data/access/` | accounts with roles and 12 leak tests |
 | Agent | `data/agent/` | 15 tool-choice questions, 15 multi-step questions; 8 counting questions with large results that no lab uses since version 2027.3 (the supplied query vectors include them) |
 | Graph | `data/graph/` | courses, programmes, colleges and 10 relationship questions |
+| Compiled page | `data/compiled/` | a page of 12 claims on the final examination, compiled as of 1 February 2026, the claims rebuilt later, 8 questions and the facts their answers need. Written by the course's author, with planted faults; not made by `prepare_data.py` |
 | Warehouse | `data/warehouse/` | 6,967 students and 162,600 enrolments (DuckDB over CSV), 20 statistical questions with reference SQL and answers |
 | Semantic layer | `data/semantic/` | governed views (`views.sql`) and a catalog of 12 metrics with a small-cell threshold of 5 |
 | Diagnosis | `data/diagnosis/` | 20 failure traces (synthetic) and the component each was built to fail in |
@@ -106,6 +107,7 @@ Synthetic and deterministic (seed 304), dated **1 November 2026** (the labs' "to
 | 3.2 | two-hop questions (course to college to rule, course to prerequisite to credits or semester) | iterative 0.9 against single-shot 0.7, at about twice the tokens (stand-in) |
 | 3.3 | the answering page moved through 20 passages; 20 pages in search order; dialect pages with low reranker scores | position 1 cited 0.85, position 10 0.30; top 20 in search order 0.55 at 3,968 tokens, assembled 0.75 at 588; a floor of 0.0 drops 3 answering pages (stand-in reader, scripted after Liu et al. 2024) |
 | 3.4 | prerequisite chains several links deep | with the graph 1.0, with search only 0.3 (stand-in) |
+| 3.4 | compiled page: a quote that is not in its source (C05), a misread number (C06), two claims whose article a circular replaced (C08, C09), and a missing exception (C03) | `check_claims` finds the first four; only a person reading C03 beside its source finds the fifth. All seven current sources hold every fact in about 1,040 tokens; the rebuilt page misses the exception at about 320 |
 | 4.1 | warehouse traps: withdrawn enrolments, Gregorian term ids with Hijri names, MIS merged into IS, credit-weighted GPA, denominators | execution accuracy 0.60 with recorded replies; 12 of 20 queries read the students table |
 | 4.2 | the same questions through governed metrics | 0.95, one refusal, no confident wrong numbers; small cells suppressed |
 | 4.3 | one circular changed (2026-060, summer load 10 to 12 hours) | full rebuild against an incremental update; the stale vector skipped until re-embedded |

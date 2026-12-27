@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.6.1"
+version: "2027.7.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -25,7 +25,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Parsing is a separate problem**: Score parsers apart from retrieval: word error rate and table cells by page type, and a rule that routes each page to the parser that reads it
+- **Session 1 · Parsing is a separate problem**: Score parsers apart from retrieval, by word error rate and table cells per page type; route each page to the parser that reads it; three routes for a chart
 - **Session 2 · Chunking by structure**: Chunk by the document's own structure, carry the heading path into each chunk, and test chunking by the questions it can answer
 - **Session 3 · Dates, versions and duplicates**: Give every version a validity interval, drop near-duplicates, and test that the current rule comes first
 - **Session 4 · Permissions in the index**: Carry role and classification on every chunk, filter before ranking, and test leaks from a student account as a suite
@@ -50,6 +50,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Score parsed text against reference text with a word error rate
 - Score tables cell by cell
 - Route pages to a parser by page type
+- Choose how to index a chart or a page image
 
 Course map: Day 2 of 4, session 1 of 4
 
@@ -68,7 +69,7 @@ Course map: Day 2 of 4, session 1 of 4
 
 *Two families of parser*
 
-- **Parser A · text layer.** Fast and cheap. Reads the characters the PDF holds, in the order it holds them. A scan holds no characters; Arabic may come out in the wrong letter shapes and in reversed order.
+- **Parser A · text layer.** Fast and cheap. Reads the stored characters in their stored order. A scan holds none; Arabic may come out in wrong letter shapes, reversed.
 - **Parser B · layout-aware.** Slower. Recognises text from the image and finds table structure. Makes its own errors: similar letters confused.
 
 Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructured, Tesseract and open document vision models for layout and recognition.
@@ -77,10 +78,10 @@ Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructu
 
 *Inside the layout-aware family*
 
-- **Small specialised parsing model.** Trained only to read documents: layout, reading order, table structure, characters. Runs on modest hardware and costs little per page. Weak on layouts it never saw.
-- **General vision model.** Reads the page image and follows an instruction, such as "return this table as Markdown". Flexible on odd layouts. Costs more per page and can write fluent text that is not on the page.
+- **Small specialised parsing model.** Trained only to read documents. Runs on modest hardware and costs little per page. Weak on layouts it never saw.
+- **General vision model.** Follows an instruction, such as "return this table as Markdown". Flexible on odd layouts. Costs more and can write fluent text that is not on the page.
 
-> **What goes wrong.** A misread letter looks like a mistake. An invented word looks like text. Only a score against reference pages, by page type, shows which one you have.
+> **What goes wrong.** A misread letter looks like a mistake; an invented word looks like text. Only a score against reference pages shows which one you have.
 
 #### [day2#one-page-three-ways] The same study-plan page, as the text layer gives it
 
@@ -125,8 +126,8 @@ def wer(ref, out):
 *Score the tables*
 
 - Compare the parsed table with the reference **cell by cell**: same row, same column, same text
-- Text can be perfect and the table worthless: "3" and "IND 212" on one line do not say which course they belong to
-- Study plans are mostly tables: a question like "how many credit hours is CSC 301" lives in one cell
+- Text can be perfect and the table worthless: "3" and "IND 212" belong to which course?
+- Study plans are mostly tables: "how many credit hours is CSC 301" lives in one cell
 
 > **Takeaway.** Report text and table scores separately. A parser can win one and lose the other.
 
@@ -156,6 +157,29 @@ Parser A is useless on scans. On digital pages its errors are mostly reversed Ar
 | Parser A only | 0.667 | 0.000 |
 | Parser B only | 0.033 | 0.980 |
 | Routed (4 pages to A) | 0.033 | 0.980 |
+
+#### [day2#chart-without-text] When is the library quietest? What does each parser write down?
+
+*Answers in pictures*
+
+- **Library seats in use, by hour.** Figure: Library seats in use, by hour
+
+- **Parser A · text layer.** The title, if it is stored as text.
+- **Parser B · layout-aware.** The title and loose numbers: 8 10 12 14 16 18.
+
+> **What goes wrong.** Search may find the title. The bar heights are in no index, so no answer can quote them.
+
+#### [day2#three-routes-to-a-chart] Three routes to an answer that is a picture
+
+*Index the picture, or read it*
+
+| Route | Finds the page? | Gives the value? |
+| --- | --- | --- |
+| **Describe** the chart, index the text | Yes, by its words | If the describing model read it correctly |
+| **Embed** the page image | Yes, by vector | No |
+| **Send** the image to a vision model | No | Yes, but each question pays to read the image |
+
+> **Rule.** Find with a description or a page vector; read with the image. Score each route on your own pages, Arabic apart.
 
 #### [day2#check-parser-choice] Where should the retrieval engineer look first?
 
@@ -210,7 +234,7 @@ Course map: Day 2 of 4, session 2 of 4
 - window 1: ... ### Year 2 · Semester 3 | Code | Course | Credit hours | Prerequisite | ... | ACC 212 | Zakat and Tax | 3 | ACC 101 | | UNI 105
 - window 2: | Prerequisite | ... | UNI 105 | Calculus I | 3 | None | | UNI 106 | Calculus II | 3 | UNI 105 | ...
 
-> **What goes wrong.** Windows cut tables wherever the count falls. Window 2 has lost its semester, and neither window names the programme: no single chunk says where in which plan a course is taught.
+> **What goes wrong.** Windows cut tables wherever the count falls. Window 2 has lost its semester, and neither window names the programme.
 
 #### [day2#chunk-by-heading] Cut at the headings and carry the heading path (plan, year, semester) into each chunk
 

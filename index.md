@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.6.1"
+version: "2027.7.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-304/index.html"
@@ -60,6 +60,7 @@ Slides: https://sdaiaacademy.github.io/ae-304/slides/day2.md
   - Score parsed text against reference text with a word error rate
   - Score tables cell by cell
   - Route pages to a parser by page type
+  - Choose how to index a chart or a page image
   - [Lab 2.1: Two parsers scored on 30 pages](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_1_score_two_parsers.ipynb)
 - **Session 2: Chunking by structure**
   - Chunk documents by headings and keep the heading path
@@ -96,11 +97,11 @@ Slides: https://sdaiaacademy.github.io/ae-304/slides/day3.md
   - Assemble a context strongest first, without weak or duplicate passages, within a token budget
   - Compare context designs on correct citations and tokens, by language
   - [Lab 3.3: Where the evidence sits in the context](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_3_assemble_context.ipynb)
-- **Session 4: Knowledge graphs for linked facts**
-  - Build a graph of courses, prerequisites and rules from extracted facts
-  - Expose graph queries as tools
+- **Session 4: Graphs and compiled pages**
+  - Build a small course graph and query it with tools
   - Compare relationship answers with and without the graph
-  - [Lab 3.4: A graph of courses, prerequisites and rules](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb)
+  - Check a compiled page against its sources, and decide when plain search is better
+  - [Lab 3.4: A course graph and a compiled page](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D3_4_build_small_graph.ipynb)
 
 ### Day 4: Structured data and diagnosis
 
@@ -197,6 +198,13 @@ A measured retrieval layer for the university's assistant, or for a synthetic or
 - [OWASP GenAI Security Project: LLM01 Prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [Liu et al.: Lost in the Middle: How Language Models Use Long Contexts (TACL 2024)](https://arxiv.org/abs/2307.03172)
 - [Es et al.: RAGAS: Automated Evaluation of Retrieval Augmented Generation (faithfulness, answer relevance, context relevance)](https://arxiv.org/abs/2309.15217)
+- [Edge et al.: From Local to Global: A Graph RAG Approach to Query-Focused Summarization](https://arxiv.org/abs/2404.16130)
+- [LLM Wiki: the pattern of pages that a model keeps up to date (a personal note, not a standard)](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
+- [Single-Round Vector RAG vs an LLM-Compiled Wiki: a preregistered comparison on 24 papers and 13 questions](https://arxiv.org/abs/2605.18490)
+- [WiCER: Wiki-memory Compile, Evaluate, Refine (facts lost when a model compiles pages)](https://arxiv.org/abs/2605.07068)
+- [Gao et al.: Enabling Large Language Models to Generate Text with Citations (EMNLP 2023)](https://arxiv.org/abs/2305.14627)
+- [Faysse et al.: ColPali: Efficient Document Retrieval with Vision Language Models (ICLR 2025)](https://arxiv.org/abs/2407.01449)
+- [Comparison of Text-Based and Image-Based Retrieval in Multimodal RAG Systems (40 questions)](https://arxiv.org/abs/2511.16654)
 
 ### Structured data
 
@@ -217,4 +225,4 @@ A measured retrieval layer for the university's assistant, or for a synthetic or
 
 SDAIA Academy · AI Engineering Track · Retrieval and Knowledge Engineering for Language Model Systems
 
-Course version 2027.6.1 · engine 1.1.3 · built 2026-12-24 · commit cfd6fe4
+Course version 2027.7.0 · engine 1.1.3 · built 2026-12-27 · commit c8d5a6c
