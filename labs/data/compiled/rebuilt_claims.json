@@ -1,0 +1,42 @@
+[
+ {
+  "claim_id": "C04",
+  "article": 34,
+  "text": "A student with more than two final examinations on one day may ask the registrar to reschedule one, no later than 10 days before the examination period starts.",
+  "source": "P0210",
+  "quote": "no later than 10 days before the start of the final examination period",
+  "valid_from": "2026-01-18"
+ },
+ {
+  "claim_id": "C06",
+  "article": 35,
+  "text": "A student who misses a final examination for an accepted excuse may request a make-up examination within 5 working days.",
+  "source": "P0218",
+  "quote": "أن يطلب اختبارًا بديلًا خلال 5 أيام عمل من موعد الاختبار الذي تغيب عنه",
+  "valid_from": "2025-03-09"
+ },
+ {
+  "claim_id": "C07",
+  "article": 35,
+  "text": "The request for a make-up examination needs supporting documents.",
+  "source": "P0218",
+  "quote": "مع إرفاق المستندات المؤيدة",
+  "valid_from": "2025-03-09"
+ },
+ {
+  "claim_id": "C08",
+  "article": 36,
+  "text": "A student who arrives more than 20 minutes after the start of a final examination may not enter it.",
+  "source": "P0225",
+  "quote": "A student who arrives more than 20 minutes after the start of a final examination may not enter it",
+  "valid_from": "2026-08-30"
+ },
+ {
+  "claim_id": "C09",
+  "article": 36,
+  "text": "No student may leave the examination room during its first 20 minutes.",
+  "source": "P0225",
+  "quote": "no student may leave the examination room during its first 20 minutes",
+  "valid_from": "2026-08-30"
+ }
+]

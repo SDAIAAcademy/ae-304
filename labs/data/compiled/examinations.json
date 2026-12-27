@@ -1,0 +1,103 @@
+{
+ "title": "The final examination: rules a student must know",
+ "compiled_as_of": "2026-02-01",
+ "written_by": "the course's author, in the form a model is asked for, with planted faults",
+ "claims": [
+  {
+   "claim_id": "C01",
+   "article": 17,
+   "text": "A student whose absences without an accepted excuse exceed 20% of a course's contact hours may not sit its final examination and receives the grade DN.",
+   "source": "P0194",
+   "quote": "exceed 20% of the contact hours of a course is denied entry to its final examination and receives the grade DN (denied) in that course",
+   "valid_from": "2025-09-01"
+  },
+  {
+   "claim_id": "C02",
+   "article": 17,
+   "text": "The instructor announces the absence record in the student portal every two weeks.",
+   "source": "P0194",
+   "quote": "The instructor announces the absence record in the student portal every two weeks.",
+   "valid_from": "2025-09-01"
+  },
+  {
+   "claim_id": "C03",
+   "article": 33,
+   "text": "The final examination carries no less than 30% of the total course grade.",
+   "source": "P0205",
+   "quote": "The final examination of a course carries no less than 30% of the total course grade",
+   "valid_from": "2024-09-01"
+  },
+  {
+   "claim_id": "C04",
+   "article": 34,
+   "text": "A student with more than two final examinations on one day may ask the registrar to reschedule one, no later than 10 days before the examination period starts.",
+   "source": "P0210",
+   "quote": "no later than 10 days before the start of the final examination period",
+   "valid_from": "2026-01-18"
+  },
+  {
+   "claim_id": "C05",
+   "article": 34,
+   "text": "The registrar answers a request to reschedule within one week.",
+   "source": "P0210",
+   "quote": "The registrar replies to the request within one week.",
+   "valid_from": "2026-01-18"
+  },
+  {
+   "claim_id": "C06",
+   "article": 35,
+   "text": "A student who misses a final examination for an accepted excuse may request a make-up examination within 3 working days.",
+   "source": "P0218",
+   "quote": "أن يطلب اختبارًا بديلًا خلال 5 أيام عمل من موعد الاختبار الذي تغيب عنه",
+   "valid_from": "2025-03-09"
+  },
+  {
+   "claim_id": "C07",
+   "article": 35,
+   "text": "The request for a make-up examination needs supporting documents.",
+   "source": "P0218",
+   "quote": "مع إرفاق المستندات المؤيدة",
+   "valid_from": "2025-03-09"
+  },
+  {
+   "claim_id": "C08",
+   "article": 36,
+   "text": "A student who arrives more than 30 minutes after the start of a final examination may not enter it.",
+   "source": "P0071",
+   "quote": "A student who arrives more than 30 minutes after the start of a final examination may not enter it",
+   "valid_from": "2022-09-01"
+  },
+  {
+   "claim_id": "C09",
+   "article": 36,
+   "text": "No student may leave the examination room during its first 30 minutes.",
+   "source": "P0071",
+   "quote": "no student may leave the examination room during its first 30 minutes",
+   "valid_from": "2022-09-01"
+  },
+  {
+   "claim_id": "C10",
+   "article": 37,
+   "text": "Mobile phones and smart watches are not allowed in examination rooms, and a student found with one receives a zero in that examination.",
+   "source": "P0073",
+   "quote": "Mobile phones and smart watches are not allowed in examination rooms. A student found with one during an examination receives a zero in that examination.",
+   "valid_from": "2022-09-01"
+  },
+  {
+   "claim_id": "C11",
+   "article": 90,
+   "text": "A student with a registered disability gets additional time of 30% of the examination duration.",
+   "source": "P0220",
+   "quote": "وقتًا إضافيًا في الاختبار قدره 30% من مدة الاختبار",
+   "valid_from": "2025-01-12"
+  },
+  {
+   "claim_id": "C12",
+   "article": 90,
+   "text": "A student with a registered disability gets a separate room when needed.",
+   "source": "P0220",
+   "quote": "وقاعة مستقلة عند الحاجة",
+   "valid_from": "2025-01-12"
+  }
+ ]
+}

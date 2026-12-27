@@ -1,0 +1,34 @@
+{
+ "absence limit": [
+  "exceed 20%",
+  "عذر مقبول 20%"
+ ],
+ "weight": [
+  "no less than 30%",
+  "عن 30%"
+ ],
+ "project exception": [
+  "project-based",
+  "على المشروع"
+ ],
+ "reschedule deadline": [
+  "no later than 10 days",
+  "لا يتجاوز 10"
+ ],
+ "make-up deadline": [
+  "within 5 working days",
+  "خلال 5 أيام عمل"
+ ],
+ "late arrival": [
+  "more than 20 minutes",
+  "أكثر من 20 دقيقة"
+ ],
+ "devices": [
+  "smart watches",
+  "الساعات الذكية"
+ ],
+ "extra time": [
+  "30% of the examination duration",
+  "قدره 30%"
+ ]
+}
