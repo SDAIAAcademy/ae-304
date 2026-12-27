@@ -316,7 +316,7 @@ COST = {"build the page": build_tokens(PAGE["compiled_as_of"], articles, PAGE["c
 print(pd.DataFrame(COST).T, "(tokens, estimated; the author's claims stand for the model's reply)")
 saved = WAYS[WAYS.way == "all current sources"].tokens.mean() - WAYS[WAYS.way == "compiled page"].tokens.mean()
 print(f"against sending all current sources, the page saves {saved:.0f} tokens a question:",
-      f"it pays back its writing after {COST['build the page']['total'] / saved:.1f} questions")
+      f"it pays back its writing after {COST['build the page']['total'] / saved:.1f} questions, if tokens read and written cost the same")
 (U.lab_dir("D3_4") / "compiled_compare.json").write_text(json.dumps({"ways": rows, "cost": COST}, ensure_ascii=False, indent=1), encoding="utf-8")
 
 # %% [markdown]
