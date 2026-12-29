@@ -1,0 +1,996 @@
+{
+ "about": "Recorded once by the course's author with one small vision model and one small page-embedding model on one T4 GPU. 12 invented leaflets, 12 questions: a small sample. For both value routes the model was given the right page.",
+ "env": {
+  "python": "3.13.18",
+  "vlm": "Qwen/Qwen3-VL-2B-Instruct",
+  "vlm_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "embedding": "Qwen/Qwen3-VL-Embedding-2B",
+  "embedding_revision": "9f2f7e710d6d81056aa5c0a4f04764fec6bb7bda",
+  "dtype": "float32",
+  "decoding": "greedy",
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "transformers": "5.24.1",
+  "sentence-transformers": "5.7.0",
+  "accelerate": "1.16.0",
+  "pillow": "13.0.0",
+  "gpu": "Tesla T4"
+ },
+ "source_sha256": "dfa1a0e90878509e1acb2ba2446ce1d4a7c9fc199110cf99ad64dac118ef3884",
+ "chance": {
+  "top1": 0.0833,
+  "top3": 0.25
+ },
+ "summary": [
+  {
+   "lang": "ar",
+   "measure": "finds the page: description",
+   "n": 6,
+   "top1": 5,
+   "top3": 6
+  },
+  {
+   "lang": "ar",
+   "measure": "finds the page: page_vector",
+   "n": 6,
+   "top1": 2,
+   "top3": 3
+  },
+  {
+   "lang": "ar",
+   "measure": "right value: from_description",
+   "n": 6,
+   "right": 1
+  },
+  {
+   "lang": "ar",
+   "measure": "right value: from_image",
+   "n": 6,
+   "right": 4
+  },
+  {
+   "lang": "en",
+   "measure": "finds the page: description",
+   "n": 6,
+   "top1": 4,
+   "top3": 6
+  },
+  {
+   "lang": "en",
+   "measure": "finds the page: page_vector",
+   "n": 6,
+   "top1": 6,
+   "top3": 6
+  },
+  {
+   "lang": "en",
+   "measure": "right value: from_description",
+   "n": 6,
+   "right": 5
+  },
+  {
+   "lang": "en",
+   "measure": "right value: from_image",
+   "n": 6,
+   "right": 6
+  },
+  {
+   "lang": "all",
+   "measure": "finds the page: description",
+   "n": 12,
+   "top1": 9,
+   "top3": 12
+  },
+  {
+   "lang": "all",
+   "measure": "finds the page: page_vector",
+   "n": 12,
+   "top1": 8,
+   "top3": 9
+  },
+  {
+   "lang": "all",
+   "measure": "right value: from_description",
+   "n": 12,
+   "right": 6
+  },
+  {
+   "lang": "all",
+   "measure": "right value: from_image",
+   "n": 12,
+   "right": 10
+  }
+ ],
+ "pages": [
+  {
+   "page": "L01",
+   "lang": "en",
+   "title": "Main library: seats in use",
+   "subtitle": "Sundays, by hour",
+   "description": "The page contains a bar chart titled \"Main library: seats in use\" with the subtitle \"Sundays, by hour\". The chart displays the average number of seats in use on Sundays, measured by hour, for the average of the autumn semester. The horizontal axis shows the time of day in 8:00, 10:00, 12:00, 14:00, 16:00, and 18:00. The vertical axis represents the number of seats in use, ranging from 0 to 140. The bars show the following values: 100 seats at 8:00, 120 seats at 10:00, 60 seats at 12:00, 80 seats at 14:00, 20 seats at 16:00, and 40 seats at 18:00.",
+   "describe": {
+    "tokens_in": 748,
+    "image_tokens": 704,
+    "tokens_out": 205,
+    "cut": false,
+    "seconds": 9.616
+   }
+  },
+  {
+   "page": "L02",
+   "lang": "en",
+   "title": "Main library: seats in use",
+   "subtitle": "Thursdays, by hour",
+   "description": "The page contains a bar chart titled \"Main library: seats in use\" with the subtitle \"Thursdays, by hour\". The chart displays the average number of seats in use at different times on Thursdays during the autumn semester. The x-axis shows the time in hours from 8:00 to 18:00, and the y-axis shows the number of seats in use, ranging from 0 to 140. The values for each time slot are as follows: 8:00 has 22 seats in use, 10:00 has 57, 12:00 has 77, 14:00 has 26, 16:00 has 50, and 18:00 has 17.",
+   "describe": {
+    "tokens_in": 748,
+    "image_tokens": 704,
+    "tokens_out": 171,
+    "cut": false,
+    "seconds": 8.126
+   }
+  },
+  {
+   "page": "L03",
+   "lang": "en",
+   "title": "Campus shuttle: buses per hour",
+   "subtitle": "Line 1",
+   "description": "The page displays a line chart titled \"Campus shuttle: buses per hour\". The chart shows the average number of buses per hour on a campus shuttle service during the autumn semester. The x-axis represents the time in hours, ranging from 8:00 to 18:00. The y-axis represents the number of buses per hour, ranging from 0 to 14.\n\nThe chart has the following data points:\n- At 8:00, there are 4 buses per hour.\n- At 10:00, there are 8 buses per hour.\n- At 12:00, there are 12 buses per hour.\n- At 14:00, there are 2 buses per hour.\n- At 16:00, there are 6 buses per hour.\n- At 18:00, there are 10 buses per hour.\n\nThe chart shows a peak at 12:00 with 12 buses per hour, followed by a drop to 2 buses per hour at 14:00, and then an increase to 6 buses per hour at 16:00, and finally to 10 buses per hour at 18:00. The chart is labeled \"Average of the autumn semester.\"",
+   "describe": {
+    "tokens_in": 748,
+    "image_tokens": 704,
+    "tokens_out": 276,
+    "cut": false,
+    "seconds": 12.295
+   }
+  },
+  {
+   "page": "L04",
+   "lang": "en",
+   "title": "Campus shuttle: buses per hour",
+   "subtitle": "Line 2",
+   "description": "The page contains a bar chart titled \"Campus shuttle: buses per hour\". The chart displays the average number of buses per hour on Line 2 during the autumn semester, with data points at the following times: 8:00 (8 buses), 10:00 (4 buses), 12:00 (5 buses), 14:00 (9 buses), 16:00 (10 buses), and 18:00 (7 buses). The y-axis ranges from 0 to 14, and the x-axis shows the time of day in hours. The chart is labeled \"Average of the autumn semester.\"",
+   "describe": {
+    "tokens_in": 748,
+    "image_tokens": 704,
+    "tokens_out": 140,
+    "cut": false,
+    "seconds": 6.623
+   }
+  },
+  {
+   "page": "L05",
+   "lang": "en",
+   "title": "Sports hall: visitors",
+   "subtitle": "By day of the week",
+   "description": "The page contains a bar chart titled \"Sports hall: visitors\" with the subtitle \"By day of the week\". The chart displays the average number of visitors to the sports hall on each day of the week, from Sunday to Thursday. The vertical axis represents the number of visitors, ranging from 0 to 350. The horizontal axis shows the days of the week. The values for the bars are as follows: Sunday has 100 visitors, Monday has 50 visitors, Tuesday has 200 visitors, Wednesday has 300 visitors, and Thursday has 150 visitors. The chart is labeled \"Average of the autumn semester.\"",
+   "describe": {
+    "tokens_in": 748,
+    "image_tokens": 704,
+    "tokens_out": 137,
+    "cut": false,
+    "seconds": 6.612
+   }
+  },
+  {
+   "page": "L06",
+   "lang": "en",
+   "title": "Printing centre: waiting time in minutes",
+   "subtitle": "By hour",
+   "description": "The page contains a line chart titled \"Printing centre: waiting time in minutes\" with the subtitle \"By hour\". The chart displays the average waiting time in minutes for the printing centre over a period of four hours, from 8:00 to 18:00. The data points are as follows:\n\n- At 8:00, the waiting time is 22 minutes.\n- At 10:00, the waiting time is 14 minutes.\n- At 12:00, the waiting time is 20 minutes.\n- At 14:00, the waiting time is 18 minutes.\n- At 16:00, the waiting time is 27 minutes.\n- At 18:00, the waiting time is 24 minutes.\n\nThe chart is labeled \"Average of the autumn semester.\"",
+   "describe": {
+    "tokens_in": 748,
+    "image_tokens": 704,
+    "tokens_out": 183,
+    "cut": false,
+    "seconds": 8.806
+   }
+  },
+  {
+   "page": "L07",
+   "lang": "ar",
+   "title": "مطعم الطلاب: مدة الانتظار بالدقائق",
+   "subtitle": "حسب الساعة",
+   "description": "مُطَعِم الطَّلاب: مدة الانتظار بالدَّقَائق\nحَسْب السَّاعة\n- 18:00: 25\n- 16:00: 20\n- 14:00: 17\n- 12:00: 7\n- 10:00: 32\n- 8:00: 12\nمتوسط الفصل الدراسي الأول.",
+   "describe": {
+    "tokens_in": 761,
+    "image_tokens": 704,
+    "tokens_out": 116,
+    "cut": false,
+    "seconds": 5.639
+   }
+  },
+  {
+   "page": "L08",
+   "lang": "ar",
+   "title": "مواقف السيارات: الأماكن الشاغرة",
+   "subtitle": "الموقف الشمالي، حسب الساعة",
+   "description": "العنوان: مواقف السيارات: الأماكن الشاغرة\n\nالعنوان الفرعي: الموقف الشمالي، حسب الساعة\n\nالرسم البياني:\n\n- 18:00: 33\n- 16:00: 108\n- 14:00: 17\n- 12:00: 82\n- 10:00: 87\n- 8:00: 94\n\nمتوسط القفل الدراسي الأول.",
+   "describe": {
+    "tokens_in": 761,
+    "image_tokens": 704,
+    "tokens_out": 119,
+    "cut": false,
+    "seconds": 6.265
+   }
+  },
+  {
+   "page": "L09",
+   "lang": "ar",
+   "title": "مواقف السيارات: الأماكن الشاغرة",
+   "subtitle": "الموقف الجنوبي، حسب الساعة",
+   "description": "العنوان: مواقف السيارات: الأماكن الشاغرة\n\nالعنوان الفرعي: الموقف الجنوبي، حسب الساعة\n\nالرسم البياني:\n\n- 18:00: 50\n- 16:00: 70\n- 14:00: 30\n- 12:00: 120\n- 10:00: 90\n- 8:00: 110",
+   "describe": {
+    "tokens_in": 761,
+    "image_tokens": 704,
+    "tokens_out": 111,
+    "cut": false,
+    "seconds": 5.67
+   }
+  },
+  {
+   "page": "L10",
+   "lang": "ar",
+   "title": "معامل الحاسب: الأجهزة المتاحة",
+   "subtitle": "حسب الساعة",
+   "description": "العنوان: معامل الحاسب: الأجهزة المتاحة\n\nالعنوان الفرعي: حسب الساعة\n\nالرسم البياني يوضح عدد الأجهزة المتاحة في أوقات مختلفة من اليوم، حيث يُظهر كل بار يمثل عدد الأجهزة في وقت معين:\n\n- 18:00: 19 أجهزة\n- 16:00: 41 أجهزة\n- 14:00: 24 أجهزة\n- 12:00: 11 أجهزة\n- 10:00: 63 أجهزة\n- 8:00: 33 أجهزة\n\nمتوسط القفل الدراسي الأول: 19.5",
+   "describe": {
+    "tokens_in": 761,
+    "image_tokens": 704,
+    "tokens_out": 167,
+    "cut": false,
+    "seconds": 7.76
+   }
+  },
+  {
+   "page": "L11",
+   "lang": "ar",
+   "title": "عيادة الطلاب: عدد المواعيد",
+   "subtitle": "حسب أيام الأسبوع",
+   "description": "عنوان: عيادة الطالب: عدد المواقع\n\nعنوان فرعي: حسب أيام الأسبوع\n\nالرسم البياني:\n\n- الخميس: 30\n- الأربعاء: 55\n- الثلاثاء: 45\n- الاثنين: 15\n- الأحد: 25\n\nمتوسط القصص الدراسي الأول.",
+   "describe": {
+    "tokens_in": 761,
+    "image_tokens": 704,
+    "tokens_out": 77,
+    "cut": false,
+    "seconds": 4.614
+   }
+  },
+  {
+   "page": "L12",
+   "lang": "ar",
+   "title": "مكتب خدمات الطلاب: مدة الانتظار بالدقائق",
+   "subtitle": "حسب أيام الأسبوع",
+   "description": "- **العنوان:** مكتب خدمات الطلاب: مدة الانتظار بالدقة\n- **العنوان الفرعي:** حسب أيام الأسبوع\n- **النقطة 1:** الخميس - 11\n- **النقطة 2:** الأربعاء - 10\n- **النقطة 3:** الثلاثاء - 26\n- **النقطة 4:** الاثنين - 21\n- **النقطة 5:** الأحد - 25",
+   "describe": {
+    "tokens_in": 761,
+    "image_tokens": 704,
+    "tokens_out": 112,
+    "cut": false,
+    "seconds": 5.605
+   }
+  }
+ ],
+ "questions": [
+  {
+   "qid": "G01",
+   "page": "L01",
+   "lang": "en",
+   "question": "At what hour are the fewest seats in use in the main library on Sundays?",
+   "asks": "hour",
+   "truth": "16",
+   "value_printed": false,
+   "truth_shown": "16:00",
+   "routes": {
+    "from_description": {
+     "answer": "16:00",
+     "right": true,
+     "tokens_in": 256,
+     "tokens_out": 6,
+     "seconds": 0.394
+    },
+    "description": {
+     "rank": 1,
+     "similarity": [
+      0.65735,
+      0.5793,
+      0.32358,
+      0.36233,
+      0.3179,
+      0.30021,
+      0.47246,
+      0.5232,
+      0.51023,
+      0.5023,
+      0.49455,
+      0.51843
+     ]
+    },
+    "from_image": {
+     "answer": "16:00",
+     "right": true,
+     "tokens_in": 754,
+     "tokens_out": 6,
+     "seconds": 1.498
+    },
+    "page_vector": {
+     "rank": 1,
+     "similarity": [
+      0.63252,
+      0.57313,
+      0.36676,
+      0.35732,
+      0.33543,
+      0.33491,
+      0.29243,
+      0.32375,
+      0.30675,
+      0.29324,
+      0.15382,
+      0.17339
+     ]
+    }
+   }
+  },
+  {
+   "qid": "G02",
+   "page": "L02",
+   "lang": "en",
+   "question": "How many seats are in use in the main library at 14:00 on Thursdays?",
+   "asks": "value",
+   "truth": "26",
+   "value_printed": true,
+   "truth_shown": "26",
+   "routes": {
+    "from_description": {
+     "answer": "26",
+     "right": true,
+     "tokens_in": 226,
+     "tokens_out": 3,
+     "seconds": 0.279
+    },
+    "description": {
+     "rank": 1,
+     "similarity": [
+      0.64275,
+      0.67561,
+      0.3331,
+      0.368,
+      0.3369,
+      0.3355,
+      0.46032,
+      0.48515,
+      0.49904,
+      0.5131,
+      0.47479,
+      0.49565
+     ]
+    },
+    "from_image": {
+     "answer": "26",
+     "right": true,
+     "tokens_in": 758,
+     "tokens_out": 3,
+     "seconds": 1.426
+    },
+    "page_vector": {
+     "rank": 1,
+     "similarity": [
+      0.60063,
+      0.66707,
+      0.34872,
+      0.34273,
+      0.32108,
+      0.35368,
+      0.29717,
+      0.34111,
+      0.29606,
+      0.31694,
+      0.15702,
+      0.1829
+     ]
+    }
+   }
+  },
+  {
+   "qid": "G03",
+   "page": "L03",
+   "lang": "en",
+   "question": "How many buses per hour run on Line 1 of the campus shuttle at 16:00?",
+   "asks": "value",
+   "truth": "6",
+   "value_printed": false,
+   "truth_shown": "6",
+   "routes": {
+    "from_description": {
+     "answer": "6",
+     "right": true,
+     "tokens_in": 332,
+     "tokens_out": 2,
+     "seconds": 0.34
+    },
+    "description": {
+     "rank": 2,
+     "similarity": [
+      0.45291,
+      0.41541,
+      0.62202,
+      0.66622,
+      0.27679,
+      0.40187,
+      0.55236,
+      0.55282,
+      0.55031,
+      0.54846,
+      0.44577,
+      0.47495
+     ]
+    },
+    "from_image": {
+     "answer": "6",
+     "right": true,
+     "tokens_in": 759,
+     "tokens_out": 2,
+     "seconds": 1.374
+    },
+    "page_vector": {
+     "rank": 1,
+     "similarity": [
+      0.38087,
+      0.35603,
+      0.71359,
+      0.68295,
+      0.21853,
+      0.39151,
+      0.34921,
+      0.37506,
+      0.3658,
+      0.36744,
+      0.15834,
+      0.22607
+     ]
+    }
+   }
+  },
+  {
+   "qid": "G04",
+   "page": "L04",
+   "lang": "en",
+   "question": "At what hour does Line 2 of the campus shuttle run the most buses?",
+   "asks": "hour",
+   "truth": "16",
+   "value_printed": true,
+   "truth_shown": "16:00",
+   "routes": {
+    "from_description": {
+     "answer": "14:00",
+     "right": false,
+     "tokens_in": 190,
+     "tokens_out": 6,
+     "seconds": 0.401
+    },
+    "description": {
+     "rank": 1,
+     "similarity": [
+      0.40819,
+      0.3767,
+      0.56835,
+      0.63956,
+      0.22955,
+      0.35325,
+      0.52923,
+      0.49666,
+      0.49797,
+      0.49862,
+      0.39735,
+      0.47265
+     ]
+    },
+    "from_image": {
+     "answer": "16:00",
+     "right": true,
+     "tokens_in": 753,
+     "tokens_out": 6,
+     "seconds": 1.571
+    },
+    "page_vector": {
+     "rank": 1,
+     "similarity": [
+      0.32644,
+      0.3032,
+      0.63287,
+      0.66295,
+      0.22191,
+      0.35044,
+      0.31393,
+      0.32587,
+      0.33573,
+      0.29702,
+      0.1336,
+      0.20674
+     ]
+    }
+   }
+  },
+  {
+   "qid": "G05",
+   "page": "L05",
+   "lang": "en",
+   "question": "How many people visit the sports hall on Tuesday?",
+   "asks": "value",
+   "truth": "200",
+   "value_printed": false,
+   "truth_shown": "200",
+   "routes": {
+    "from_description": {
+     "answer": "200",
+     "right": true,
+     "tokens_in": 181,
+     "tokens_out": 4,
+     "seconds": 0.26
+    },
+    "description": {
+     "rank": 1,
+     "similarity": [
+      0.40991,
+      0.39832,
+      0.3149,
+      0.38175,
+      0.5856,
+      0.28193,
+      0.46444,
+      0.42966,
+      0.45723,
+      0.48168,
+      0.54418,
+      0.50485
+     ]
+    },
+    "from_image": {
+     "answer": "200",
+     "right": true,
+     "tokens_in": 747,
+     "tokens_out": 4,
+     "seconds": 1.463
+    },
+    "page_vector": {
+     "rank": 1,
+     "similarity": [
+      0.2955,
+      0.31324,
+      0.31648,
+      0.34118,
+      0.54846,
+      0.27423,
+      0.32282,
+      0.31695,
+      0.27758,
+      0.33152,
+      0.18974,
+      0.26635
+     ]
+    }
+   }
+  },
+  {
+   "qid": "G06",
+   "page": "L06",
+   "lang": "en",
+   "question": "At what hour is the wait at the printing centre shortest?",
+   "asks": "hour",
+   "truth": "10",
+   "value_printed": true,
+   "truth_shown": "10:00",
+   "routes": {
+    "from_description": {
+     "answer": "10:00",
+     "right": true,
+     "tokens_in": 229,
+     "tokens_out": 6,
+     "seconds": 0.413
+    },
+    "description": {
+     "rank": 3,
+     "similarity": [
+      0.38048,
+      0.34926,
+      0.29884,
+      0.35212,
+      0.2473,
+      0.58127,
+      0.63182,
+      0.50112,
+      0.51395,
+      0.5564,
+      0.47535,
+      0.61792
+     ]
+    },
+    "from_image": {
+     "answer": "10:00",
+     "right": true,
+     "tokens_in": 749,
+     "tokens_out": 6,
+     "seconds": 1.543
+    },
+    "page_vector": {
+     "rank": 1,
+     "similarity": [
+      0.33648,
+      0.30982,
+      0.35766,
+      0.34435,
+      0.21775,
+      0.61856,
+      0.32824,
+      0.30858,
+      0.29225,
+      0.33863,
+      0.18226,
+      0.22389
+     ]
+    }
+   }
+  },
+  {
+   "qid": "G07",
+   "page": "L07",
+   "lang": "ar",
+   "question": "في أي ساعة تكون مدة الانتظار في مطعم الطلاب هي الأقصر؟",
+   "asks": "hour",
+   "truth": "12",
+   "value_printed": false,
+   "truth_shown": "12:00",
+   "routes": {
+    "from_description": {
+     "answer": "10:00",
+     "right": false,
+     "tokens_in": 172,
+     "tokens_out": 6,
+     "seconds": 0.329
+    },
+    "description": {
+     "rank": 1,
+     "similarity": [
+      0.37411,
+      0.35792,
+      0.32782,
+      0.36184,
+      0.21777,
+      0.39687,
+      0.76412,
+      0.50294,
+      0.48244,
+      0.51836,
+      0.42854,
+      0.59356
+     ]
+    },
+    "from_image": {
+     "answer": "12:00",
+     "right": true,
+     "tokens_in": 756,
+     "tokens_out": 6,
+     "seconds": 1.485
+    },
+    "page_vector": {
+     "rank": 2,
+     "similarity": [
+      0.33859,
+      0.32936,
+      0.37413,
+      0.36427,
+      0.22919,
+      0.43251,
+      0.38522,
+      0.36883,
+      0.34326,
+      0.38499,
+      0.17549,
+      0.21442
+     ]
+    }
+   }
+  },
+  {
+   "qid": "G08",
+   "page": "L08",
+   "lang": "ar",
+   "question": "كم عدد الأماكن الشاغرة في الموقف الشمالي عند الساعة 14:00؟",
+   "asks": "value",
+   "truth": "17",
+   "value_printed": true,
+   "truth_shown": "17",
+   "routes": {
+    "from_description": {
+     "answer": "17",
+     "right": true,
+     "tokens_in": 181,
+     "tokens_out": 3,
+     "seconds": 0.237
+    },
+    "description": {
+     "rank": 2,
+     "similarity": [
+      0.35243,
+      0.32507,
+      0.26454,
+      0.30635,
+      0.20016,
+      0.2603,
+      0.44416,
+      0.666,
+      0.68224,
+      0.49489,
+      0.43202,
+      0.42308
+     ]
+    },
+    "from_image": {
+     "answer": "17",
+     "right": true,
+     "tokens_in": 761,
+     "tokens_out": 3,
+     "seconds": 1.366
+    },
+    "page_vector": {
+     "rank": 1,
+     "similarity": [
+      0.30502,
+      0.30023,
+      0.33859,
+      0.31311,
+      0.15669,
+      0.30658,
+      0.2822,
+      0.35035,
+      0.29862,
+      0.30108,
+      0.20688,
+      0.24677
+     ]
+    }
+   }
+  },
+  {
+   "qid": "G09",
+   "page": "L09",
+   "lang": "ar",
+   "question": "كم عدد الأماكن الشاغرة في الموقف الجنوبي عند الساعة 10:00؟",
+   "asks": "value",
+   "truth": "80",
+   "value_printed": false,
+   "truth_shown": "80",
+   "routes": {
+    "from_description": {
+     "answer": "90",
+     "right": false,
+     "tokens_in": 174,
+     "tokens_out": 3,
+     "seconds": 0.262
+    },
+    "description": {
+     "rank": 1,
+     "similarity": [
+      0.33319,
+      0.30548,
+      0.25314,
+      0.31101,
+      0.18012,
+      0.23806,
+      0.44647,
+      0.60757,
+      0.70453,
+      0.49064,
+      0.43268,
+      0.42302
+     ]
+    },
+    "from_image": {
+     "answer": "90",
+     "right": false,
+     "tokens_in": 761,
+     "tokens_out": 3,
+     "seconds": 1.483
+    },
+    "page_vector": {
+     "rank": 8,
+     "similarity": [
+      0.30604,
+      0.297,
+      0.32384,
+      0.33565,
+      0.15457,
+      0.30022,
+      0.28135,
+      0.31931,
+      0.29194,
+      0.3018,
+      0.19009,
+      0.2466
+     ]
+    }
+   }
+  },
+  {
+   "qid": "G10",
+   "page": "L10",
+   "lang": "ar",
+   "question": "في أي ساعة يتوفر أكبر عدد من الأجهزة في معامل الحاسب؟",
+   "asks": "hour",
+   "truth": "10",
+   "value_printed": true,
+   "truth_shown": "10:00",
+   "routes": {
+    "from_description": {
+     "answer": "18:00",
+     "right": false,
+     "tokens_in": 223,
+     "tokens_out": 6,
+     "seconds": 0.401
+    },
+    "description": {
+     "rank": 1,
+     "similarity": [
+      0.38184,
+      0.36414,
+      0.31329,
+      0.34345,
+      0.18773,
+      0.32427,
+      0.5426,
+      0.50437,
+      0.53456,
+      0.76067,
+      0.46776,
+      0.50885
+     ]
+    },
+    "from_image": {
+     "answer": "10:00",
+     "right": true,
+     "tokens_in": 755,
+     "tokens_out": 6,
+     "seconds": 1.563
+    },
+    "page_vector": {
+     "rank": 1,
+     "similarity": [
+      0.34447,
+      0.32759,
+      0.35622,
+      0.35464,
+      0.21246,
+      0.37928,
+      0.35936,
+      0.38655,
+      0.36007,
+      0.39681,
+      0.16772,
+      0.21182
+     ]
+    }
+   }
+  },
+  {
+   "qid": "G11",
+   "page": "L11",
+   "lang": "ar",
+   "question": "كم عدد المواعيد في عيادة الطلاب يوم الثلاثاء؟",
+   "asks": "value",
+   "truth": "40",
+   "value_printed": false,
+   "truth_shown": "40",
+   "routes": {
+    "from_description": {
+     "answer": "45",
+     "right": false,
+     "tokens_in": 127,
+     "tokens_out": 3,
+     "seconds": 0.195
+    },
+    "description": {
+     "rank": 1,
+     "similarity": [
+      0.3881,
+      0.38815,
+      0.31211,
+      0.38682,
+      0.32431,
+      0.29987,
+      0.60314,
+      0.50896,
+      0.51477,
+      0.56428,
+      0.69382,
+      0.64177
+     ]
+    },
+    "from_image": {
+     "answer": "40",
+     "right": true,
+     "tokens_in": 751,
+     "tokens_out": 3,
+     "seconds": 1.454
+    },
+    "page_vector": {
+     "rank": 12,
+     "similarity": [
+      0.29994,
+      0.3144,
+      0.34447,
+      0.37297,
+      0.31207,
+      0.30103,
+      0.33048,
+      0.32932,
+      0.29018,
+      0.33779,
+      0.23287,
+      0.25908
+     ]
+    }
+   }
+  },
+  {
+   "qid": "G12",
+   "page": "L12",
+   "lang": "ar",
+   "question": "في أي يوم تكون مدة الانتظار في مكتب خدمات الطلاب هي الأقصر؟",
+   "asks": "day",
+   "truth": "Wednesday",
+   "value_printed": true,
+   "truth_shown": "الأربعاء",
+   "routes": {
+    "from_description": {
+     "answer": "النقطة 4: الاثنين - 21",
+     "right": false,
+     "tokens_in": 168,
+     "tokens_out": 13,
+     "seconds": 0.732
+    },
+    "description": {
+     "rank": 1,
+     "similarity": [
+      0.39874,
+      0.36665,
+      0.31436,
+      0.36653,
+      0.31151,
+      0.39539,
+      0.69475,
+      0.50931,
+      0.48007,
+      0.54687,
+      0.5572,
+      0.77715
+     ]
+    },
+    "from_image": {
+     "answer": "الخميس",
+     "right": false,
+     "tokens_in": 757,
+     "tokens_out": 4,
+     "seconds": 1.522
+    },
+    "page_vector": {
+     "rank": 11,
+     "similarity": [
+      0.34741,
+      0.33191,
+      0.37553,
+      0.35883,
+      0.32327,
+      0.42955,
+      0.35042,
+      0.3186,
+      0.30499,
+      0.32411,
+      0.20234,
+      0.24691
+     ]
+    }
+   }
+  }
+ ]
+}

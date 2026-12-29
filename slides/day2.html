@@ -46,7 +46,7 @@
     <div class="card c-coral frag"><h4>Parser A · text layer</h4><p class="small mb0">Fast and cheap. Reads the stored characters in their stored order. A scan holds none; Arabic may come out in wrong letter shapes, reversed.</p></div>
     <div class="card c-teal frag"><h4>Parser B · layout-aware</h4><p class="small mb0">Slower. Recognises text from the image and finds table structure. Makes its own errors: similar letters confused.</p></div>
   </div>
-  <p class="small mt frag">Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructured, Tesseract and open document vision models for layout and recognition.</p>
+  <p class="small mt frag">Examples: pypdf and pdfminer for text layers; Docling, Unstructured and Tesseract for layout and recognition.</p>
   <aside class="notes"><p>Ask what each kind would return for a scanned circular. Press 1: parser A. Press 2: parser B. Press 3: tools of each family.</p><p>The lab's two parsers are simulated from the reference text with the failure patterns of each family, so every room gets the same scores. Say this plainly: the patterns are real, the outputs are generated. The method of scoring is what transfers to a real parser.</p></aside>
 </section>
 
@@ -54,10 +54,10 @@
   <div class="kicker">Inside the layout-aware family</div>
   <h2>A small parsing model or a general vision model: score both on your pages</h2>
   <div class="cols cols-2">
-    <div class="card c-teal frag"><h4>Small specialised parsing model</h4><p class="small mb0">Trained only to read documents. Runs on modest hardware and costs little per page. Weak on layouts it never saw.</p></div>
+    <div class="card c-teal frag"><h4>Small specialised parsing model</h4><p class="small mb0">Trained only to read documents. Cheap, on modest hardware. Weak on layouts it never saw.</p></div>
     <div class="card c-purple frag"><h4>General vision model</h4><p class="small mb0">Follows an instruction, such as "return this table as Markdown". Flexible on odd layouts. Costs more and can write fluent text that is not on the page.</p></div>
   </div>
-  <div class="callout warn mt frag"><b>What goes wrong.</b> A misread letter looks like a mistake; an invented word looks like text. Only a score against reference pages shows which one you have.</div>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> A misread letter looks like a mistake; an invented word looks like text. Only a score against reference pages tells them apart.</div>
   <aside class="notes"><p>Press 1: the small specialised model. Press 2: the general model. Ask how you would catch a fluent sentence that is not on the page. Press 3: only with a score against reference pages.</p><p>No benchmark numbers on purpose: these models change every few months, and a leaderboard rarely includes scanned Arabic circulars. The method is the lab's: the same 30 pages, word error rate and table cells by page type, then a routing rule. A common result is a cascade: the specialised model for most pages, the general model only for the pages it scores badly on. For Arabic, check right-to-left reading order and digits in tables first.</p></aside>
 </section>
 
@@ -125,7 +125,7 @@ def wer(ref, out):
     <tr><td>Scanned, no table (11)</td><td class="num frag" data-frag="b">1.000</td><td class="num frag" data-frag="b">0.054</td><td class="num frag" data-frag="b">-</td><td class="num frag" data-frag="b">-</td></tr>
     <tr><td>Scanned, table (4)</td><td class="num frag" data-frag="b">1.000</td><td class="num frag" data-frag="b">0.076</td><td class="num frag" data-frag="b">0.000</td><td class="num frag" data-frag="b">0.944</td></tr>
   </table>
-  <p class="caption frag">Parser A is useless on scans. On digital pages its errors are mostly reversed Arabic; its English digital text is nearly clean.</p>
+  <p class="caption frag">On digital pages parser A's errors are mostly reversed Arabic; its English text is nearly clean.</p>
   <aside class="notes"><p>Ask for a guess for each kind of page: A is the text-layer parser, B the layout-aware one. Press 1: the digital pages. Press 2: the scans. Press 3: how to read the table.</p><p>Figures from Lab 2.1, 30 pages. The overall WER of parser A is 0.667 and of B 0.033, but that average is meaningless for a decision: it mixes pages where A is useless with pages where it is acceptable. The stretch repairs the text layer of digital Arabic pages (reversing the word order) and reaches WER 0.0 on them.</p></aside>
 </section>
 
@@ -169,20 +169,22 @@ def wer(ref, out):
     </div>
   </div>
   <div class="callout warn mt-s frag"><b>What goes wrong.</b> Search may find the title. The bar heights are in no index, so no answer can quote them.</div>
-  <aside class="notes"><p>Let the room read the chart: the quietest hour is 16. Ask what each of the two parsers would write down. Press 1: the text-layer parser. Press 2: the layout-aware parser. Press 3: what is lost.</p><p>The leaflet is invented for this slide; the 30 pages of Lab 2.1 have no charts. Some layout-aware tools can also describe pictures or read simple charts when that option is on, which is the first route on the next slide. Ask which of their own documents answer in a chart, a map or a diagram.</p></aside>
+  <aside class="notes"><p>Let the room read the chart: the quietest hour is 16. Ask what each of the two parsers would write down. Press 1: the text-layer parser. Press 2: the layout-aware parser. Press 3: what is lost.</p><p>The leaflet is invented for this slide; the 30 parsed pages of Lab 2.1 have no charts, and its last step uses 12 other leaflets. Some layout-aware tools can also describe pictures or read simple charts when that option is on, which is the first route on the next slide. Ask which of their own documents answer in a chart, a map or a diagram.</p></aside>
 </section>
 
 <section class="slide" data-label="Three routes" id="three-routes-to-a-chart" data-lo="LO3">
   <div class="kicker">Index the picture, or read it</div>
   <h2>Three routes to an answer that is a picture</h2>
   <table class="t small">
-    <tr><th>Route</th><th>Finds the page?</th><th>Gives the value?</th></tr>
-    <tr><td><b>Describe</b> the chart, index the text</td><td class="frag" data-frag="a">Yes, by its words</td><td class="frag" data-frag="a">If the describing model read it correctly</td></tr>
-    <tr><td><b>Embed</b> the page image</td><td class="frag" data-frag="b">Yes, by vector</td><td class="frag" data-frag="b">No</td></tr>
-    <tr><td><b>Send</b> the image to a vision model</td><td class="frag" data-frag="c">No</td><td class="frag" data-frag="c">Yes, but each question pays to read the image</td></tr>
+    <tr><th>Route, tried on 12 leaflets</th><th class="num">Page first</th><th class="num">Page in top 3</th><th class="num">Right value</th></tr>
+    <tr><td><b>Describe</b> the chart, index the text</td><td class="num frag" data-frag="a">9</td><td class="num frag" data-frag="a">12</td><td class="num frag" data-frag="a">6 (Arabic 1 of 6)</td></tr>
+    <tr><td><b>Embed</b> the page image</td><td class="num frag" data-frag="b">8 (Arabic 2 of 6)</td><td class="num frag" data-frag="b">9 (Arabic 3 of 6)</td><td class="num frag" data-frag="b">no text</td></tr>
+    <tr><td><b>Send</b> the image to a vision model</td><td class="num frag" data-frag="c">cannot search</td><td class="num frag" data-frag="c">cannot search</td><td class="num frag" data-frag="c">10 (Arabic 4 of 6)</td></tr>
+    <tr><td>By chance</td><td class="num">1 (8%)</td><td class="num">3 (25%)</td><td class="num">-</td></tr>
   </table>
-  <div class="callout tip mt frag"><b>Rule.</b> Find with a description or a page vector; read with the image. Score each route on your own pages, Arabic apart.</div>
-  <aside class="notes"><p>Take one row at a time and ask both questions before the press: would it find the leaflet, and would it give the quietest hour? Press 1: a description. A description holds the value only if the model that wrote it read the chart correctly. Press 2: a page vector, from a model made for page images. It finds the page and holds no text to quote. Press 3: the image itself: something else must find it first. Press 4: how they combine.</p><p>A description is made once, when the page is indexed, and a wrong value in it is served to everyone until someone checks it. An image is read again for each question. There are no figures here on purpose: this course has not measured the three routes. Published results favour page-image vectors over text pipelines (ColPali, 2024) and over image summaries (a 2025 comparison on 40 questions about financial reports), but neither tells you about scanned Arabic pages. How a vision model sees an image, and what its tokens cost, is in AE-408. Links are in the course sources.</p></aside>
+  <p class="caption">One small model a route, one run on one T4 GPU. 12 questions: a small sample.</p>
+  <div class="callout tip frag"><b>Rule.</b> Find with a description or a page vector; read with the image. Score each route on your own pages, Arabic apart.</div>
+  <aside class="notes"><p>Take one row at a time and ask for a guess out of 12 before the press: how often does it find the leaflet, and how often is the value right? Press 1: a description. It finds the page by its words, and holds the value only if the model that wrote it read the chart correctly. Press 2: a page vector, from a model made for page images. It finds the page and holds no text to quote. Press 3: the image itself: something else must find it first. Press 4: how they combine.</p><p>The figures are from step 6 of Lab 2.1: 6 Arabic and 6 English leaflets, recorded once. For the value columns the model was given the right page. English: description first 4, in the top 3 all 6, value 5; page vector 6 and 6; image 6. Do not read much into the gap between the languages: six questions each, different charts, one small model. It is a reason to score Arabic apart, not a finding about Arabic. Keep for the lab that some wrong answers came from a description that was enough.</p><p>A description is made once, 7.3 seconds a page here, and a wrong value in it is served to everyone until someone checks it. An image is read again for each question: 1.48 seconds here, against 0.35 from a description. Published results favour page-image vectors over text pipelines (ColPali, 2024) and over image summaries (a 2025 comparison on 40 questions about financial reports), but neither tells you about scanned Arabic pages. How a vision model sees an image, and what its tokens cost, is in AE-408. Links are in the course sources.</p></aside>
 </section>
 
 <section class="slide" id="check-parser-choice" data-lo="LO3">
@@ -202,7 +204,7 @@ def wer(ref, out):
 </section>
 
 <section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
-  <aside class="notes"><p>Walk the room. Usual problems: scoring before NFKC, so presentation forms count as errors twice; dividing by the output length instead of the reference length; treating a missing table as cell accuracy 1.0. Early finishers take the stretch: repair the text layer by reversing Arabic lines and score again.</p></aside>
+  <aside class="notes"><p>Walk the room. Usual problems: scoring before NFKC, so presentation forms count as errors twice; dividing by the output length instead of the reference length; treating a missing table as cell accuracy 1.0. Step 6 reads recorded results, so nothing is downloaded. Give its last minutes to the six wrong answers: in two (L09, L11) the description misread the chart; in four (L04, L07, L10, L12) the description was enough and the model read it wrongly. L07 has wrong heights but still the right shortest hour. Early finishers take the stretch: repair the text layer by reversing Arabic lines and score again.</p></aside>
 </section>
 
 <!-- ======================= SESSION 2 ======================= -->

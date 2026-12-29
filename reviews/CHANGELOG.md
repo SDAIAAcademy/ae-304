@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.8.0 (2026-12-29)
+
+Course outcomes, hours, slide ids, checkpoints, questions and existing data are unchanged.
+
+- Added (Lab 2.1, step 6, "Answers that are pictures", 7 minutes): three routes to an answer in a chart, on 12 invented leaflets. The results in `labs/data/charts/` were recorded once with one small vision model and one small page-embedding model on one T4 GPU; the lab reads them, and nothing is downloaded. One more checkpoint question.
+- Changed (Lab 2.1): still 25 minutes. The other steps are shorter, because the edit distance, the table reader and the two routing patterns are now supplied. Their results are the same.
+- Changed (day 2, session 1): `three-routes-to-a-chart` now gives the measured figures, beside chance and with Arabic apart.
+- Added: two model cards in the sources.
+
 ## 2027.7.0 (2026-12-27)
 
 Course outcomes, hours, slide ids, checkpoints and existing questions are unchanged.

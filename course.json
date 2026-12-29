@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-304",
   "code": "AE-304",
-  "version": "2027.7.0",
+  "version": "2027.8.0",
   "lang": "en",
   "title": {
     "en": "Retrieval and Knowledge Engineering for Language Model Systems",
@@ -276,28 +276,32 @@
             "id": "2.1",
             "title": "Two parsers scored on 30 pages",
             "minutes": 25,
-            "summary": "Score a text-layer parser and a layout-aware parser on 30 scanned and digital pages with tables against reference text, by page type, and write the routing rule that picks one per page.",
+            "summary": "Score a text-layer parser and a layout-aware parser on 30 scanned and digital pages with tables against reference text, by page type, and write the routing rule that picks one per page. Then compare recorded routes to answers in charts.",
             "href": "D2_1_score_two_parsers.ipynb",
             "steps": [
               {
                 "text": "One page, three ways",
-                "minutes": 3
+                "minutes": 2
               },
               {
                 "text": "Word error rate after normalisation",
-                "minutes": 7
-              },
-              {
-                "text": "Table-cell accuracy",
-                "minutes": 6
-              },
-              {
-                "text": "Scores by page type",
                 "minutes": 5
               },
               {
+                "text": "Table-cell accuracy",
+                "minutes": 5
+              },
+              {
+                "text": "Scores by page type",
+                "minutes": 3
+              },
+              {
                 "text": "A routing rule, and its score",
-                "minutes": 4
+                "minutes": 3
+              },
+              {
+                "text": "Answers that are pictures",
+                "minutes": 7
               }
             ],
             "stretch": "Repair the text layer and score it again"
@@ -918,6 +922,14 @@
         {
           "title": "Model card: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
           "url": "https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+        },
+        {
+          "title": "Model card: Qwen3-VL-2B-Instruct (reads the leaflets of Lab 2.1)",
+          "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct"
+        },
+        {
+          "title": "Model card: Qwen3-VL-Embedding-2B (page vectors of Lab 2.1)",
+          "url": "https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B"
         },
         {
           "title": "Malkov and Yashunin: Efficient and robust approximate nearest neighbor search using HNSW graphs",

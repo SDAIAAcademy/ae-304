@@ -81,6 +81,7 @@ Synthetic and deterministic (seed 304), dated **1 November 2026** (the labs' "to
 | Study plans | `data/plans/` | one Markdown plan per programme and 20 table questions (Lab 2.2) |
 | Runs | `data/runs/` | the supplied baseline ranking (Lab 1.1) |
 | Parsing | `data/parsing/` | 30 pages, scanned and digital, with reference text and tables and the outputs of two simulated parsers |
+| Charts | `data/charts/` | 12 invented leaflets (6 Arabic, 6 English) whose answer is only in a chart, and `recorded_images.json`: one question each, a description, the answers and the search places. Recorded once by the course's author with Qwen3-VL-2B-Instruct and Qwen3-VL-Embedding-2B on one T4 GPU; the lab only reads the file |
 | Versions | `data/versions/` | 93 chunks of articles and circulars and 15 questions whose answer changed |
 | Access | `data/access/` | accounts with roles and 12 leak tests |
 | Agent | `data/agent/` | 15 tool-choice questions, 15 multi-step questions; 8 counting questions with large results that no lab uses since version 2027.3 (the supplied query vectors include them) |
@@ -100,6 +101,7 @@ Synthetic and deterministic (seed 304), dated **1 November 2026** (the labs' "to
 | 1.3 | e5 vectors made without their prefixes | nDCG@10 0.507 with prefixes, 0.484 without; MiniLM is better on dialect (0.325 recall) |
 | 1.4 | scores on different scales; a slow reranker | RRF nDCG@10 0.570; rerank 30 reaches 0.633 at about 11 s p95 on a laptop processor |
 | 2.1 | text layer: presentation forms, reversed Arabic word order, lost table pipes, empty scans; OCR: letter confusions | route scans and tables to the layout-aware parser (routed WER 0.033) |
+| 2.1 | nothing planted: recorded results on 12 leaflets with charts | the page is found at top 1 and top 3 by a description 9 and 12 times of 12, by a page vector 8 and 9 (chance 1 and 3); the value is right 6 times from the description, 10 from the image. Of the six wrong answers, two descriptions misread the chart and four were enough but misread by the model. A small sample |
 | 2.2 | tables split by fixed windows | heading chunks answer 0.65 of the table questions in the top 3, 120-word windows 0.25 |
 | 2.3 | amended articles, a rule not yet in force (study load, effective 1 January 2027), near-duplicate copies of circulars | 3 of 15 current answers on top before, 15 of 15 after; 8 copies dropped |
 | 2.4 | staff pages whose own label is missing; a circular (2026-777) carrying an instruction to assistants | 103 Restricted results with no filter; pre-filtering ranks only allowed pages; the circular is flagged |
