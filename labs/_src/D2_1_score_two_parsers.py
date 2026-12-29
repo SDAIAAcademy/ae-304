@@ -295,8 +295,7 @@ for q in QUESTIONS:
         box(q["lang"], q["question"], LEAFLETS[q["page"]]["description"])
 
 # %% [markdown]
-# 🔍 Write one rule for this university's leaflets: which route finds the page, and which one gives the value?
-# What would you measure before you trust it on your own Arabic pages?
+# 🗣️ In one sentence, aloud, nothing to write: which route finds the page, and which one gives the value?
 
 # %% [markdown]
 # ## ✱ Stretch · Repair the text layer and score it again
@@ -330,6 +329,6 @@ except NotImplementedError:
 # 3. Why route by page type instead of picking the best parser on average?
 #    <details><summary>Answer</summary>Each parser wins on a different kind of page; the average hides both wins.</details>
 # 4. A description gives the wrong value for a chart. Which two steps can be at fault?
-#    <details><summary>Answer</summary>The model that wrote the description misread the chart (2 of the 6 wrong answers here, L09 and L11), or the description was enough and the answering model misread it (the other 4). Compare the description with the picture to tell them apart.</details>
+#    <details><summary>Answer</summary>The model that wrote the description misread the chart (2 of the 6 wrong answers here, L09 and L11), or the description was enough and the answering model misread it (the other 4). Check whether the description leads to the right answer: if it does, the answering model is at fault.</details>
 #
 # **Carry forward.** `artifacts/D2_1/parsing_scores.json`: the parsing score per page type (LO3 evidence).
