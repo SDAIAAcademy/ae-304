@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.7.0"
+version: "2027.8.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -72,16 +72,16 @@ Course map: Day 2 of 4, session 1 of 4
 - **Parser A · text layer.** Fast and cheap. Reads the stored characters in their stored order. A scan holds none; Arabic may come out in wrong letter shapes, reversed.
 - **Parser B · layout-aware.** Slower. Recognises text from the image and finds table structure. Makes its own errors: similar letters confused.
 
-Examples of the families: pypdf and pdfminer for text layers; Docling, Unstructured, Tesseract and open document vision models for layout and recognition.
+Examples: pypdf and pdfminer for text layers; Docling, Unstructured and Tesseract for layout and recognition.
 
 #### [day2#specialised-or-general-reader] A small parsing model or a general vision model: score both on your pages
 
 *Inside the layout-aware family*
 
-- **Small specialised parsing model.** Trained only to read documents. Runs on modest hardware and costs little per page. Weak on layouts it never saw.
+- **Small specialised parsing model.** Trained only to read documents. Cheap, on modest hardware. Weak on layouts it never saw.
 - **General vision model.** Follows an instruction, such as "return this table as Markdown". Flexible on odd layouts. Costs more and can write fluent text that is not on the page.
 
-> **What goes wrong.** A misread letter looks like a mistake; an invented word looks like text. Only a score against reference pages shows which one you have.
+> **What goes wrong.** A misread letter looks like a mistake; an invented word looks like text. Only a score against reference pages tells them apart.
 
 #### [day2#one-page-three-ways] The same study-plan page, as the text layer gives it
 
@@ -142,7 +142,7 @@ def wer(ref, out):
 | Scanned, no table (11) | 1.000 | 0.054 | - | - |
 | Scanned, table (4) | 1.000 | 0.076 | 0.000 | 0.944 |
 
-Parser A is useless on scans. On digital pages its errors are mostly reversed Arabic; its English digital text is nearly clean.
+On digital pages parser A's errors are mostly reversed Arabic; its English text is nearly clean.
 
 #### [day2#routing-rule] Route each page to the cheapest parser that reads it
 
@@ -173,11 +173,14 @@ Parser A is useless on scans. On digital pages its errors are mostly reversed Ar
 
 *Index the picture, or read it*
 
-| Route | Finds the page? | Gives the value? |
-| --- | --- | --- |
-| **Describe** the chart, index the text | Yes, by its words | If the describing model read it correctly |
-| **Embed** the page image | Yes, by vector | No |
-| **Send** the image to a vision model | No | Yes, but each question pays to read the image |
+| Route, tried on 12 leaflets | Page first | Page in top 3 | Right value |
+| --- | --- | --- | --- |
+| **Describe** the chart, index the text | 9 | 12 | 6 (Arabic 1 of 6) |
+| **Embed** the page image | 8 (Arabic 2 of 6) | 9 (Arabic 3 of 6) | no text |
+| **Send** the image to a vision model | cannot search | cannot search | 10 (Arabic 4 of 6) |
+| By chance | 1 (8%) | 3 (25%) | - |
+
+Value: right page given. Two small models, one run, 12 questions: a small sample.
 
 > **Rule.** Find with a description or a page vector; read with the image. Score each route on your own pages, Arabic apart.
 
@@ -196,15 +199,16 @@ Parser A is useless on scans. On digital pages its errors are mostly reversed Ar
 
 Lab 2.1 · 25 min
 
-Score a text-layer parser and a layout-aware parser on 30 scanned and digital pages with tables against reference text, by page type, and write the routing rule that picks one per page.
+Score a text-layer parser and a layout-aware parser on 30 scanned and digital pages with tables against reference text, by page type, and write the routing rule that picks one per page. Then compare recorded routes to answers in charts.
 
 [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-304/blob/main/labs/D2_1_score_two_parsers.ipynb)
 
-- [ ] One page, three ways (3 min)
-- [ ] Word error rate after normalisation (7 min)
-- [ ] Table-cell accuracy (6 min)
-- [ ] Scores by page type (5 min)
-- [ ] A routing rule, and its score (4 min)
+- [ ] One page, three ways (2 min)
+- [ ] Word error rate after normalisation (5 min)
+- [ ] Table-cell accuracy (5 min)
+- [ ] Scores by page type (3 min)
+- [ ] A routing rule, and its score (3 min)
+- [ ] Answers that are pictures (7 min)
 - [ ] ✱ Stretch: Repair the text layer and score it again
 
 ### Session 2: Chunking by structure

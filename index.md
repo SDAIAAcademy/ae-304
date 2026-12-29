@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.7.0"
+version: "2027.8.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-304/index.html"
@@ -188,6 +188,8 @@ A measured retrieval layer for the university's assistant, or for a synthetic or
 - [Model card: intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small)
 - [Model card: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)
 - [Model card: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1](https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1)
+- [Model card: Qwen3-VL-2B-Instruct (reads the leaflets of Lab 2.1)](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
+- [Model card: Qwen3-VL-Embedding-2B (page vectors of Lab 2.1)](https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B)
 - [Malkov and Yashunin: Efficient and robust approximate nearest neighbor search using HNSW graphs](https://arxiv.org/abs/1603.09320)
 - [Cormack, Clarke and Buettcher: Reciprocal rank fusion outperforms Condorcet and individual rank learning methods](https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf)
 
@@ -225,4 +227,4 @@ A measured retrieval layer for the university's assistant, or for a synthetic or
 
 SDAIA Academy · AI Engineering Track · Retrieval and Knowledge Engineering for Language Model Systems
 
-Course version 2027.7.0 · engine 1.1.3 · built 2026-12-27 · commit c8d5a6c
+Course version 2027.8.0 · engine 1.1.3 · built 2026-12-29 · commit 8cd95ef

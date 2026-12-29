@@ -1,7 +1,7 @@
 ---
 course: "Retrieval and Knowledge Engineering for Language Model Systems"
 code: "AE-304"
-version: "2027.7.0"
+version: "2027.8.0"
 deck: "day1"
 day: 1
 language: "en"
